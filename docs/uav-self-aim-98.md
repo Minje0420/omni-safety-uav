@@ -13,6 +13,7 @@
 | 자료 | 확인된 제공 내용 | 이 목표에 부족한 정답 |
 |---|---|---|
 | [Dual-UAV Dataset](https://zenodo.org/records/18746168) | 정지한 두 UAV의 모형 소총·우산, 한 사람의 회전·거리·고도 | 카메라를 향한 조준 구간 라벨과 움직이는 하부 어안 시점 |
+| [Faheem et al. (2025) UAV RGB/IR](https://www.sciencedirect.com/org/science/article/pii/S1941621025000052) | 드론 촬영 권총·총·칼 검출 자료가 논문에 기술됨. 원본은 보안상 승인된 법집행 기관에 요청 시 제공 가능하다고 명시 | 공개 다운로드 불가; 하부 단일 어안·기체 카메라 지향 조준 정답도 없음 |
 | [UAV-Human](https://github.com/SUTDCV/UAV-Human) | UAV 어안 행동 영상과 `A131: threat someone with a gun` 행동 클래스 | 기체 카메라 지향 정답 및 소품 종류별 독립 성능; [공식 이용 조건](https://sutdcv.github.io/uav-human-web/)은 비상업 연구용·재배포 금지·허가 없는 파생 데이터셋 제작 금지 |
 | [HRI drone pointing](https://sites.google.com/a/unizar.es/hri-drones) | 사람의 드론 길안내용 손가락 지시 방향 | 소품 총기 조준·카메라 자기 지향 정답 |
 | [AGHRI](https://github.com/LCAS/AGHRI-dataset-tools) | 이동 지상로봇의 어안 사람 영상·위치 주석 | 공중 하부 어안과 조준 행동 정답 |
@@ -24,6 +25,8 @@
 확인되지 않았다. UAV-Human의 제3자 미러에 표시된 일반 라이선스 태그를
 공식 이용 조건보다 우선하지 않으며, 해당 미러를 목표 학습 자료로 자동 수집하지
 않는다. 외부 보조자료만으로 실제 비행 중 하부 어안 자기 지향 성능을 증명할 수 없다.
+같은 날 권총이 포함된 UAV RGB/IR 공개 논문도 확인했으나, 논문의 데이터 제공
+조건이 승인 기관 요청 방식이어서 저장소에 다운로드하거나 학습에 투입하지 않았다.
 
 2026-09-28: Dual-UAV 공개 `samples.rar`(2,530장: 모형 소총 1,310장·우산
 1,220장)를
