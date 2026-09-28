@@ -1,6 +1,7 @@
 # Omni Safety UAV
 
 대화 컨텍스트가 갱신될 때는 [프로젝트 컨텍스트](docs/project-context.md)에서 목적·현재 상태·문서 우선순위를 먼저 복원한다.
+이 저장소의 작업 방식, 특히 GPU micro-batch 조정과 긴 작업의 확인 주기는 [AGENTS.md](AGENTS.md)를 따른다.
 
 현재 활성 연구는 [드론 하부 단일 어안카메라 자신을 향한 조준 판별 98% 목표](docs/uav-self-aim-98.md)다.
 기존 RGB 분류 모델의 `aiming_like`는 카메라 지향 정답이 아니며, 현재 보유 자료에는
