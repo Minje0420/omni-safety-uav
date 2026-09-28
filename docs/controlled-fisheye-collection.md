@@ -56,6 +56,26 @@ PYTHONPATH=src .conda/gpu/bin/python scripts/create_collection_session.py pilot-
 `geofence_verified`와 `manual_override_verified`를 실제 확인 뒤 `true`로 바꾼
 경우에만 유효하다.
 
+실제 영상 파일을 해당 세션의 `media/`에 넣은 뒤 다음처럼 등록한다. 이 명령은
+영상 길이·크기·SHA-256과 촬영 조건을 `session.json`에 기록하고, 아직 판단하지
+않은 전체 구간을 `unknown`으로 둔 annotation 파일을 만든다. 독립 검토 전에는
+조준 정답을 생성하지 않는다. 같은 영상·clip ID·annotation을 덮어쓰지 않으며,
+세션 내부의 사람·장면 split 누출과 비행 안전 확인 누락도 거부한다. 서로 다른
+세션 사이의 누출은 후속 manifest 검증에서 다시 확인한다.
+
+```bash
+PYTHONPATH=src .conda/gpu/bin/python scripts/register_fisheye_clip.py \
+  data/raw/own_fisheye/pilot-001/session.json \
+  --clip-id p01-scene03-clip07 --media p01-scene03-clip07.mp4 \
+  --split train --scene-id scene03 --subject-id p01 \
+  --distance-band near --azimuth-deg 45 --elevation-deg 0 \
+  --fisheye-radius-band edge --lighting bright --occlusion none
+```
+
+출력된 `annotations/<clip-id>.json`에서 독립 검토자가 행동 구간과 기체 지향
+여부를 확인한 뒤에만 아래 계약에 따라 라벨을 채운다. 등록 명령은 영상을 복사하지
+않으므로 원본의 세션 `media/` 위치를 유지해야 한다.
+
 ## 4. clip 및 주석 계약
 
 `session.json`의 각 clip에는 다음 정보가 필요하다.

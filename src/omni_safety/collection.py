@@ -2,7 +2,9 @@ from __future__ import annotations
 
 import hashlib
 import json
+import math
 import re
+import subprocess
 from datetime import datetime
 from pathlib import Path
 from typing import Mapping
@@ -94,6 +96,143 @@ def create_collection_session(
         json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
     )
     return destination
+
+
+def register_collection_clip(
+    project_root: str | Path,
+    session_path: str | Path,
+    *,
+    clip_id: str,
+    media_name: str,
+    split: str,
+    scene_id: str,
+    subject_id: str,
+    distance_band: str,
+    azimuth_deg: float,
+    elevation_deg: float,
+    fisheye_radius_band: str,
+    lighting: str,
+    occlusion: str,
+) -> Path:
+    """Register existing footage without inventing an action or target label.
+
+    The media must already be under this session's media directory. A new
+    annotation starts as ``unknown`` and cannot enter target training until an
+    independent reviewer replaces it with evidenced action segments.
+    """
+    root = Path(project_root).resolve()
+    session = Path(session_path).resolve()
+    raw_root = (root / "data/raw/own_fisheye").resolve()
+    if session.name != "session.json" or session.parent.parent != raw_root:
+        raise ValueError("session must be data/raw/own_fisheye/<id>/session.json")
+    _require_safe_id(clip_id, "clip_id")
+    _require_safe_id(scene_id, "scene_id")
+    _require_safe_id(subject_id, "subject_id")
+    if Path(media_name).name != media_name or Path(media_name).suffix.lower() not in {".mp4", ".mov", ".avi"}:
+        raise ValueError("media_name must be one video filename inside session/media")
+    if split not in {"train", "validation", "test"}:
+        raise ValueError("split must be train, validation, or test")
+    if distance_band not in {"near", "mid", "far"}:
+        raise ValueError("distance_band must be near, mid, or far")
+    if fisheye_radius_band not in {"center", "middle", "edge"}:
+        raise ValueError("fisheye_radius_band must be center, middle, or edge")
+    if not math.isfinite(azimuth_deg) or not 0 <= azimuth_deg < 360:
+        raise ValueError("azimuth_deg must be finite and in [0, 360)")
+    if not math.isfinite(elevation_deg) or not -90 <= elevation_deg <= 90:
+        raise ValueError("elevation_deg must be finite and in [-90, 90]")
+    if not lighting.strip() or not occlusion.strip():
+        raise ValueError("lighting and occlusion must be recorded")
+
+    media = (session.parent / "media" / media_name).resolve()
+    if not media.is_relative_to(session.parent / "media") or not media.is_file():
+        raise ValueError("video must exist under this session's media directory")
+    annotation = session.parent / "annotations" / f"{clip_id}.json"
+    if annotation.exists():
+        raise FileExistsError(f"annotation already exists: {annotation}")
+    raw = json.loads(session.read_text(encoding="utf-8"))
+    if len(raw.get("cameras", [])) != 1:
+        raise ValueError("this objective requires one underbody fisheye camera")
+    rig = load_rig_calibration(root / "config/calibration", raw["calibration_id"])
+    camera = rig.cameras[raw["cameras"][0]]
+    if camera.translation_camera_in_base_m.z >= 0 or camera.rotation_camera_to_base[8] >= -0.5:
+        raise ValueError("camera calibration must describe a downward underbody rig")
+    if subject_id not in {item.get("participant_id") for item in raw.get("consent_records", [])
+                          if item.get("valid") is True and item.get("consent_id")}:
+        raise ValueError("subject needs a valid consent record")
+    if any(item.get("clip_id") == clip_id or item.get("media_path") == f"media/{media_name}"
+           for item in raw.get("clips", [])):
+        raise ValueError("clip ID or video already registered")
+    require_flight_safety = raw.get("capture_mode") == "flight"
+    existing_errors = validate_collection_session(
+        session, root, verify_hashes=True, require_files=True,
+        require_flight_safety=require_flight_safety,
+    )
+    if existing_errors:
+        raise ValueError(f"collection session is invalid: {existing_errors[:5]}")
+
+    probe = subprocess.run(
+        ["ffprobe", "-v", "error", "-select_streams", "v:0",
+         "-show_entries", "stream=codec_type:format=duration", "-of", "json", str(media)],
+        capture_output=True, text=True, check=True,
+    )
+    video_metadata = json.loads(probe.stdout)
+    if not any(stream.get("codec_type") == "video" for stream in video_metadata.get("streams", [])):
+        raise ValueError("media file has no video stream")
+    duration_s = float(video_metadata["format"]["duration"])
+    if not math.isfinite(duration_s) or duration_s <= 0:
+        raise ValueError("video duration must be positive and finite")
+    duration_ms = round(duration_s * 1000)
+    if duration_ms < 1:
+        raise ValueError("video is too short to annotate")
+    size_bytes = media.stat().st_size
+    media_hash = _sha256(media)
+    if any(item.get("sha256") == media_hash for item in raw["clips"]):
+        raise ValueError("same source video bytes already registered in session")
+    new_clip = {
+        "clip_id": clip_id, "split": split, "scene_id": scene_id,
+        "subject_ids": [subject_id], "media_path": f"media/{media_name}",
+        "annotation_path": f"annotations/{clip_id}.json",
+        "size_bytes": size_bytes, "sha256": media_hash,
+        "conditions": {
+            "distance_band": distance_band, "azimuth_deg": azimuth_deg,
+            "elevation_deg": elevation_deg, "fisheye_radius_band": fisheye_radius_band,
+            "lighting": lighting, "occlusion": occlusion,
+        },
+    }
+    raw["clips"].append(new_clip)
+    template = {
+        "schema_version": 1, "clip_id": clip_id, "duration_ms": duration_ms,
+        "action_segments": [{"start_ms": 0, "end_ms": duration_ms,
+                             "label": "unknown", "uav_directed": None}],
+    }
+    temporary = session.with_suffix(".json.tmp")
+    if temporary.exists():
+        raise FileExistsError(f"session update already in progress: {temporary}")
+    created_annotation = False
+    created_temporary = False
+    try:
+        with annotation.open("x", encoding="utf-8") as stream:
+            created_annotation = True
+            json.dump(template, stream, ensure_ascii=False, indent=2)
+            stream.write("\n")
+        with temporary.open("x", encoding="utf-8") as stream:
+            created_temporary = True
+            json.dump(raw, stream, ensure_ascii=False, indent=2)
+            stream.write("\n")
+        errors = validate_collection_session(
+            temporary, root, verify_hashes=True, require_files=True,
+            require_flight_safety=require_flight_safety,
+        )
+        if errors:
+            raise ValueError(f"registered clip failed validation: {errors[:5]}")
+        temporary.replace(session)
+    except Exception:
+        if created_temporary:
+            temporary.unlink(missing_ok=True)
+        if created_annotation:
+            annotation.unlink(missing_ok=True)
+        raise
+    return annotation
 
 
 def validate_collection_session(
