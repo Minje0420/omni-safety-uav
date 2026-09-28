@@ -35,6 +35,27 @@ UAV 시점의 모형 소총 대 우산 자료이며 어안도, 카메라 지향 
 현재 공통 데이터 도구의 `--verify`는 이 RAR 파일에 사용 가능하지만 `--extract`는
 ZIP 전용이므로, RAR은 경로·파일 종류를 확인한 뒤 `bsdtar`로 별도 추출했다.
 
+2026-09-28 보조 도메인 점검: 고정 RGB 3분류 모델을 **재학습·임계값 재설정 없이**
+Dual-UAV 2,530장에 적용했다. `real`은 소총 모형 소지, `falso`는 우산 소지의
+물체 존재 라벨이며 조준 방향 라벨이 아니다. 사전에 고정한 규칙
+`평균(P(휴대)+P(조준유사)) ≥ 0.5`로 묶으면, 동기화된 두 드론 영상을 같은
+각도·원본 폴더명으로 합친 131개 촬영 그룹에서 소총 모형 감지는 **4/70
+(5.7%)**, 우산 오경보는 **2/61 (3.3%)**였다. 시점별 253개 clip에서는 소총
+모형 감지 **21/131 (16.0%)**, 우산 오경보 **12/122 (9.8%)**였다. 사람
+검출기는 2,094/2,530 프레임에서 사람을 찾았다. 이 자료는 한 명의 참여자와
+반복 장면으로 구성되어 촬영 그룹도 독립 인물 시험은 아니다. 기존 RGB 모델을
+하부 어안 목표 모델로 그대로 사용하면 안 된다는 도메인 차이의 증거로만 쓴다.
+원본 추론·수정된 그룹 집계는
+[`dual_uav_proxy_v1.json`](../logs/evaluation/dual_uav_proxy_v1.json),
+[`dual_uav_proxy_v2.json`](../logs/evaluation/dual_uav_proxy_v2.json)에 남겼다.
+v1의 원본 폴더명만 묶은 72그룹 집계는 서로 다른 각도 설정을 합칠 수 있어
+판정에 쓰지 않는다. 재현 명령은 다음과 같다.
+
+```bash
+CUDA_VISIBLE_DEVICES=0 PYTHONPATH=src .conda/gpu/bin/python \
+  scripts/evaluate_dual_uav_proxy.py --device cuda:0
+```
+
 기존 [`자체 하부 어안 수집 계약`](controlled-fisheye-collection.md)의 비기능성
 소품·참가자 동의·비행 안전 절차를 따른다. `config/calibration/<id>.json`에
 실측 Mei 보정값을 두고, 촬영 전에 사람·장면의 train/validation/test 소속을

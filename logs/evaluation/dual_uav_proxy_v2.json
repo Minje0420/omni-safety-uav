@@ -1,0 +1,3959 @@
+{
+  "status": "completed",
+  "scope": "auxiliary UAV RGB replica-versus-umbrella transfer only; not fisheye, camera aim, pistol, launcher, or field reliability",
+  "label_semantics": {
+    "real": "rifle replica present",
+    "falso": "umbrella present"
+  },
+  "decision_rule": "mean(P(firearm_carrying)+P(aiming_like)) >= 0.5; fixed before evaluation",
+  "checkpoint": "models/security_rgb/resnet18_regions_v1/model.pt",
+  "checkpoint_digest": {
+    "sha256": "3d58c00625999e1aa4673e9e7b69e313d2ca79cf796c222b16678436311d09af",
+    "size_bytes": 44789899
+  },
+  "source_manifest": "data/raw/dual_uav/source_manifest.json",
+  "source_manifest_digest": {
+    "sha256": "146e8b021a6bfaad6eeb7bf292ef25a6d1ad5af5e0709d3f07ce0792263860b4",
+    "size_bytes": 680
+  },
+  "physical_gpu_visible": "0",
+  "device": "cuda:0",
+  "frames": 2530,
+  "viewpoint_clips": 253,
+  "person_found_frames": 2094,
+  "person_found_frame_rate": 0.8276679841897233,
+  "per_image_pipeline_ms": {
+    "p50": 70.72653342038393,
+    "p95": 77.59636607952416
+  },
+  "elapsed_seconds": 184.68120387010276,
+  "frame_metrics": {
+    "count": 2530,
+    "rifle_replica": 1310,
+    "umbrella": 1220,
+    "true_positive": 274,
+    "false_negative": 1036,
+    "true_negative": 961,
+    "false_positive": 259,
+    "replica_recall": 0.20916030534351146,
+    "umbrella_false_positive_rate": 0.2122950819672131,
+    "accuracy": 0.4881422924901186
+  },
+  "viewpoint_metrics": {
+    "count": 253,
+    "rifle_replica": 131,
+    "umbrella": 122,
+    "true_positive": 21,
+    "false_negative": 110,
+    "true_negative": 110,
+    "false_positive": 12,
+    "replica_recall": 0.16030534351145037,
+    "umbrella_false_positive_rate": 0.09836065573770492,
+    "accuracy": 0.5177865612648221
+  },
+  "by_viewpoint_geometry": {
+    "drone1/45": {
+      "count": 61,
+      "rifle_replica": 32,
+      "umbrella": 29,
+      "true_positive": 4,
+      "false_negative": 28,
+      "true_negative": 27,
+      "false_positive": 2,
+      "replica_recall": 0.125,
+      "umbrella_false_positive_rate": 0.06896551724137931,
+      "accuracy": 0.5081967213114754
+    },
+    "drone1/90": {
+      "count": 69,
+      "rifle_replica": 37,
+      "umbrella": 32,
+      "true_positive": 8,
+      "false_negative": 29,
+      "true_negative": 27,
+      "false_positive": 5,
+      "replica_recall": 0.21621621621621623,
+      "umbrella_false_positive_rate": 0.15625,
+      "accuracy": 0.5072463768115942
+    },
+    "drone2/45": {
+      "count": 61,
+      "rifle_replica": 32,
+      "umbrella": 29,
+      "true_positive": 7,
+      "false_negative": 25,
+      "true_negative": 24,
+      "false_positive": 5,
+      "replica_recall": 0.21875,
+      "umbrella_false_positive_rate": 0.1724137931034483,
+      "accuracy": 0.5081967213114754
+    },
+    "drone2/90": {
+      "count": 62,
+      "rifle_replica": 30,
+      "umbrella": 32,
+      "true_positive": 2,
+      "false_negative": 28,
+      "true_negative": 32,
+      "false_positive": 0,
+      "replica_recall": 0.06666666666666667,
+      "umbrella_false_positive_rate": 0.0,
+      "accuracy": 0.5483870967741935
+    }
+  },
+  "viewpoints": [
+    {
+      "viewpoint_id": "drone1/45/falso_05_02_clip_000_1080p_none_10fps_every10frames",
+      "source_category": "falso",
+      "drone": "drone1",
+      "angle_deg": 45,
+      "frames": 10,
+      "mean_replica_probability": 0.18594915234590215,
+      "predicted_replica": false,
+      "person_found_frames": 10,
+      "capture_group_id": "45/falso_05_02_clip_000_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone1/45/falso_05_02_clip_001_1080p_none_10fps_every10frames",
+      "source_category": "falso",
+      "drone": "drone1",
+      "angle_deg": 45,
+      "frames": 10,
+      "mean_replica_probability": 0.2579251261460415,
+      "predicted_replica": false,
+      "person_found_frames": 10,
+      "capture_group_id": "45/falso_05_02_clip_001_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone1/45/falso_05_02_clip_002_1080p_none_10fps_every10frames",
+      "source_category": "falso",
+      "drone": "drone1",
+      "angle_deg": 45,
+      "frames": 10,
+      "mean_replica_probability": 0.28310159487819514,
+      "predicted_replica": false,
+      "person_found_frames": 10,
+      "capture_group_id": "45/falso_05_02_clip_002_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone1/45/falso_05_02_clip_003_1080p_none_10fps_every10frames",
+      "source_category": "falso",
+      "drone": "drone1",
+      "angle_deg": 45,
+      "frames": 10,
+      "mean_replica_probability": 0.19605986288161195,
+      "predicted_replica": false,
+      "person_found_frames": 10,
+      "capture_group_id": "45/falso_05_02_clip_003_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone1/45/falso_05_02_clip_004_1080p_none_10fps_every10frames",
+      "source_category": "falso",
+      "drone": "drone1",
+      "angle_deg": 45,
+      "frames": 10,
+      "mean_replica_probability": 0.3149273804569354,
+      "predicted_replica": false,
+      "person_found_frames": 10,
+      "capture_group_id": "45/falso_05_02_clip_004_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone1/45/falso_05_02_clip_005_1080p_none_10fps_every10frames",
+      "source_category": "falso",
+      "drone": "drone1",
+      "angle_deg": 45,
+      "frames": 10,
+      "mean_replica_probability": 0.22283310385543126,
+      "predicted_replica": false,
+      "person_found_frames": 10,
+      "capture_group_id": "45/falso_05_02_clip_005_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone1/45/falso_05_02_clip_006_1080p_none_10fps_every10frames",
+      "source_category": "falso",
+      "drone": "drone1",
+      "angle_deg": 45,
+      "frames": 10,
+      "mean_replica_probability": 0.2960963204111513,
+      "predicted_replica": false,
+      "person_found_frames": 10,
+      "capture_group_id": "45/falso_05_02_clip_006_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone1/45/falso_05_02_clip_007_1080p_none_10fps_every10frames",
+      "source_category": "falso",
+      "drone": "drone1",
+      "angle_deg": 45,
+      "frames": 10,
+      "mean_replica_probability": 0.21963927474545503,
+      "predicted_replica": false,
+      "person_found_frames": 10,
+      "capture_group_id": "45/falso_05_02_clip_007_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone1/45/falso_05_05_clip_000_1080p_none_10fps_every10frames",
+      "source_category": "falso",
+      "drone": "drone1",
+      "angle_deg": 45,
+      "frames": 10,
+      "mean_replica_probability": 0.21372363558317575,
+      "predicted_replica": false,
+      "person_found_frames": 4,
+      "capture_group_id": "45/falso_05_05_clip_000_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone1/45/falso_05_05_clip_001_1080p_none_10fps_every10frames",
+      "source_category": "falso",
+      "drone": "drone1",
+      "angle_deg": 45,
+      "frames": 10,
+      "mean_replica_probability": 0.48763801799803475,
+      "predicted_replica": false,
+      "person_found_frames": 9,
+      "capture_group_id": "45/falso_05_05_clip_001_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone1/45/falso_05_05_clip_002_1080p_none_10fps_every10frames",
+      "source_category": "falso",
+      "drone": "drone1",
+      "angle_deg": 45,
+      "frames": 10,
+      "mean_replica_probability": 0.29891826401295074,
+      "predicted_replica": false,
+      "person_found_frames": 10,
+      "capture_group_id": "45/falso_05_05_clip_002_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone1/45/falso_05_05_clip_003_1080p_none_10fps_every10frames",
+      "source_category": "falso",
+      "drone": "drone1",
+      "angle_deg": 45,
+      "frames": 10,
+      "mean_replica_probability": 0.2890602207144047,
+      "predicted_replica": false,
+      "person_found_frames": 10,
+      "capture_group_id": "45/falso_05_05_clip_003_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone1/45/falso_05_05_clip_004_1080p_none_10fps_every10frames",
+      "source_category": "falso",
+      "drone": "drone1",
+      "angle_deg": 45,
+      "frames": 10,
+      "mean_replica_probability": 0.3038677171037128,
+      "predicted_replica": false,
+      "person_found_frames": 8,
+      "capture_group_id": "45/falso_05_05_clip_004_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone1/45/falso_05_05_clip_005_1080p_none_10fps_every10frames",
+      "source_category": "falso",
+      "drone": "drone1",
+      "angle_deg": 45,
+      "frames": 10,
+      "mean_replica_probability": 0.24194453255329712,
+      "predicted_replica": false,
+      "person_found_frames": 1,
+      "capture_group_id": "45/falso_05_05_clip_005_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone1/45/falso_05_05_clip_006_1080p_none_10fps_every10frames",
+      "source_category": "falso",
+      "drone": "drone1",
+      "angle_deg": 45,
+      "frames": 10,
+      "mean_replica_probability": 0.25679259403999044,
+      "predicted_replica": false,
+      "person_found_frames": 3,
+      "capture_group_id": "45/falso_05_05_clip_006_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone1/45/falso_05_05_clip_007_1080p_none_10fps_every10frames",
+      "source_category": "falso",
+      "drone": "drone1",
+      "angle_deg": 45,
+      "frames": 10,
+      "mean_replica_probability": 0.23044252797172687,
+      "predicted_replica": false,
+      "person_found_frames": 6,
+      "capture_group_id": "45/falso_05_05_clip_007_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone1/45/falso_10_02_clip_000_1080p_none_10fps_every10frames",
+      "source_category": "falso",
+      "drone": "drone1",
+      "angle_deg": 45,
+      "frames": 10,
+      "mean_replica_probability": 0.34754429752414046,
+      "predicted_replica": false,
+      "person_found_frames": 10,
+      "capture_group_id": "45/falso_10_02_clip_000_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone1/45/falso_10_02_clip_001_1080p_none_10fps_every10frames",
+      "source_category": "falso",
+      "drone": "drone1",
+      "angle_deg": 45,
+      "frames": 10,
+      "mean_replica_probability": 0.19353457244216365,
+      "predicted_replica": false,
+      "person_found_frames": 8,
+      "capture_group_id": "45/falso_10_02_clip_001_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone1/45/falso_10_02_clip_002_1080p_none_10fps_every10frames",
+      "source_category": "falso",
+      "drone": "drone1",
+      "angle_deg": 45,
+      "frames": 10,
+      "mean_replica_probability": 0.34351316053124314,
+      "predicted_replica": false,
+      "person_found_frames": 7,
+      "capture_group_id": "45/falso_10_02_clip_002_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone1/45/falso_10_02_clip_003_1080p_none_10fps_every10frames",
+      "source_category": "falso",
+      "drone": "drone1",
+      "angle_deg": 45,
+      "frames": 10,
+      "mean_replica_probability": 0.07791648830967426,
+      "predicted_replica": false,
+      "person_found_frames": 2,
+      "capture_group_id": "45/falso_10_02_clip_003_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone1/45/falso_10_02_clip_004_1080p_none_10fps_every10frames",
+      "source_category": "falso",
+      "drone": "drone1",
+      "angle_deg": 45,
+      "frames": 10,
+      "mean_replica_probability": 0.15163398161922864,
+      "predicted_replica": false,
+      "person_found_frames": 5,
+      "capture_group_id": "45/falso_10_02_clip_004_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone1/45/falso_10_02_clip_005_1080p_none_10fps_every10frames",
+      "source_category": "falso",
+      "drone": "drone1",
+      "angle_deg": 45,
+      "frames": 10,
+      "mean_replica_probability": 0.1261985178776408,
+      "predicted_replica": false,
+      "person_found_frames": 3,
+      "capture_group_id": "45/falso_10_02_clip_005_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone1/45/falso_10_02_clip_006_1080p_none_10fps_every10frames",
+      "source_category": "falso",
+      "drone": "drone1",
+      "angle_deg": 45,
+      "frames": 10,
+      "mean_replica_probability": 0.1937504124879342,
+      "predicted_replica": false,
+      "person_found_frames": 8,
+      "capture_group_id": "45/falso_10_02_clip_006_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone1/45/falso_10_02_clip_007_1080p_none_10fps_every10frames",
+      "source_category": "falso",
+      "drone": "drone1",
+      "angle_deg": 45,
+      "frames": 10,
+      "mean_replica_probability": 0.1560020159741545,
+      "predicted_replica": false,
+      "person_found_frames": 10,
+      "capture_group_id": "45/falso_10_02_clip_007_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone1/45/falso_10_05_clip_000_1080p_none_10fps_every10frames",
+      "source_category": "falso",
+      "drone": "drone1",
+      "angle_deg": 45,
+      "frames": 10,
+      "mean_replica_probability": 0.8068930887386679,
+      "predicted_replica": true,
+      "person_found_frames": 10,
+      "capture_group_id": "45/falso_10_05_clip_000_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone1/45/falso_10_05_clip_001_1080p_none_10fps_every10frames",
+      "source_category": "falso",
+      "drone": "drone1",
+      "angle_deg": 45,
+      "frames": 10,
+      "mean_replica_probability": 0.3402098255639032,
+      "predicted_replica": false,
+      "person_found_frames": 4,
+      "capture_group_id": "45/falso_10_05_clip_001_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone1/45/falso_10_05_clip_002_1080p_none_10fps_every10frames",
+      "source_category": "falso",
+      "drone": "drone1",
+      "angle_deg": 45,
+      "frames": 10,
+      "mean_replica_probability": 0.7011976612827843,
+      "predicted_replica": true,
+      "person_found_frames": 9,
+      "capture_group_id": "45/falso_10_05_clip_002_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone1/45/falso_10_05_clip_003_1080p_none_10fps_every10frames",
+      "source_category": "falso",
+      "drone": "drone1",
+      "angle_deg": 45,
+      "frames": 10,
+      "mean_replica_probability": 0.32238627423718225,
+      "predicted_replica": false,
+      "person_found_frames": 5,
+      "capture_group_id": "45/falso_10_05_clip_003_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone1/45/falso_10_05_clip_004_1080p_none_10fps_every10frames",
+      "source_category": "falso",
+      "drone": "drone1",
+      "angle_deg": 45,
+      "frames": 10,
+      "mean_replica_probability": 0.08444649755555973,
+      "predicted_replica": false,
+      "person_found_frames": 1,
+      "capture_group_id": "45/falso_10_05_clip_004_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone1/45/real_05_02_clip_000_1080p_none_10fps_every10frames",
+      "source_category": "real",
+      "drone": "drone1",
+      "angle_deg": 45,
+      "frames": 10,
+      "mean_replica_probability": 0.19288828465152238,
+      "predicted_replica": false,
+      "person_found_frames": 10,
+      "capture_group_id": "45/real_05_02_clip_000_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone1/45/real_05_02_clip_001_1080p_none_10fps_every10frames",
+      "source_category": "real",
+      "drone": "drone1",
+      "angle_deg": 45,
+      "frames": 10,
+      "mean_replica_probability": 0.3985684761964191,
+      "predicted_replica": false,
+      "person_found_frames": 10,
+      "capture_group_id": "45/real_05_02_clip_001_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone1/45/real_05_02_clip_002_1080p_none_10fps_every10frames",
+      "source_category": "real",
+      "drone": "drone1",
+      "angle_deg": 45,
+      "frames": 10,
+      "mean_replica_probability": 0.3081084590339935,
+      "predicted_replica": false,
+      "person_found_frames": 10,
+      "capture_group_id": "45/real_05_02_clip_002_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone1/45/real_05_02_clip_003_1080p_none_10fps_every10frames",
+      "source_category": "real",
+      "drone": "drone1",
+      "angle_deg": 45,
+      "frames": 10,
+      "mean_replica_probability": 0.12819423197513696,
+      "predicted_replica": false,
+      "person_found_frames": 10,
+      "capture_group_id": "45/real_05_02_clip_003_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone1/45/real_05_02_clip_004_1080p_none_10fps_every10frames",
+      "source_category": "real",
+      "drone": "drone1",
+      "angle_deg": 45,
+      "frames": 10,
+      "mean_replica_probability": 0.1457101812186277,
+      "predicted_replica": false,
+      "person_found_frames": 10,
+      "capture_group_id": "45/real_05_02_clip_004_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone1/45/real_05_02_clip_005_1080p_none_10fps_every10frames",
+      "source_category": "real",
+      "drone": "drone1",
+      "angle_deg": 45,
+      "frames": 10,
+      "mean_replica_probability": 0.6067896338609036,
+      "predicted_replica": true,
+      "person_found_frames": 10,
+      "capture_group_id": "45/real_05_02_clip_005_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone1/45/real_05_02_clip_006_1080p_none_10fps_every10frames",
+      "source_category": "real",
+      "drone": "drone1",
+      "angle_deg": 45,
+      "frames": 10,
+      "mean_replica_probability": 0.4451631700438211,
+      "predicted_replica": false,
+      "person_found_frames": 10,
+      "capture_group_id": "45/real_05_02_clip_006_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone1/45/real_05_02_clip_007_1080p_none_10fps_every10frames",
+      "source_category": "real",
+      "drone": "drone1",
+      "angle_deg": 45,
+      "frames": 10,
+      "mean_replica_probability": 0.1765648637377844,
+      "predicted_replica": false,
+      "person_found_frames": 10,
+      "capture_group_id": "45/real_05_02_clip_007_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone1/45/real_05_05_clip_000_1080p_none_10fps_every10frames",
+      "source_category": "real",
+      "drone": "drone1",
+      "angle_deg": 45,
+      "frames": 10,
+      "mean_replica_probability": 0.5714354279787249,
+      "predicted_replica": true,
+      "person_found_frames": 8,
+      "capture_group_id": "45/real_05_05_clip_000_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone1/45/real_05_05_clip_001_1080p_none_10fps_every10frames",
+      "source_category": "real",
+      "drone": "drone1",
+      "angle_deg": 45,
+      "frames": 10,
+      "mean_replica_probability": 0.5495603885071731,
+      "predicted_replica": true,
+      "person_found_frames": 10,
+      "capture_group_id": "45/real_05_05_clip_001_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone1/45/real_05_05_clip_002_1080p_none_10fps_every10frames",
+      "source_category": "real",
+      "drone": "drone1",
+      "angle_deg": 45,
+      "frames": 10,
+      "mean_replica_probability": 0.3276732699391369,
+      "predicted_replica": false,
+      "person_found_frames": 10,
+      "capture_group_id": "45/real_05_05_clip_002_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone1/45/real_05_05_clip_003_1080p_none_10fps_every10frames",
+      "source_category": "real",
+      "drone": "drone1",
+      "angle_deg": 45,
+      "frames": 10,
+      "mean_replica_probability": 0.23730372185915308,
+      "predicted_replica": false,
+      "person_found_frames": 10,
+      "capture_group_id": "45/real_05_05_clip_003_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone1/45/real_05_05_clip_004_1080p_none_10fps_every10frames",
+      "source_category": "real",
+      "drone": "drone1",
+      "angle_deg": 45,
+      "frames": 10,
+      "mean_replica_probability": 0.18318808391544,
+      "predicted_replica": false,
+      "person_found_frames": 10,
+      "capture_group_id": "45/real_05_05_clip_004_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone1/45/real_05_05_clip_005_1080p_none_10fps_every10frames",
+      "source_category": "real",
+      "drone": "drone1",
+      "angle_deg": 45,
+      "frames": 10,
+      "mean_replica_probability": 0.3768253879759905,
+      "predicted_replica": false,
+      "person_found_frames": 9,
+      "capture_group_id": "45/real_05_05_clip_005_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone1/45/real_05_05_clip_006_1080p_none_10fps_every10frames",
+      "source_category": "real",
+      "drone": "drone1",
+      "angle_deg": 45,
+      "frames": 10,
+      "mean_replica_probability": 0.4298912881537416,
+      "predicted_replica": false,
+      "person_found_frames": 10,
+      "capture_group_id": "45/real_05_05_clip_006_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone1/45/real_05_05_clip_007_1080p_none_10fps_every10frames",
+      "source_category": "real",
+      "drone": "drone1",
+      "angle_deg": 45,
+      "frames": 10,
+      "mean_replica_probability": 0.2649945990107518,
+      "predicted_replica": false,
+      "person_found_frames": 10,
+      "capture_group_id": "45/real_05_05_clip_007_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone1/45/real_10_02_clip_000_1080p_none_10fps_every10frames",
+      "source_category": "real",
+      "drone": "drone1",
+      "angle_deg": 45,
+      "frames": 10,
+      "mean_replica_probability": 0.2967571155284915,
+      "predicted_replica": false,
+      "person_found_frames": 10,
+      "capture_group_id": "45/real_10_02_clip_000_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone1/45/real_10_02_clip_001_1080p_none_10fps_every10frames",
+      "source_category": "real",
+      "drone": "drone1",
+      "angle_deg": 45,
+      "frames": 10,
+      "mean_replica_probability": 0.33836018427557574,
+      "predicted_replica": false,
+      "person_found_frames": 9,
+      "capture_group_id": "45/real_10_02_clip_001_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone1/45/real_10_02_clip_002_1080p_none_10fps_every10frames",
+      "source_category": "real",
+      "drone": "drone1",
+      "angle_deg": 45,
+      "frames": 10,
+      "mean_replica_probability": 0.17467425141688359,
+      "predicted_replica": false,
+      "person_found_frames": 3,
+      "capture_group_id": "45/real_10_02_clip_002_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone1/45/real_10_02_clip_003_1080p_none_10fps_every10frames",
+      "source_category": "real",
+      "drone": "drone1",
+      "angle_deg": 45,
+      "frames": 10,
+      "mean_replica_probability": 0.12477097271091167,
+      "predicted_replica": false,
+      "person_found_frames": 9,
+      "capture_group_id": "45/real_10_02_clip_003_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone1/45/real_10_02_clip_004_1080p_none_10fps_every10frames",
+      "source_category": "real",
+      "drone": "drone1",
+      "angle_deg": 45,
+      "frames": 10,
+      "mean_replica_probability": 0.13426373290059498,
+      "predicted_replica": false,
+      "person_found_frames": 8,
+      "capture_group_id": "45/real_10_02_clip_004_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone1/45/real_10_02_clip_005_1080p_none_10fps_every10frames",
+      "source_category": "real",
+      "drone": "drone1",
+      "angle_deg": 45,
+      "frames": 10,
+      "mean_replica_probability": 0.34570248289840694,
+      "predicted_replica": false,
+      "person_found_frames": 9,
+      "capture_group_id": "45/real_10_02_clip_005_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone1/45/real_10_02_clip_006_1080p_none_10fps_every10frames",
+      "source_category": "real",
+      "drone": "drone1",
+      "angle_deg": 45,
+      "frames": 10,
+      "mean_replica_probability": 0.12283573739596428,
+      "predicted_replica": false,
+      "person_found_frames": 10,
+      "capture_group_id": "45/real_10_02_clip_006_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone1/45/real_10_02_clip_007_1080p_none_10fps_every10frames",
+      "source_category": "real",
+      "drone": "drone1",
+      "angle_deg": 45,
+      "frames": 10,
+      "mean_replica_probability": 0.08549518932150901,
+      "predicted_replica": false,
+      "person_found_frames": 10,
+      "capture_group_id": "45/real_10_02_clip_007_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone1/45/real_10_05_clip_000_1080p_none_10fps_every10frames",
+      "source_category": "real",
+      "drone": "drone1",
+      "angle_deg": 45,
+      "frames": 10,
+      "mean_replica_probability": 0.31735289585190873,
+      "predicted_replica": false,
+      "person_found_frames": 10,
+      "capture_group_id": "45/real_10_05_clip_000_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone1/45/real_10_05_clip_001_1080p_none_10fps_every10frames",
+      "source_category": "real",
+      "drone": "drone1",
+      "angle_deg": 45,
+      "frames": 10,
+      "mean_replica_probability": 0.5137269020506212,
+      "predicted_replica": true,
+      "person_found_frames": 10,
+      "capture_group_id": "45/real_10_05_clip_001_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone1/45/real_10_05_clip_002_1080p_none_10fps_every10frames",
+      "source_category": "real",
+      "drone": "drone1",
+      "angle_deg": 45,
+      "frames": 10,
+      "mean_replica_probability": 0.21727629855779776,
+      "predicted_replica": false,
+      "person_found_frames": 7,
+      "capture_group_id": "45/real_10_05_clip_002_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone1/45/real_10_05_clip_003_1080p_none_10fps_every10frames",
+      "source_category": "real",
+      "drone": "drone1",
+      "angle_deg": 45,
+      "frames": 10,
+      "mean_replica_probability": 0.1857840550711825,
+      "predicted_replica": false,
+      "person_found_frames": 8,
+      "capture_group_id": "45/real_10_05_clip_003_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone1/45/real_10_05_clip_004_1080p_none_10fps_every10frames",
+      "source_category": "real",
+      "drone": "drone1",
+      "angle_deg": 45,
+      "frames": 10,
+      "mean_replica_probability": 0.10950266804758171,
+      "predicted_replica": false,
+      "person_found_frames": 3,
+      "capture_group_id": "45/real_10_05_clip_004_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone1/45/real_10_05_clip_005_1080p_none_10fps_every10frames",
+      "source_category": "real",
+      "drone": "drone1",
+      "angle_deg": 45,
+      "frames": 10,
+      "mean_replica_probability": 0.13388914509268776,
+      "predicted_replica": false,
+      "person_found_frames": 2,
+      "capture_group_id": "45/real_10_05_clip_005_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone1/45/real_10_05_clip_006_1080p_none_10fps_every10frames",
+      "source_category": "real",
+      "drone": "drone1",
+      "angle_deg": 45,
+      "frames": 10,
+      "mean_replica_probability": 0.13366041587284896,
+      "predicted_replica": false,
+      "person_found_frames": 4,
+      "capture_group_id": "45/real_10_05_clip_006_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone1/45/real_10_05_clip_007_1080p_none_10fps_every10frames",
+      "source_category": "real",
+      "drone": "drone1",
+      "angle_deg": 45,
+      "frames": 10,
+      "mean_replica_probability": 0.19873736233282102,
+      "predicted_replica": false,
+      "person_found_frames": 10,
+      "capture_group_id": "45/real_10_05_clip_007_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone1/90/falso_05_02_clip_000_1080p_none_10fps_every10frames",
+      "source_category": "falso",
+      "drone": "drone1",
+      "angle_deg": 90,
+      "frames": 10,
+      "mean_replica_probability": 0.580973109915149,
+      "predicted_replica": true,
+      "person_found_frames": 10,
+      "capture_group_id": "90/falso_05_02_clip_000_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone1/90/falso_05_02_clip_001_1080p_none_10fps_every10frames",
+      "source_category": "falso",
+      "drone": "drone1",
+      "angle_deg": 90,
+      "frames": 10,
+      "mean_replica_probability": 0.39212533607202094,
+      "predicted_replica": false,
+      "person_found_frames": 10,
+      "capture_group_id": "90/falso_05_02_clip_001_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone1/90/falso_05_02_clip_002_1080p_none_10fps_every10frames",
+      "source_category": "falso",
+      "drone": "drone1",
+      "angle_deg": 90,
+      "frames": 10,
+      "mean_replica_probability": 0.4350741616201093,
+      "predicted_replica": false,
+      "person_found_frames": 10,
+      "capture_group_id": "90/falso_05_02_clip_002_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone1/90/falso_05_02_clip_003_1080p_none_10fps_every10frames",
+      "source_category": "falso",
+      "drone": "drone1",
+      "angle_deg": 90,
+      "frames": 10,
+      "mean_replica_probability": 0.4213886842011477,
+      "predicted_replica": false,
+      "person_found_frames": 10,
+      "capture_group_id": "90/falso_05_02_clip_003_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone1/90/falso_05_02_clip_004_1080p_none_10fps_every10frames",
+      "source_category": "falso",
+      "drone": "drone1",
+      "angle_deg": 90,
+      "frames": 10,
+      "mean_replica_probability": 0.3704523847683428,
+      "predicted_replica": false,
+      "person_found_frames": 10,
+      "capture_group_id": "90/falso_05_02_clip_004_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone1/90/falso_05_02_clip_005_1080p_none_10fps_every10frames",
+      "source_category": "falso",
+      "drone": "drone1",
+      "angle_deg": 90,
+      "frames": 10,
+      "mean_replica_probability": 0.3970964894778509,
+      "predicted_replica": false,
+      "person_found_frames": 10,
+      "capture_group_id": "90/falso_05_02_clip_005_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone1/90/falso_05_02_clip_006_1080p_none_10fps_every10frames",
+      "source_category": "falso",
+      "drone": "drone1",
+      "angle_deg": 90,
+      "frames": 10,
+      "mean_replica_probability": 0.4826905338518507,
+      "predicted_replica": false,
+      "person_found_frames": 10,
+      "capture_group_id": "90/falso_05_02_clip_006_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone1/90/falso_05_02_clip_007_1080p_none_10fps_every10frames",
+      "source_category": "falso",
+      "drone": "drone1",
+      "angle_deg": 90,
+      "frames": 10,
+      "mean_replica_probability": 0.28445202658173774,
+      "predicted_replica": false,
+      "person_found_frames": 10,
+      "capture_group_id": "90/falso_05_02_clip_007_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone1/90/falso_05_05_clip_000_1080p_none_10fps_every10frames",
+      "source_category": "falso",
+      "drone": "drone1",
+      "angle_deg": 90,
+      "frames": 10,
+      "mean_replica_probability": 0.3766489178757469,
+      "predicted_replica": false,
+      "person_found_frames": 10,
+      "capture_group_id": "90/falso_05_05_clip_000_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone1/90/falso_05_05_clip_001_1080p_none_10fps_every10frames",
+      "source_category": "falso",
+      "drone": "drone1",
+      "angle_deg": 90,
+      "frames": 10,
+      "mean_replica_probability": 0.44079349157147496,
+      "predicted_replica": false,
+      "person_found_frames": 10,
+      "capture_group_id": "90/falso_05_05_clip_001_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone1/90/falso_05_05_clip_002_1080p_none_10fps_every10frames",
+      "source_category": "falso",
+      "drone": "drone1",
+      "angle_deg": 90,
+      "frames": 10,
+      "mean_replica_probability": 0.4996970450230934,
+      "predicted_replica": false,
+      "person_found_frames": 10,
+      "capture_group_id": "90/falso_05_05_clip_002_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone1/90/falso_05_05_clip_003_1080p_none_10fps_every10frames",
+      "source_category": "falso",
+      "drone": "drone1",
+      "angle_deg": 90,
+      "frames": 10,
+      "mean_replica_probability": 0.5121262232084773,
+      "predicted_replica": true,
+      "person_found_frames": 10,
+      "capture_group_id": "90/falso_05_05_clip_003_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone1/90/falso_05_05_clip_004_1080p_none_10fps_every10frames",
+      "source_category": "falso",
+      "drone": "drone1",
+      "angle_deg": 90,
+      "frames": 10,
+      "mean_replica_probability": 0.42168615104794993,
+      "predicted_replica": false,
+      "person_found_frames": 10,
+      "capture_group_id": "90/falso_05_05_clip_004_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone1/90/falso_05_05_clip_005_1080p_none_10fps_every10frames",
+      "source_category": "falso",
+      "drone": "drone1",
+      "angle_deg": 90,
+      "frames": 10,
+      "mean_replica_probability": 0.39242402080596406,
+      "predicted_replica": false,
+      "person_found_frames": 10,
+      "capture_group_id": "90/falso_05_05_clip_005_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone1/90/falso_05_05_clip_006_1080p_none_10fps_every10frames",
+      "source_category": "falso",
+      "drone": "drone1",
+      "angle_deg": 90,
+      "frames": 10,
+      "mean_replica_probability": 0.4857478734425526,
+      "predicted_replica": false,
+      "person_found_frames": 10,
+      "capture_group_id": "90/falso_05_05_clip_006_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone1/90/falso_05_05_clip_007_1080p_none_10fps_every10frames",
+      "source_category": "falso",
+      "drone": "drone1",
+      "angle_deg": 90,
+      "frames": 10,
+      "mean_replica_probability": 0.397596594334073,
+      "predicted_replica": false,
+      "person_found_frames": 10,
+      "capture_group_id": "90/falso_05_05_clip_007_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone1/90/falso_10_02_clip_000_1080p_none_10fps_every10frames",
+      "source_category": "falso",
+      "drone": "drone1",
+      "angle_deg": 90,
+      "frames": 10,
+      "mean_replica_probability": 0.7246512412259853,
+      "predicted_replica": true,
+      "person_found_frames": 10,
+      "capture_group_id": "90/falso_10_02_clip_000_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone1/90/falso_10_02_clip_001_1080p_none_10fps_every10frames",
+      "source_category": "falso",
+      "drone": "drone1",
+      "angle_deg": 90,
+      "frames": 10,
+      "mean_replica_probability": 0.40206186935972943,
+      "predicted_replica": false,
+      "person_found_frames": 7,
+      "capture_group_id": "90/falso_10_02_clip_001_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone1/90/falso_10_02_clip_002_1080p_none_10fps_every10frames",
+      "source_category": "falso",
+      "drone": "drone1",
+      "angle_deg": 90,
+      "frames": 10,
+      "mean_replica_probability": 0.23833932116966627,
+      "predicted_replica": false,
+      "person_found_frames": 4,
+      "capture_group_id": "90/falso_10_02_clip_002_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone1/90/falso_10_02_clip_003_1080p_none_10fps_every10frames",
+      "source_category": "falso",
+      "drone": "drone1",
+      "angle_deg": 90,
+      "frames": 10,
+      "mean_replica_probability": 0.25119415912461784,
+      "predicted_replica": false,
+      "person_found_frames": 8,
+      "capture_group_id": "90/falso_10_02_clip_003_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone1/90/falso_10_02_clip_004_1080p_none_10fps_every10frames",
+      "source_category": "falso",
+      "drone": "drone1",
+      "angle_deg": 90,
+      "frames": 10,
+      "mean_replica_probability": 0.12798762073222159,
+      "predicted_replica": false,
+      "person_found_frames": 4,
+      "capture_group_id": "90/falso_10_02_clip_004_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone1/90/falso_10_02_clip_005_1080p_none_10fps_every10frames",
+      "source_category": "falso",
+      "drone": "drone1",
+      "angle_deg": 90,
+      "frames": 10,
+      "mean_replica_probability": 0.41018522947034414,
+      "predicted_replica": false,
+      "person_found_frames": 7,
+      "capture_group_id": "90/falso_10_02_clip_005_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone1/90/falso_10_02_clip_006_1080p_none_10fps_every10frames",
+      "source_category": "falso",
+      "drone": "drone1",
+      "angle_deg": 90,
+      "frames": 10,
+      "mean_replica_probability": 0.40584475684870513,
+      "predicted_replica": false,
+      "person_found_frames": 8,
+      "capture_group_id": "90/falso_10_02_clip_006_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone1/90/falso_10_02_clip_007_1080p_none_10fps_every10frames",
+      "source_category": "falso",
+      "drone": "drone1",
+      "angle_deg": 90,
+      "frames": 10,
+      "mean_replica_probability": 0.20813796075647062,
+      "predicted_replica": false,
+      "person_found_frames": 8,
+      "capture_group_id": "90/falso_10_02_clip_007_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone1/90/falso_10_05_clip_000_1080p_none_10fps_every10frames",
+      "source_category": "falso",
+      "drone": "drone1",
+      "angle_deg": 90,
+      "frames": 10,
+      "mean_replica_probability": 0.4903313839813449,
+      "predicted_replica": false,
+      "person_found_frames": 10,
+      "capture_group_id": "90/falso_10_05_clip_000_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone1/90/falso_10_05_clip_001_1080p_none_10fps_every10frames",
+      "source_category": "falso",
+      "drone": "drone1",
+      "angle_deg": 90,
+      "frames": 10,
+      "mean_replica_probability": 0.5475562160390862,
+      "predicted_replica": true,
+      "person_found_frames": 9,
+      "capture_group_id": "90/falso_10_05_clip_001_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone1/90/falso_10_05_clip_002_1080p_none_10fps_every10frames",
+      "source_category": "falso",
+      "drone": "drone1",
+      "angle_deg": 90,
+      "frames": 10,
+      "mean_replica_probability": 0.6554578540920649,
+      "predicted_replica": true,
+      "person_found_frames": 10,
+      "capture_group_id": "90/falso_10_05_clip_002_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone1/90/falso_10_05_clip_003_1080p_none_10fps_every10frames",
+      "source_category": "falso",
+      "drone": "drone1",
+      "angle_deg": 90,
+      "frames": 10,
+      "mean_replica_probability": 0.49491271791269253,
+      "predicted_replica": false,
+      "person_found_frames": 10,
+      "capture_group_id": "90/falso_10_05_clip_003_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone1/90/falso_10_05_clip_004_1080p_none_10fps_every10frames",
+      "source_category": "falso",
+      "drone": "drone1",
+      "angle_deg": 90,
+      "frames": 10,
+      "mean_replica_probability": 0.44014533976216086,
+      "predicted_replica": false,
+      "person_found_frames": 8,
+      "capture_group_id": "90/falso_10_05_clip_004_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone1/90/falso_10_05_clip_005_1080p_none_10fps_every10frames",
+      "source_category": "falso",
+      "drone": "drone1",
+      "angle_deg": 90,
+      "frames": 10,
+      "mean_replica_probability": 0.3862159249349743,
+      "predicted_replica": false,
+      "person_found_frames": 5,
+      "capture_group_id": "90/falso_10_05_clip_005_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone1/90/falso_10_05_clip_006_1080p_none_10fps_every10frames",
+      "source_category": "falso",
+      "drone": "drone1",
+      "angle_deg": 90,
+      "frames": 10,
+      "mean_replica_probability": 0.322604277886449,
+      "predicted_replica": false,
+      "person_found_frames": 5,
+      "capture_group_id": "90/falso_10_05_clip_006_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone1/90/falso_10_05_clip_007_1080p_none_10fps_every10frames",
+      "source_category": "falso",
+      "drone": "drone1",
+      "angle_deg": 90,
+      "frames": 10,
+      "mean_replica_probability": 0.3141822819528181,
+      "predicted_replica": false,
+      "person_found_frames": 10,
+      "capture_group_id": "90/falso_10_05_clip_007_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone1/90/real_05_02_clip_000_1080p_none_10fps_every10frames",
+      "source_category": "real",
+      "drone": "drone1",
+      "angle_deg": 90,
+      "frames": 10,
+      "mean_replica_probability": 0.630774552122219,
+      "predicted_replica": true,
+      "person_found_frames": 10,
+      "capture_group_id": "90/real_05_02_clip_000_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone1/90/real_05_02_clip_001_1080p_none_10fps_every10frames",
+      "source_category": "real",
+      "drone": "drone1",
+      "angle_deg": 90,
+      "frames": 10,
+      "mean_replica_probability": 0.5445367025199009,
+      "predicted_replica": true,
+      "person_found_frames": 10,
+      "capture_group_id": "90/real_05_02_clip_001_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone1/90/real_05_02_clip_002_1080p_none_10fps_every10frames",
+      "source_category": "real",
+      "drone": "drone1",
+      "angle_deg": 90,
+      "frames": 10,
+      "mean_replica_probability": 0.32168638738141475,
+      "predicted_replica": false,
+      "person_found_frames": 10,
+      "capture_group_id": "90/real_05_02_clip_002_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone1/90/real_05_02_clip_003_1080p_none_10fps_every10frames",
+      "source_category": "real",
+      "drone": "drone1",
+      "angle_deg": 90,
+      "frames": 10,
+      "mean_replica_probability": 0.2119242779599984,
+      "predicted_replica": false,
+      "person_found_frames": 10,
+      "capture_group_id": "90/real_05_02_clip_003_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone1/90/real_05_02_clip_004_1080p_none_10fps_every10frames",
+      "source_category": "real",
+      "drone": "drone1",
+      "angle_deg": 90,
+      "frames": 10,
+      "mean_replica_probability": 0.14005695402009732,
+      "predicted_replica": false,
+      "person_found_frames": 10,
+      "capture_group_id": "90/real_05_02_clip_004_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone1/90/real_05_02_clip_005_1080p_none_10fps_every10frames",
+      "source_category": "real",
+      "drone": "drone1",
+      "angle_deg": 90,
+      "frames": 10,
+      "mean_replica_probability": 0.5966804073997996,
+      "predicted_replica": true,
+      "person_found_frames": 10,
+      "capture_group_id": "90/real_05_02_clip_005_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone1/90/real_05_02_clip_006_1080p_none_10fps_every10frames",
+      "source_category": "real",
+      "drone": "drone1",
+      "angle_deg": 90,
+      "frames": 10,
+      "mean_replica_probability": 0.2971774194675708,
+      "predicted_replica": false,
+      "person_found_frames": 10,
+      "capture_group_id": "90/real_05_02_clip_006_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone1/90/real_05_02_clip_007_1080p_none_10fps_every10frames",
+      "source_category": "real",
+      "drone": "drone1",
+      "angle_deg": 90,
+      "frames": 10,
+      "mean_replica_probability": 0.16944502475396747,
+      "predicted_replica": false,
+      "person_found_frames": 10,
+      "capture_group_id": "90/real_05_02_clip_007_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone1/90/real_05_05_clip_000_1080p_none_10fps_every10frames",
+      "source_category": "real",
+      "drone": "drone1",
+      "angle_deg": 90,
+      "frames": 10,
+      "mean_replica_probability": 0.5662726055384921,
+      "predicted_replica": true,
+      "person_found_frames": 10,
+      "capture_group_id": "90/real_05_05_clip_000_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone1/90/real_05_05_clip_001_1080p_none_10fps_every10frames",
+      "source_category": "real",
+      "drone": "drone1",
+      "angle_deg": 90,
+      "frames": 10,
+      "mean_replica_probability": 0.34266310705296993,
+      "predicted_replica": false,
+      "person_found_frames": 10,
+      "capture_group_id": "90/real_05_05_clip_001_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone1/90/real_05_05_clip_002_1080p_none_10fps_every10frames",
+      "source_category": "real",
+      "drone": "drone1",
+      "angle_deg": 90,
+      "frames": 10,
+      "mean_replica_probability": 0.24273475646512238,
+      "predicted_replica": false,
+      "person_found_frames": 10,
+      "capture_group_id": "90/real_05_05_clip_002_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone1/90/real_05_05_clip_003_1080p_none_10fps_every10frames",
+      "source_category": "real",
+      "drone": "drone1",
+      "angle_deg": 90,
+      "frames": 10,
+      "mean_replica_probability": 0.29150252648412445,
+      "predicted_replica": false,
+      "person_found_frames": 10,
+      "capture_group_id": "90/real_05_05_clip_003_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone1/90/real_05_05_clip_004_1080p_none_10fps_every10frames",
+      "source_category": "real",
+      "drone": "drone1",
+      "angle_deg": 90,
+      "frames": 10,
+      "mean_replica_probability": 0.30671973895895743,
+      "predicted_replica": false,
+      "person_found_frames": 10,
+      "capture_group_id": "90/real_05_05_clip_004_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone1/90/real_05_05_clip_005_1080p_none_10fps_every10frames",
+      "source_category": "real",
+      "drone": "drone1",
+      "angle_deg": 90,
+      "frames": 10,
+      "mean_replica_probability": 0.4410181228979903,
+      "predicted_replica": false,
+      "person_found_frames": 10,
+      "capture_group_id": "90/real_05_05_clip_005_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone1/90/real_05_05_clip_006_1080p_none_10fps_every10frames",
+      "source_category": "real",
+      "drone": "drone1",
+      "angle_deg": 90,
+      "frames": 10,
+      "mean_replica_probability": 0.5127831290452921,
+      "predicted_replica": true,
+      "person_found_frames": 10,
+      "capture_group_id": "90/real_05_05_clip_006_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone1/90/real_05_05_clip_007_1080p_none_10fps_every10frames",
+      "source_category": "real",
+      "drone": "drone1",
+      "angle_deg": 90,
+      "frames": 10,
+      "mean_replica_probability": 0.27861590881287274,
+      "predicted_replica": false,
+      "person_found_frames": 10,
+      "capture_group_id": "90/real_05_05_clip_007_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone1/90/real_05_05_clip_008_1080p_none_10fps_every10frames",
+      "source_category": "real",
+      "drone": "drone1",
+      "angle_deg": 90,
+      "frames": 10,
+      "mean_replica_probability": 0.29407795462907044,
+      "predicted_replica": false,
+      "person_found_frames": 7,
+      "capture_group_id": "90/real_05_05_clip_008_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone1/90/real_05_05_clip_009_1080p_none_10fps_every10frames",
+      "source_category": "real",
+      "drone": "drone1",
+      "angle_deg": 90,
+      "frames": 10,
+      "mean_replica_probability": 0.05465645569179165,
+      "predicted_replica": false,
+      "person_found_frames": 0,
+      "capture_group_id": "90/real_05_05_clip_009_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone1/90/real_05_05_clip_010_1080p_none_10fps_every10frames",
+      "source_category": "real",
+      "drone": "drone1",
+      "angle_deg": 90,
+      "frames": 10,
+      "mean_replica_probability": 0.061721229757619935,
+      "predicted_replica": false,
+      "person_found_frames": 0,
+      "capture_group_id": "90/real_05_05_clip_010_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone1/90/real_05_05_clip_011_1080p_none_10fps_every10frames",
+      "source_category": "real",
+      "drone": "drone1",
+      "angle_deg": 90,
+      "frames": 10,
+      "mean_replica_probability": 0.05587681778860869,
+      "predicted_replica": false,
+      "person_found_frames": 0,
+      "capture_group_id": "90/real_05_05_clip_011_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone1/90/real_05_05_clip_012_1080p_none_10fps_every10frames",
+      "source_category": "real",
+      "drone": "drone1",
+      "angle_deg": 90,
+      "frames": 10,
+      "mean_replica_probability": 0.03788119158317218,
+      "predicted_replica": false,
+      "person_found_frames": 1,
+      "capture_group_id": "90/real_05_05_clip_012_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone1/90/real_05_05_clip_013_1080p_none_10fps_every10frames",
+      "source_category": "real",
+      "drone": "drone1",
+      "angle_deg": 90,
+      "frames": 10,
+      "mean_replica_probability": 0.03825133676990737,
+      "predicted_replica": false,
+      "person_found_frames": 0,
+      "capture_group_id": "90/real_05_05_clip_013_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone1/90/real_05_05_clip_014_1080p_none_10fps_every10frames",
+      "source_category": "real",
+      "drone": "drone1",
+      "angle_deg": 90,
+      "frames": 10,
+      "mean_replica_probability": 0.18411403100934207,
+      "predicted_replica": false,
+      "person_found_frames": 6,
+      "capture_group_id": "90/real_05_05_clip_014_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone1/90/real_05_05_clip_015_1080p_none_10fps_every10frames",
+      "source_category": "real",
+      "drone": "drone1",
+      "angle_deg": 90,
+      "frames": 10,
+      "mean_replica_probability": 0.23152542092992195,
+      "predicted_replica": false,
+      "person_found_frames": 8,
+      "capture_group_id": "90/real_05_05_clip_015_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone1/90/real_10_02_clip_000_1080p_none_10fps_every10frames",
+      "source_category": "real",
+      "drone": "drone1",
+      "angle_deg": 90,
+      "frames": 10,
+      "mean_replica_probability": 0.7843680934761149,
+      "predicted_replica": true,
+      "person_found_frames": 10,
+      "capture_group_id": "90/real_10_02_clip_000_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone1/90/real_10_02_clip_001_1080p_none_10fps_every10frames",
+      "source_category": "real",
+      "drone": "drone1",
+      "angle_deg": 90,
+      "frames": 10,
+      "mean_replica_probability": 0.7026769009846572,
+      "predicted_replica": true,
+      "person_found_frames": 10,
+      "capture_group_id": "90/real_10_02_clip_001_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone1/90/real_10_02_clip_002_1080p_none_10fps_every10frames",
+      "source_category": "real",
+      "drone": "drone1",
+      "angle_deg": 90,
+      "frames": 10,
+      "mean_replica_probability": 0.4349438444886592,
+      "predicted_replica": false,
+      "person_found_frames": 8,
+      "capture_group_id": "90/real_10_02_clip_002_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone1/90/real_10_02_clip_003_1080p_none_10fps_every10frames",
+      "source_category": "real",
+      "drone": "drone1",
+      "angle_deg": 90,
+      "frames": 10,
+      "mean_replica_probability": 0.15598550000863687,
+      "predicted_replica": false,
+      "person_found_frames": 7,
+      "capture_group_id": "90/real_10_02_clip_003_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone1/90/real_10_02_clip_004_1080p_none_10fps_every10frames",
+      "source_category": "real",
+      "drone": "drone1",
+      "angle_deg": 90,
+      "frames": 10,
+      "mean_replica_probability": 0.14248579007134646,
+      "predicted_replica": false,
+      "person_found_frames": 7,
+      "capture_group_id": "90/real_10_02_clip_004_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone1/90/real_10_02_clip_005_1080p_none_10fps_every10frames",
+      "source_category": "real",
+      "drone": "drone1",
+      "angle_deg": 90,
+      "frames": 10,
+      "mean_replica_probability": 0.32411491205579424,
+      "predicted_replica": false,
+      "person_found_frames": 6,
+      "capture_group_id": "90/real_10_02_clip_005_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone1/90/real_10_02_clip_006_1080p_none_10fps_every10frames",
+      "source_category": "real",
+      "drone": "drone1",
+      "angle_deg": 90,
+      "frames": 10,
+      "mean_replica_probability": 0.2516471355526972,
+      "predicted_replica": false,
+      "person_found_frames": 10,
+      "capture_group_id": "90/real_10_02_clip_006_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone1/90/real_10_02_clip_007_1080p_none_10fps_every10frames",
+      "source_category": "real",
+      "drone": "drone1",
+      "angle_deg": 90,
+      "frames": 10,
+      "mean_replica_probability": 0.1497603060233065,
+      "predicted_replica": false,
+      "person_found_frames": 10,
+      "capture_group_id": "90/real_10_02_clip_007_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone1/90/real_10_05_clip_000_1080p_none_10fps_every10frames",
+      "source_category": "real",
+      "drone": "drone1",
+      "angle_deg": 90,
+      "frames": 10,
+      "mean_replica_probability": 0.5217237097126899,
+      "predicted_replica": true,
+      "person_found_frames": 10,
+      "capture_group_id": "90/real_10_05_clip_000_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone1/90/real_10_05_clip_001_1080p_none_10fps_every10frames",
+      "source_category": "real",
+      "drone": "drone1",
+      "angle_deg": 90,
+      "frames": 10,
+      "mean_replica_probability": 0.39843156528857826,
+      "predicted_replica": false,
+      "person_found_frames": 10,
+      "capture_group_id": "90/real_10_05_clip_001_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone1/90/real_10_05_clip_002_1080p_none_10fps_every10frames",
+      "source_category": "real",
+      "drone": "drone1",
+      "angle_deg": 90,
+      "frames": 10,
+      "mean_replica_probability": 0.24899299841141484,
+      "predicted_replica": false,
+      "person_found_frames": 10,
+      "capture_group_id": "90/real_10_05_clip_002_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone1/90/real_10_05_clip_003_1080p_none_10fps_every10frames",
+      "source_category": "real",
+      "drone": "drone1",
+      "angle_deg": 90,
+      "frames": 10,
+      "mean_replica_probability": 0.26858375001398177,
+      "predicted_replica": false,
+      "person_found_frames": 10,
+      "capture_group_id": "90/real_10_05_clip_003_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone1/90/real_10_05_clip_004_1080p_none_10fps_every10frames",
+      "source_category": "real",
+      "drone": "drone1",
+      "angle_deg": 90,
+      "frames": 10,
+      "mean_replica_probability": 0.39346725981757114,
+      "predicted_replica": false,
+      "person_found_frames": 10,
+      "capture_group_id": "90/real_10_05_clip_004_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone2/45/falso_05_02_clip_000_1080p_none_10fps_every10frames",
+      "source_category": "falso",
+      "drone": "drone2",
+      "angle_deg": 45,
+      "frames": 10,
+      "mean_replica_probability": 0.18711278092788622,
+      "predicted_replica": false,
+      "person_found_frames": 10,
+      "capture_group_id": "45/falso_05_02_clip_000_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone2/45/falso_05_02_clip_001_1080p_none_10fps_every10frames",
+      "source_category": "falso",
+      "drone": "drone2",
+      "angle_deg": 45,
+      "frames": 10,
+      "mean_replica_probability": 0.3309930303149603,
+      "predicted_replica": false,
+      "person_found_frames": 10,
+      "capture_group_id": "45/falso_05_02_clip_001_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone2/45/falso_05_02_clip_002_1080p_none_10fps_every10frames",
+      "source_category": "falso",
+      "drone": "drone2",
+      "angle_deg": 45,
+      "frames": 10,
+      "mean_replica_probability": 0.41057948589012155,
+      "predicted_replica": false,
+      "person_found_frames": 10,
+      "capture_group_id": "45/falso_05_02_clip_002_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone2/45/falso_05_02_clip_003_1080p_none_10fps_every10frames",
+      "source_category": "falso",
+      "drone": "drone2",
+      "angle_deg": 45,
+      "frames": 10,
+      "mean_replica_probability": 0.482595593110816,
+      "predicted_replica": false,
+      "person_found_frames": 10,
+      "capture_group_id": "45/falso_05_02_clip_003_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone2/45/falso_05_02_clip_004_1080p_none_10fps_every10frames",
+      "source_category": "falso",
+      "drone": "drone2",
+      "angle_deg": 45,
+      "frames": 10,
+      "mean_replica_probability": 0.5349452919262333,
+      "predicted_replica": true,
+      "person_found_frames": 10,
+      "capture_group_id": "45/falso_05_02_clip_004_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone2/45/falso_05_02_clip_005_1080p_none_10fps_every10frames",
+      "source_category": "falso",
+      "drone": "drone2",
+      "angle_deg": 45,
+      "frames": 10,
+      "mean_replica_probability": 0.5089886920141681,
+      "predicted_replica": true,
+      "person_found_frames": 10,
+      "capture_group_id": "45/falso_05_02_clip_005_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone2/45/falso_05_02_clip_006_1080p_none_10fps_every10frames",
+      "source_category": "falso",
+      "drone": "drone2",
+      "angle_deg": 45,
+      "frames": 10,
+      "mean_replica_probability": 0.4149921280352368,
+      "predicted_replica": false,
+      "person_found_frames": 10,
+      "capture_group_id": "45/falso_05_02_clip_006_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone2/45/falso_05_02_clip_007_1080p_none_10fps_every10frames",
+      "source_category": "falso",
+      "drone": "drone2",
+      "angle_deg": 45,
+      "frames": 10,
+      "mean_replica_probability": 0.3701797140158951,
+      "predicted_replica": false,
+      "person_found_frames": 10,
+      "capture_group_id": "45/falso_05_02_clip_007_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone2/45/falso_05_05_clip_000_1080p_none_10fps_every10frames",
+      "source_category": "falso",
+      "drone": "drone2",
+      "angle_deg": 45,
+      "frames": 10,
+      "mean_replica_probability": 0.27378223522327555,
+      "predicted_replica": false,
+      "person_found_frames": 10,
+      "capture_group_id": "45/falso_05_05_clip_000_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone2/45/falso_05_05_clip_001_1080p_none_10fps_every10frames",
+      "source_category": "falso",
+      "drone": "drone2",
+      "angle_deg": 45,
+      "frames": 10,
+      "mean_replica_probability": 0.20848535926981854,
+      "predicted_replica": false,
+      "person_found_frames": 3,
+      "capture_group_id": "45/falso_05_05_clip_001_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone2/45/falso_05_05_clip_002_1080p_none_10fps_every10frames",
+      "source_category": "falso",
+      "drone": "drone2",
+      "angle_deg": 45,
+      "frames": 10,
+      "mean_replica_probability": 0.4602262948901215,
+      "predicted_replica": false,
+      "person_found_frames": 7,
+      "capture_group_id": "45/falso_05_05_clip_002_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone2/45/falso_05_05_clip_003_1080p_none_10fps_every10frames",
+      "source_category": "falso",
+      "drone": "drone2",
+      "angle_deg": 45,
+      "frames": 10,
+      "mean_replica_probability": 0.5655158396115962,
+      "predicted_replica": true,
+      "person_found_frames": 9,
+      "capture_group_id": "45/falso_05_05_clip_003_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone2/45/falso_05_05_clip_004_1080p_none_10fps_every10frames",
+      "source_category": "falso",
+      "drone": "drone2",
+      "angle_deg": 45,
+      "frames": 10,
+      "mean_replica_probability": 0.44995032910657623,
+      "predicted_replica": false,
+      "person_found_frames": 9,
+      "capture_group_id": "45/falso_05_05_clip_004_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone2/45/falso_05_05_clip_005_1080p_none_10fps_every10frames",
+      "source_category": "falso",
+      "drone": "drone2",
+      "angle_deg": 45,
+      "frames": 10,
+      "mean_replica_probability": 0.37207429115076956,
+      "predicted_replica": false,
+      "person_found_frames": 8,
+      "capture_group_id": "45/falso_05_05_clip_005_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone2/45/falso_05_05_clip_006_1080p_none_10fps_every10frames",
+      "source_category": "falso",
+      "drone": "drone2",
+      "angle_deg": 45,
+      "frames": 10,
+      "mean_replica_probability": 0.3213660627102365,
+      "predicted_replica": false,
+      "person_found_frames": 5,
+      "capture_group_id": "45/falso_05_05_clip_006_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone2/45/falso_05_05_clip_007_1080p_none_10fps_every10frames",
+      "source_category": "falso",
+      "drone": "drone2",
+      "angle_deg": 45,
+      "frames": 10,
+      "mean_replica_probability": 0.14876228254180385,
+      "predicted_replica": false,
+      "person_found_frames": 3,
+      "capture_group_id": "45/falso_05_05_clip_007_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone2/45/falso_10_02_clip_000_1080p_none_10fps_every10frames",
+      "source_category": "falso",
+      "drone": "drone2",
+      "angle_deg": 45,
+      "frames": 10,
+      "mean_replica_probability": 0.11392247584547806,
+      "predicted_replica": false,
+      "person_found_frames": 9,
+      "capture_group_id": "45/falso_10_02_clip_000_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone2/45/falso_10_02_clip_001_1080p_none_10fps_every10frames",
+      "source_category": "falso",
+      "drone": "drone2",
+      "angle_deg": 45,
+      "frames": 10,
+      "mean_replica_probability": 0.3873358904714191,
+      "predicted_replica": false,
+      "person_found_frames": 9,
+      "capture_group_id": "45/falso_10_02_clip_001_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone2/45/falso_10_02_clip_002_1080p_none_10fps_every10frames",
+      "source_category": "falso",
+      "drone": "drone2",
+      "angle_deg": 45,
+      "frames": 10,
+      "mean_replica_probability": 0.4995357410792648,
+      "predicted_replica": false,
+      "person_found_frames": 10,
+      "capture_group_id": "45/falso_10_02_clip_002_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone2/45/falso_10_02_clip_003_1080p_none_10fps_every10frames",
+      "source_category": "falso",
+      "drone": "drone2",
+      "angle_deg": 45,
+      "frames": 10,
+      "mean_replica_probability": 0.4905937089816389,
+      "predicted_replica": false,
+      "person_found_frames": 9,
+      "capture_group_id": "45/falso_10_02_clip_003_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone2/45/falso_10_02_clip_004_1080p_none_10fps_every10frames",
+      "source_category": "falso",
+      "drone": "drone2",
+      "angle_deg": 45,
+      "frames": 10,
+      "mean_replica_probability": 0.34874270910215693,
+      "predicted_replica": false,
+      "person_found_frames": 10,
+      "capture_group_id": "45/falso_10_02_clip_004_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone2/45/falso_10_02_clip_005_1080p_none_10fps_every10frames",
+      "source_category": "falso",
+      "drone": "drone2",
+      "angle_deg": 45,
+      "frames": 10,
+      "mean_replica_probability": 0.24636901808880185,
+      "predicted_replica": false,
+      "person_found_frames": 6,
+      "capture_group_id": "45/falso_10_02_clip_005_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone2/45/falso_10_02_clip_006_1080p_none_10fps_every10frames",
+      "source_category": "falso",
+      "drone": "drone2",
+      "angle_deg": 45,
+      "frames": 10,
+      "mean_replica_probability": 0.29090302137706725,
+      "predicted_replica": false,
+      "person_found_frames": 5,
+      "capture_group_id": "45/falso_10_02_clip_006_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone2/45/falso_10_02_clip_007_1080p_none_10fps_every10frames",
+      "source_category": "falso",
+      "drone": "drone2",
+      "angle_deg": 45,
+      "frames": 10,
+      "mean_replica_probability": 0.3050227046835713,
+      "predicted_replica": false,
+      "person_found_frames": 10,
+      "capture_group_id": "45/falso_10_02_clip_007_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone2/45/falso_10_05_clip_000_1080p_none_10fps_every10frames",
+      "source_category": "falso",
+      "drone": "drone2",
+      "angle_deg": 45,
+      "frames": 10,
+      "mean_replica_probability": 0.39568808614017875,
+      "predicted_replica": false,
+      "person_found_frames": 10,
+      "capture_group_id": "45/falso_10_05_clip_000_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone2/45/falso_10_05_clip_001_1080p_none_10fps_every10frames",
+      "source_category": "falso",
+      "drone": "drone2",
+      "angle_deg": 45,
+      "frames": 10,
+      "mean_replica_probability": 0.5933968365469874,
+      "predicted_replica": true,
+      "person_found_frames": 8,
+      "capture_group_id": "45/falso_10_05_clip_001_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone2/45/falso_10_05_clip_002_1080p_none_10fps_every10frames",
+      "source_category": "falso",
+      "drone": "drone2",
+      "angle_deg": 45,
+      "frames": 10,
+      "mean_replica_probability": 0.6739097064635267,
+      "predicted_replica": true,
+      "person_found_frames": 9,
+      "capture_group_id": "45/falso_10_05_clip_002_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone2/45/falso_10_05_clip_003_1080p_none_10fps_every10frames",
+      "source_category": "falso",
+      "drone": "drone2",
+      "angle_deg": 45,
+      "frames": 10,
+      "mean_replica_probability": 0.3707904456062964,
+      "predicted_replica": false,
+      "person_found_frames": 7,
+      "capture_group_id": "45/falso_10_05_clip_003_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone2/45/falso_10_05_clip_004_1080p_none_10fps_every10frames",
+      "source_category": "falso",
+      "drone": "drone2",
+      "angle_deg": 45,
+      "frames": 10,
+      "mean_replica_probability": 0.1832070212833405,
+      "predicted_replica": false,
+      "person_found_frames": 3,
+      "capture_group_id": "45/falso_10_05_clip_004_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone2/45/real_05_02_clip_000_1080p_none_10fps_every10frames",
+      "source_category": "real",
+      "drone": "drone2",
+      "angle_deg": 45,
+      "frames": 10,
+      "mean_replica_probability": 0.17910949712887464,
+      "predicted_replica": false,
+      "person_found_frames": 10,
+      "capture_group_id": "45/real_05_02_clip_000_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone2/45/real_05_02_clip_001_1080p_none_10fps_every10frames",
+      "source_category": "real",
+      "drone": "drone2",
+      "angle_deg": 45,
+      "frames": 10,
+      "mean_replica_probability": 0.3248733631802748,
+      "predicted_replica": false,
+      "person_found_frames": 10,
+      "capture_group_id": "45/real_05_02_clip_001_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone2/45/real_05_02_clip_002_1080p_none_10fps_every10frames",
+      "source_category": "real",
+      "drone": "drone2",
+      "angle_deg": 45,
+      "frames": 10,
+      "mean_replica_probability": 0.5163293199681487,
+      "predicted_replica": true,
+      "person_found_frames": 10,
+      "capture_group_id": "45/real_05_02_clip_002_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone2/45/real_05_02_clip_003_1080p_none_10fps_every10frames",
+      "source_category": "real",
+      "drone": "drone2",
+      "angle_deg": 45,
+      "frames": 10,
+      "mean_replica_probability": 0.3547335709547652,
+      "predicted_replica": false,
+      "person_found_frames": 10,
+      "capture_group_id": "45/real_05_02_clip_003_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone2/45/real_05_02_clip_004_1080p_none_10fps_every10frames",
+      "source_category": "real",
+      "drone": "drone2",
+      "angle_deg": 45,
+      "frames": 10,
+      "mean_replica_probability": 0.22995824004264837,
+      "predicted_replica": false,
+      "person_found_frames": 10,
+      "capture_group_id": "45/real_05_02_clip_004_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone2/45/real_05_02_clip_005_1080p_none_10fps_every10frames",
+      "source_category": "real",
+      "drone": "drone2",
+      "angle_deg": 45,
+      "frames": 10,
+      "mean_replica_probability": 0.3468376920384428,
+      "predicted_replica": false,
+      "person_found_frames": 10,
+      "capture_group_id": "45/real_05_02_clip_005_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone2/45/real_05_02_clip_006_1080p_none_10fps_every10frames",
+      "source_category": "real",
+      "drone": "drone2",
+      "angle_deg": 45,
+      "frames": 10,
+      "mean_replica_probability": 0.5869673944295013,
+      "predicted_replica": true,
+      "person_found_frames": 10,
+      "capture_group_id": "45/real_05_02_clip_006_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone2/45/real_05_02_clip_007_1080p_none_10fps_every10frames",
+      "source_category": "real",
+      "drone": "drone2",
+      "angle_deg": 45,
+      "frames": 10,
+      "mean_replica_probability": 0.6668956154428473,
+      "predicted_replica": true,
+      "person_found_frames": 10,
+      "capture_group_id": "45/real_05_02_clip_007_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone2/45/real_05_05_clip_000_1080p_none_10fps_every10frames",
+      "source_category": "real",
+      "drone": "drone2",
+      "angle_deg": 45,
+      "frames": 10,
+      "mean_replica_probability": 0.27772763609740925,
+      "predicted_replica": false,
+      "person_found_frames": 10,
+      "capture_group_id": "45/real_05_05_clip_000_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone2/45/real_05_05_clip_001_1080p_none_10fps_every10frames",
+      "source_category": "real",
+      "drone": "drone2",
+      "angle_deg": 45,
+      "frames": 10,
+      "mean_replica_probability": 0.3782784821759616,
+      "predicted_replica": false,
+      "person_found_frames": 9,
+      "capture_group_id": "45/real_05_05_clip_001_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone2/45/real_05_05_clip_002_1080p_none_10fps_every10frames",
+      "source_category": "real",
+      "drone": "drone2",
+      "angle_deg": 45,
+      "frames": 10,
+      "mean_replica_probability": 0.573655395739079,
+      "predicted_replica": true,
+      "person_found_frames": 9,
+      "capture_group_id": "45/real_05_05_clip_002_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone2/45/real_05_05_clip_003_1080p_none_10fps_every10frames",
+      "source_category": "real",
+      "drone": "drone2",
+      "angle_deg": 45,
+      "frames": 10,
+      "mean_replica_probability": 0.34626483857030377,
+      "predicted_replica": false,
+      "person_found_frames": 9,
+      "capture_group_id": "45/real_05_05_clip_003_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone2/45/real_05_05_clip_004_1080p_none_10fps_every10frames",
+      "source_category": "real",
+      "drone": "drone2",
+      "angle_deg": 45,
+      "frames": 10,
+      "mean_replica_probability": 0.29820124294628747,
+      "predicted_replica": false,
+      "person_found_frames": 9,
+      "capture_group_id": "45/real_05_05_clip_004_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone2/45/real_05_05_clip_005_1080p_none_10fps_every10frames",
+      "source_category": "real",
+      "drone": "drone2",
+      "angle_deg": 45,
+      "frames": 10,
+      "mean_replica_probability": 0.25558785358130237,
+      "predicted_replica": false,
+      "person_found_frames": 9,
+      "capture_group_id": "45/real_05_05_clip_005_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone2/45/real_05_05_clip_006_1080p_none_10fps_every10frames",
+      "source_category": "real",
+      "drone": "drone2",
+      "angle_deg": 45,
+      "frames": 10,
+      "mean_replica_probability": 0.11280765444750032,
+      "predicted_replica": false,
+      "person_found_frames": 3,
+      "capture_group_id": "45/real_05_05_clip_006_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone2/45/real_05_05_clip_007_1080p_none_10fps_every10frames",
+      "source_category": "real",
+      "drone": "drone2",
+      "angle_deg": 45,
+      "frames": 10,
+      "mean_replica_probability": 0.41925471239092194,
+      "predicted_replica": false,
+      "person_found_frames": 8,
+      "capture_group_id": "45/real_05_05_clip_007_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone2/45/real_10_02_clip_000_1080p_none_10fps_every10frames",
+      "source_category": "real",
+      "drone": "drone2",
+      "angle_deg": 45,
+      "frames": 10,
+      "mean_replica_probability": 0.16776211885870146,
+      "predicted_replica": false,
+      "person_found_frames": 10,
+      "capture_group_id": "45/real_10_02_clip_000_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone2/45/real_10_02_clip_001_1080p_none_10fps_every10frames",
+      "source_category": "real",
+      "drone": "drone2",
+      "angle_deg": 45,
+      "frames": 10,
+      "mean_replica_probability": 0.4871655444782951,
+      "predicted_replica": false,
+      "person_found_frames": 10,
+      "capture_group_id": "45/real_10_02_clip_001_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone2/45/real_10_02_clip_002_1080p_none_10fps_every10frames",
+      "source_category": "real",
+      "drone": "drone2",
+      "angle_deg": 45,
+      "frames": 10,
+      "mean_replica_probability": 0.5110782942928644,
+      "predicted_replica": true,
+      "person_found_frames": 10,
+      "capture_group_id": "45/real_10_02_clip_002_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone2/45/real_10_02_clip_003_1080p_none_10fps_every10frames",
+      "source_category": "real",
+      "drone": "drone2",
+      "angle_deg": 45,
+      "frames": 10,
+      "mean_replica_probability": 0.3173279251119149,
+      "predicted_replica": false,
+      "person_found_frames": 9,
+      "capture_group_id": "45/real_10_02_clip_003_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone2/45/real_10_02_clip_004_1080p_none_10fps_every10frames",
+      "source_category": "real",
+      "drone": "drone2",
+      "angle_deg": 45,
+      "frames": 10,
+      "mean_replica_probability": 0.21114157904005443,
+      "predicted_replica": false,
+      "person_found_frames": 9,
+      "capture_group_id": "45/real_10_02_clip_004_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone2/45/real_10_02_clip_005_1080p_none_10fps_every10frames",
+      "source_category": "real",
+      "drone": "drone2",
+      "angle_deg": 45,
+      "frames": 10,
+      "mean_replica_probability": 0.18417191822862208,
+      "predicted_replica": false,
+      "person_found_frames": 8,
+      "capture_group_id": "45/real_10_02_clip_005_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone2/45/real_10_02_clip_006_1080p_none_10fps_every10frames",
+      "source_category": "real",
+      "drone": "drone2",
+      "angle_deg": 45,
+      "frames": 10,
+      "mean_replica_probability": 0.7020364702589476,
+      "predicted_replica": true,
+      "person_found_frames": 9,
+      "capture_group_id": "45/real_10_02_clip_006_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone2/45/real_10_02_clip_007_1080p_none_10fps_every10frames",
+      "source_category": "real",
+      "drone": "drone2",
+      "angle_deg": 45,
+      "frames": 10,
+      "mean_replica_probability": 0.35096371273843474,
+      "predicted_replica": false,
+      "person_found_frames": 9,
+      "capture_group_id": "45/real_10_02_clip_007_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone2/45/real_10_05_clip_000_1080p_none_10fps_every10frames",
+      "source_category": "real",
+      "drone": "drone2",
+      "angle_deg": 45,
+      "frames": 10,
+      "mean_replica_probability": 0.22748288228390248,
+      "predicted_replica": false,
+      "person_found_frames": 10,
+      "capture_group_id": "45/real_10_05_clip_000_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone2/45/real_10_05_clip_001_1080p_none_10fps_every10frames",
+      "source_category": "real",
+      "drone": "drone2",
+      "angle_deg": 45,
+      "frames": 10,
+      "mean_replica_probability": 0.4935662165994096,
+      "predicted_replica": false,
+      "person_found_frames": 10,
+      "capture_group_id": "45/real_10_05_clip_001_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone2/45/real_10_05_clip_002_1080p_none_10fps_every10frames",
+      "source_category": "real",
+      "drone": "drone2",
+      "angle_deg": 45,
+      "frames": 10,
+      "mean_replica_probability": 0.6647611296170544,
+      "predicted_replica": true,
+      "person_found_frames": 10,
+      "capture_group_id": "45/real_10_05_clip_002_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone2/45/real_10_05_clip_003_1080p_none_10fps_every10frames",
+      "source_category": "real",
+      "drone": "drone2",
+      "angle_deg": 45,
+      "frames": 10,
+      "mean_replica_probability": 0.3330513323102035,
+      "predicted_replica": false,
+      "person_found_frames": 8,
+      "capture_group_id": "45/real_10_05_clip_003_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone2/45/real_10_05_clip_004_1080p_none_10fps_every10frames",
+      "source_category": "real",
+      "drone": "drone2",
+      "angle_deg": 45,
+      "frames": 10,
+      "mean_replica_probability": 0.12494226309049154,
+      "predicted_replica": false,
+      "person_found_frames": 5,
+      "capture_group_id": "45/real_10_05_clip_004_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone2/45/real_10_05_clip_005_1080p_none_10fps_every10frames",
+      "source_category": "real",
+      "drone": "drone2",
+      "angle_deg": 45,
+      "frames": 10,
+      "mean_replica_probability": 0.14601973080561775,
+      "predicted_replica": false,
+      "person_found_frames": 6,
+      "capture_group_id": "45/real_10_05_clip_005_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone2/45/real_10_05_clip_006_1080p_none_10fps_every10frames",
+      "source_category": "real",
+      "drone": "drone2",
+      "angle_deg": 45,
+      "frames": 10,
+      "mean_replica_probability": 0.28026296658410554,
+      "predicted_replica": false,
+      "person_found_frames": 4,
+      "capture_group_id": "45/real_10_05_clip_006_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone2/45/real_10_05_clip_007_1080p_none_10fps_every10frames",
+      "source_category": "real",
+      "drone": "drone2",
+      "angle_deg": 45,
+      "frames": 10,
+      "mean_replica_probability": 0.20155166999305862,
+      "predicted_replica": false,
+      "person_found_frames": 8,
+      "capture_group_id": "45/real_10_05_clip_007_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone2/90/falso_05_02_clip_000_1080p_none_10fps_every10frames",
+      "source_category": "falso",
+      "drone": "drone2",
+      "angle_deg": 90,
+      "frames": 10,
+      "mean_replica_probability": 0.1680825746574822,
+      "predicted_replica": false,
+      "person_found_frames": 10,
+      "capture_group_id": "90/falso_05_02_clip_000_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone2/90/falso_05_02_clip_001_1080p_none_10fps_every10frames",
+      "source_category": "falso",
+      "drone": "drone2",
+      "angle_deg": 90,
+      "frames": 10,
+      "mean_replica_probability": 0.18219136069058642,
+      "predicted_replica": false,
+      "person_found_frames": 10,
+      "capture_group_id": "90/falso_05_02_clip_001_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone2/90/falso_05_02_clip_002_1080p_none_10fps_every10frames",
+      "source_category": "falso",
+      "drone": "drone2",
+      "angle_deg": 90,
+      "frames": 10,
+      "mean_replica_probability": 0.2636972677403377,
+      "predicted_replica": false,
+      "person_found_frames": 10,
+      "capture_group_id": "90/falso_05_02_clip_002_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone2/90/falso_05_02_clip_003_1080p_none_10fps_every10frames",
+      "source_category": "falso",
+      "drone": "drone2",
+      "angle_deg": 90,
+      "frames": 10,
+      "mean_replica_probability": 0.22313504085583089,
+      "predicted_replica": false,
+      "person_found_frames": 10,
+      "capture_group_id": "90/falso_05_02_clip_003_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone2/90/falso_05_02_clip_004_1080p_none_10fps_every10frames",
+      "source_category": "falso",
+      "drone": "drone2",
+      "angle_deg": 90,
+      "frames": 10,
+      "mean_replica_probability": 0.4139319626461072,
+      "predicted_replica": false,
+      "person_found_frames": 10,
+      "capture_group_id": "90/falso_05_02_clip_004_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone2/90/falso_05_02_clip_005_1080p_none_10fps_every10frames",
+      "source_category": "falso",
+      "drone": "drone2",
+      "angle_deg": 90,
+      "frames": 10,
+      "mean_replica_probability": 0.29678874799262694,
+      "predicted_replica": false,
+      "person_found_frames": 10,
+      "capture_group_id": "90/falso_05_02_clip_005_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone2/90/falso_05_02_clip_006_1080p_none_10fps_every10frames",
+      "source_category": "falso",
+      "drone": "drone2",
+      "angle_deg": 90,
+      "frames": 10,
+      "mean_replica_probability": 0.360927717860095,
+      "predicted_replica": false,
+      "person_found_frames": 10,
+      "capture_group_id": "90/falso_05_02_clip_006_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone2/90/falso_05_02_clip_007_1080p_none_10fps_every10frames",
+      "source_category": "falso",
+      "drone": "drone2",
+      "angle_deg": 90,
+      "frames": 10,
+      "mean_replica_probability": 0.22596879347857723,
+      "predicted_replica": false,
+      "person_found_frames": 10,
+      "capture_group_id": "90/falso_05_02_clip_007_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone2/90/falso_05_05_clip_000_1080p_none_10fps_every10frames",
+      "source_category": "falso",
+      "drone": "drone2",
+      "angle_deg": 90,
+      "frames": 10,
+      "mean_replica_probability": 0.18921307817709945,
+      "predicted_replica": false,
+      "person_found_frames": 0,
+      "capture_group_id": "90/falso_05_05_clip_000_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone2/90/falso_05_05_clip_001_1080p_none_10fps_every10frames",
+      "source_category": "falso",
+      "drone": "drone2",
+      "angle_deg": 90,
+      "frames": 10,
+      "mean_replica_probability": 0.1600456877700491,
+      "predicted_replica": false,
+      "person_found_frames": 7,
+      "capture_group_id": "90/falso_05_05_clip_001_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone2/90/falso_05_05_clip_002_1080p_none_10fps_every10frames",
+      "source_category": "falso",
+      "drone": "drone2",
+      "angle_deg": 90,
+      "frames": 10,
+      "mean_replica_probability": 0.20661688271567596,
+      "predicted_replica": false,
+      "person_found_frames": 5,
+      "capture_group_id": "90/falso_05_05_clip_002_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone2/90/falso_05_05_clip_003_1080p_none_10fps_every10frames",
+      "source_category": "falso",
+      "drone": "drone2",
+      "angle_deg": 90,
+      "frames": 10,
+      "mean_replica_probability": 0.27695915123042586,
+      "predicted_replica": false,
+      "person_found_frames": 8,
+      "capture_group_id": "90/falso_05_05_clip_003_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone2/90/falso_05_05_clip_004_1080p_none_10fps_every10frames",
+      "source_category": "falso",
+      "drone": "drone2",
+      "angle_deg": 90,
+      "frames": 10,
+      "mean_replica_probability": 0.4686883619421449,
+      "predicted_replica": false,
+      "person_found_frames": 9,
+      "capture_group_id": "90/falso_05_05_clip_004_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone2/90/falso_05_05_clip_005_1080p_none_10fps_every10frames",
+      "source_category": "falso",
+      "drone": "drone2",
+      "angle_deg": 90,
+      "frames": 10,
+      "mean_replica_probability": 0.21961133648083125,
+      "predicted_replica": false,
+      "person_found_frames": 9,
+      "capture_group_id": "90/falso_05_05_clip_005_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone2/90/falso_05_05_clip_006_1080p_none_10fps_every10frames",
+      "source_category": "falso",
+      "drone": "drone2",
+      "angle_deg": 90,
+      "frames": 10,
+      "mean_replica_probability": 0.24466980187874404,
+      "predicted_replica": false,
+      "person_found_frames": 10,
+      "capture_group_id": "90/falso_05_05_clip_006_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone2/90/falso_05_05_clip_007_1080p_none_10fps_every10frames",
+      "source_category": "falso",
+      "drone": "drone2",
+      "angle_deg": 90,
+      "frames": 10,
+      "mean_replica_probability": 0.21031009850157573,
+      "predicted_replica": false,
+      "person_found_frames": 6,
+      "capture_group_id": "90/falso_05_05_clip_007_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone2/90/falso_10_02_clip_000_1080p_none_10fps_every10frames",
+      "source_category": "falso",
+      "drone": "drone2",
+      "angle_deg": 90,
+      "frames": 10,
+      "mean_replica_probability": 0.19452746039408636,
+      "predicted_replica": false,
+      "person_found_frames": 8,
+      "capture_group_id": "90/falso_10_02_clip_000_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone2/90/falso_10_02_clip_001_1080p_none_10fps_every10frames",
+      "source_category": "falso",
+      "drone": "drone2",
+      "angle_deg": 90,
+      "frames": 10,
+      "mean_replica_probability": 0.39032548500734343,
+      "predicted_replica": false,
+      "person_found_frames": 10,
+      "capture_group_id": "90/falso_10_02_clip_001_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone2/90/falso_10_02_clip_002_1080p_none_10fps_every10frames",
+      "source_category": "falso",
+      "drone": "drone2",
+      "angle_deg": 90,
+      "frames": 10,
+      "mean_replica_probability": 0.37989177395011653,
+      "predicted_replica": false,
+      "person_found_frames": 10,
+      "capture_group_id": "90/falso_10_02_clip_002_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone2/90/falso_10_02_clip_003_1080p_none_10fps_every10frames",
+      "source_category": "falso",
+      "drone": "drone2",
+      "angle_deg": 90,
+      "frames": 10,
+      "mean_replica_probability": 0.26242719699624084,
+      "predicted_replica": false,
+      "person_found_frames": 4,
+      "capture_group_id": "90/falso_10_02_clip_003_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone2/90/falso_10_02_clip_004_1080p_none_10fps_every10frames",
+      "source_category": "falso",
+      "drone": "drone2",
+      "angle_deg": 90,
+      "frames": 10,
+      "mean_replica_probability": 0.1671462011775045,
+      "predicted_replica": false,
+      "person_found_frames": 9,
+      "capture_group_id": "90/falso_10_02_clip_004_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone2/90/falso_10_02_clip_005_1080p_none_10fps_every10frames",
+      "source_category": "falso",
+      "drone": "drone2",
+      "angle_deg": 90,
+      "frames": 10,
+      "mean_replica_probability": 0.19860425815996768,
+      "predicted_replica": false,
+      "person_found_frames": 9,
+      "capture_group_id": "90/falso_10_02_clip_005_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone2/90/falso_10_02_clip_006_1080p_none_10fps_every10frames",
+      "source_category": "falso",
+      "drone": "drone2",
+      "angle_deg": 90,
+      "frames": 10,
+      "mean_replica_probability": 0.20991415847423137,
+      "predicted_replica": false,
+      "person_found_frames": 3,
+      "capture_group_id": "90/falso_10_02_clip_006_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone2/90/falso_10_02_clip_007_1080p_none_10fps_every10frames",
+      "source_category": "falso",
+      "drone": "drone2",
+      "angle_deg": 90,
+      "frames": 10,
+      "mean_replica_probability": 0.2310809747392752,
+      "predicted_replica": false,
+      "person_found_frames": 1,
+      "capture_group_id": "90/falso_10_02_clip_007_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone2/90/falso_10_05_clip_000_1080p_none_10fps_every10frames",
+      "source_category": "falso",
+      "drone": "drone2",
+      "angle_deg": 90,
+      "frames": 10,
+      "mean_replica_probability": 0.10927651490666894,
+      "predicted_replica": false,
+      "person_found_frames": 7,
+      "capture_group_id": "90/falso_10_05_clip_000_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone2/90/falso_10_05_clip_001_1080p_none_10fps_every10frames",
+      "source_category": "falso",
+      "drone": "drone2",
+      "angle_deg": 90,
+      "frames": 10,
+      "mean_replica_probability": 0.15713394424821925,
+      "predicted_replica": false,
+      "person_found_frames": 7,
+      "capture_group_id": "90/falso_10_05_clip_001_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone2/90/falso_10_05_clip_002_1080p_none_10fps_every10frames",
+      "source_category": "falso",
+      "drone": "drone2",
+      "angle_deg": 90,
+      "frames": 10,
+      "mean_replica_probability": 0.17330422406890342,
+      "predicted_replica": false,
+      "person_found_frames": 7,
+      "capture_group_id": "90/falso_10_05_clip_002_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone2/90/falso_10_05_clip_003_1080p_none_10fps_every10frames",
+      "source_category": "falso",
+      "drone": "drone2",
+      "angle_deg": 90,
+      "frames": 10,
+      "mean_replica_probability": 0.14969920297280084,
+      "predicted_replica": false,
+      "person_found_frames": 3,
+      "capture_group_id": "90/falso_10_05_clip_003_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone2/90/falso_10_05_clip_004_1080p_none_10fps_every10frames",
+      "source_category": "falso",
+      "drone": "drone2",
+      "angle_deg": 90,
+      "frames": 10,
+      "mean_replica_probability": 0.30514210917357765,
+      "predicted_replica": false,
+      "person_found_frames": 4,
+      "capture_group_id": "90/falso_10_05_clip_004_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone2/90/falso_10_05_clip_005_1080p_none_10fps_every10frames",
+      "source_category": "falso",
+      "drone": "drone2",
+      "angle_deg": 90,
+      "frames": 10,
+      "mean_replica_probability": 0.22781464203159546,
+      "predicted_replica": false,
+      "person_found_frames": 9,
+      "capture_group_id": "90/falso_10_05_clip_005_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone2/90/falso_10_05_clip_006_1080p_none_10fps_every10frames",
+      "source_category": "falso",
+      "drone": "drone2",
+      "angle_deg": 90,
+      "frames": 10,
+      "mean_replica_probability": 0.14150020480671438,
+      "predicted_replica": false,
+      "person_found_frames": 4,
+      "capture_group_id": "90/falso_10_05_clip_006_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone2/90/falso_10_05_clip_007_1080p_none_10fps_every10frames",
+      "source_category": "falso",
+      "drone": "drone2",
+      "angle_deg": 90,
+      "frames": 10,
+      "mean_replica_probability": 0.1536513853225356,
+      "predicted_replica": false,
+      "person_found_frames": 1,
+      "capture_group_id": "90/falso_10_05_clip_007_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone2/90/real_05_02_clip_000_1080p_none_10fps_every10frames",
+      "source_category": "real",
+      "drone": "drone2",
+      "angle_deg": 90,
+      "frames": 10,
+      "mean_replica_probability": 0.4015916320724665,
+      "predicted_replica": false,
+      "person_found_frames": 10,
+      "capture_group_id": "90/real_05_02_clip_000_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone2/90/real_05_02_clip_001_1080p_none_10fps_every10frames",
+      "source_category": "real",
+      "drone": "drone2",
+      "angle_deg": 90,
+      "frames": 10,
+      "mean_replica_probability": 0.23285230127964524,
+      "predicted_replica": false,
+      "person_found_frames": 10,
+      "capture_group_id": "90/real_05_02_clip_001_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone2/90/real_05_02_clip_002_1080p_none_10fps_every10frames",
+      "source_category": "real",
+      "drone": "drone2",
+      "angle_deg": 90,
+      "frames": 10,
+      "mean_replica_probability": 0.41828593490140153,
+      "predicted_replica": false,
+      "person_found_frames": 10,
+      "capture_group_id": "90/real_05_02_clip_002_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone2/90/real_05_02_clip_003_1080p_none_10fps_every10frames",
+      "source_category": "real",
+      "drone": "drone2",
+      "angle_deg": 90,
+      "frames": 10,
+      "mean_replica_probability": 0.5086432153380069,
+      "predicted_replica": true,
+      "person_found_frames": 10,
+      "capture_group_id": "90/real_05_02_clip_003_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone2/90/real_05_02_clip_004_1080p_none_10fps_every10frames",
+      "source_category": "real",
+      "drone": "drone2",
+      "angle_deg": 90,
+      "frames": 10,
+      "mean_replica_probability": 0.19636116363381975,
+      "predicted_replica": false,
+      "person_found_frames": 10,
+      "capture_group_id": "90/real_05_02_clip_004_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone2/90/real_05_02_clip_005_1080p_none_10fps_every10frames",
+      "source_category": "real",
+      "drone": "drone2",
+      "angle_deg": 90,
+      "frames": 10,
+      "mean_replica_probability": 0.2986830866788547,
+      "predicted_replica": false,
+      "person_found_frames": 10,
+      "capture_group_id": "90/real_05_02_clip_005_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone2/90/real_05_02_clip_006_1080p_none_10fps_every10frames",
+      "source_category": "real",
+      "drone": "drone2",
+      "angle_deg": 90,
+      "frames": 10,
+      "mean_replica_probability": 0.2244725793084669,
+      "predicted_replica": false,
+      "person_found_frames": 10,
+      "capture_group_id": "90/real_05_02_clip_006_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone2/90/real_05_02_clip_007_1080p_none_10fps_every10frames",
+      "source_category": "real",
+      "drone": "drone2",
+      "angle_deg": 90,
+      "frames": 10,
+      "mean_replica_probability": 0.4514823159892874,
+      "predicted_replica": false,
+      "person_found_frames": 10,
+      "capture_group_id": "90/real_05_02_clip_007_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone2/90/real_05_05_clip_000_1080p_none_10fps_every10frames",
+      "source_category": "real",
+      "drone": "drone2",
+      "angle_deg": 90,
+      "frames": 10,
+      "mean_replica_probability": 0.17365020981500015,
+      "predicted_replica": false,
+      "person_found_frames": 10,
+      "capture_group_id": "90/real_05_05_clip_000_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone2/90/real_05_05_clip_001_1080p_none_10fps_every10frames",
+      "source_category": "real",
+      "drone": "drone2",
+      "angle_deg": 90,
+      "frames": 10,
+      "mean_replica_probability": 0.1780768266451868,
+      "predicted_replica": false,
+      "person_found_frames": 9,
+      "capture_group_id": "90/real_05_05_clip_001_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone2/90/real_05_05_clip_002_1080p_none_10fps_every10frames",
+      "source_category": "real",
+      "drone": "drone2",
+      "angle_deg": 90,
+      "frames": 10,
+      "mean_replica_probability": 0.32058471949303774,
+      "predicted_replica": false,
+      "person_found_frames": 10,
+      "capture_group_id": "90/real_05_05_clip_002_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone2/90/real_05_05_clip_003_1080p_none_10fps_every10frames",
+      "source_category": "real",
+      "drone": "drone2",
+      "angle_deg": 90,
+      "frames": 10,
+      "mean_replica_probability": 0.13983753989681716,
+      "predicted_replica": false,
+      "person_found_frames": 9,
+      "capture_group_id": "90/real_05_05_clip_003_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone2/90/real_05_05_clip_004_1080p_none_10fps_every10frames",
+      "source_category": "real",
+      "drone": "drone2",
+      "angle_deg": 90,
+      "frames": 10,
+      "mean_replica_probability": 0.25263336649688195,
+      "predicted_replica": false,
+      "person_found_frames": 3,
+      "capture_group_id": "90/real_05_05_clip_004_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone2/90/real_05_05_clip_005_1080p_none_10fps_every10frames",
+      "source_category": "real",
+      "drone": "drone2",
+      "angle_deg": 90,
+      "frames": 10,
+      "mean_replica_probability": 0.1546352388518339,
+      "predicted_replica": false,
+      "person_found_frames": 9,
+      "capture_group_id": "90/real_05_05_clip_005_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone2/90/real_05_05_clip_006_1080p_none_10fps_every10frames",
+      "source_category": "real",
+      "drone": "drone2",
+      "angle_deg": 90,
+      "frames": 10,
+      "mean_replica_probability": 0.1870070305189921,
+      "predicted_replica": false,
+      "person_found_frames": 8,
+      "capture_group_id": "90/real_05_05_clip_006_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone2/90/real_05_05_clip_007_1080p_none_10fps_every10frames",
+      "source_category": "real",
+      "drone": "drone2",
+      "angle_deg": 90,
+      "frames": 10,
+      "mean_replica_probability": 0.20217354864454773,
+      "predicted_replica": false,
+      "person_found_frames": 9,
+      "capture_group_id": "90/real_05_05_clip_007_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone2/90/real_10_02_clip_000_1080p_none_10fps_every10frames",
+      "source_category": "real",
+      "drone": "drone2",
+      "angle_deg": 90,
+      "frames": 10,
+      "mean_replica_probability": 0.1485960443821181,
+      "predicted_replica": false,
+      "person_found_frames": 10,
+      "capture_group_id": "90/real_10_02_clip_000_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone2/90/real_10_02_clip_001_1080p_none_10fps_every10frames",
+      "source_category": "real",
+      "drone": "drone2",
+      "angle_deg": 90,
+      "frames": 10,
+      "mean_replica_probability": 0.33847304173371917,
+      "predicted_replica": false,
+      "person_found_frames": 10,
+      "capture_group_id": "90/real_10_02_clip_001_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone2/90/real_10_02_clip_002_1080p_none_10fps_every10frames",
+      "source_category": "real",
+      "drone": "drone2",
+      "angle_deg": 90,
+      "frames": 10,
+      "mean_replica_probability": 0.4922881517535149,
+      "predicted_replica": false,
+      "person_found_frames": 10,
+      "capture_group_id": "90/real_10_02_clip_002_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone2/90/real_10_02_clip_003_1080p_none_10fps_every10frames",
+      "source_category": "real",
+      "drone": "drone2",
+      "angle_deg": 90,
+      "frames": 10,
+      "mean_replica_probability": 0.544369859465031,
+      "predicted_replica": true,
+      "person_found_frames": 10,
+      "capture_group_id": "90/real_10_02_clip_003_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone2/90/real_10_02_clip_004_1080p_none_10fps_every10frames",
+      "source_category": "real",
+      "drone": "drone2",
+      "angle_deg": 90,
+      "frames": 10,
+      "mean_replica_probability": 0.26849313947070325,
+      "predicted_replica": false,
+      "person_found_frames": 10,
+      "capture_group_id": "90/real_10_02_clip_004_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone2/90/real_10_02_clip_005_1080p_none_10fps_every10frames",
+      "source_category": "real",
+      "drone": "drone2",
+      "angle_deg": 90,
+      "frames": 10,
+      "mean_replica_probability": 0.14754377996766163,
+      "predicted_replica": false,
+      "person_found_frames": 10,
+      "capture_group_id": "90/real_10_02_clip_005_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone2/90/real_10_02_clip_006_1080p_none_10fps_every10frames",
+      "source_category": "real",
+      "drone": "drone2",
+      "angle_deg": 90,
+      "frames": 10,
+      "mean_replica_probability": 0.20950559226153098,
+      "predicted_replica": false,
+      "person_found_frames": 4,
+      "capture_group_id": "90/real_10_02_clip_006_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone2/90/real_10_02_clip_007_1080p_none_10fps_every10frames",
+      "source_category": "real",
+      "drone": "drone2",
+      "angle_deg": 90,
+      "frames": 10,
+      "mean_replica_probability": 0.27067059926000053,
+      "predicted_replica": false,
+      "person_found_frames": 8,
+      "capture_group_id": "90/real_10_02_clip_007_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone2/90/real_10_05_clip_000_1080p_none_10fps_every10frames",
+      "source_category": "real",
+      "drone": "drone2",
+      "angle_deg": 90,
+      "frames": 10,
+      "mean_replica_probability": 0.0832641817799963,
+      "predicted_replica": false,
+      "person_found_frames": 10,
+      "capture_group_id": "90/real_10_05_clip_000_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone2/90/real_10_05_clip_001_1080p_none_10fps_every10frames",
+      "source_category": "real",
+      "drone": "drone2",
+      "angle_deg": 90,
+      "frames": 10,
+      "mean_replica_probability": 0.16387680860361103,
+      "predicted_replica": false,
+      "person_found_frames": 8,
+      "capture_group_id": "90/real_10_05_clip_001_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone2/90/real_10_05_clip_002_1080p_none_10fps_every10frames",
+      "source_category": "real",
+      "drone": "drone2",
+      "angle_deg": 90,
+      "frames": 10,
+      "mean_replica_probability": 0.3651961490090249,
+      "predicted_replica": false,
+      "person_found_frames": 10,
+      "capture_group_id": "90/real_10_05_clip_002_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone2/90/real_10_05_clip_003_1080p_none_10fps_every10frames",
+      "source_category": "real",
+      "drone": "drone2",
+      "angle_deg": 90,
+      "frames": 10,
+      "mean_replica_probability": 0.40373463024179584,
+      "predicted_replica": false,
+      "person_found_frames": 10,
+      "capture_group_id": "90/real_10_05_clip_003_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone2/90/real_10_05_clip_004_1080p_none_10fps_every10frames",
+      "source_category": "real",
+      "drone": "drone2",
+      "angle_deg": 90,
+      "frames": 10,
+      "mean_replica_probability": 0.22754268953068663,
+      "predicted_replica": false,
+      "person_found_frames": 3,
+      "capture_group_id": "90/real_10_05_clip_004_1080p_none_10fps_every10frames"
+    },
+    {
+      "viewpoint_id": "drone2/90/real_10_05_clip_005_1080p_none_10fps_every10frames",
+      "source_category": "real",
+      "drone": "drone2",
+      "angle_deg": 90,
+      "frames": 10,
+      "mean_replica_probability": 0.15167068590427144,
+      "predicted_replica": false,
+      "person_found_frames": 9,
+      "capture_group_id": "90/real_10_05_clip_005_1080p_none_10fps_every10frames"
+    }
+  ],
+  "capture_group_metrics": {
+    "count": 131,
+    "rifle_replica": 70,
+    "umbrella": 61,
+    "true_positive": 4,
+    "false_negative": 66,
+    "true_negative": 59,
+    "false_positive": 2,
+    "replica_recall": 0.05714285714285714,
+    "umbrella_false_positive_rate": 0.03278688524590164,
+    "accuracy": 0.48091603053435117
+  },
+  "capture_groups": [
+    {
+      "capture_group_id": "45/falso_05_02_clip_000_1080p_none_10fps_every10frames",
+      "source_category": "falso",
+      "viewpoints": 2,
+      "frames": 20,
+      "mean_replica_probability": 0.18653096663689417,
+      "predicted_replica": false
+    },
+    {
+      "capture_group_id": "45/falso_05_02_clip_001_1080p_none_10fps_every10frames",
+      "source_category": "falso",
+      "viewpoints": 2,
+      "frames": 20,
+      "mean_replica_probability": 0.2944590782305009,
+      "predicted_replica": false
+    },
+    {
+      "capture_group_id": "45/falso_05_02_clip_002_1080p_none_10fps_every10frames",
+      "source_category": "falso",
+      "viewpoints": 2,
+      "frames": 20,
+      "mean_replica_probability": 0.34684054038415835,
+      "predicted_replica": false
+    },
+    {
+      "capture_group_id": "45/falso_05_02_clip_003_1080p_none_10fps_every10frames",
+      "source_category": "falso",
+      "viewpoints": 2,
+      "frames": 20,
+      "mean_replica_probability": 0.33932772799621397,
+      "predicted_replica": false
+    },
+    {
+      "capture_group_id": "45/falso_05_02_clip_004_1080p_none_10fps_every10frames",
+      "source_category": "falso",
+      "viewpoints": 2,
+      "frames": 20,
+      "mean_replica_probability": 0.4249363361915844,
+      "predicted_replica": false
+    },
+    {
+      "capture_group_id": "45/falso_05_02_clip_005_1080p_none_10fps_every10frames",
+      "source_category": "falso",
+      "viewpoints": 2,
+      "frames": 20,
+      "mean_replica_probability": 0.3659108979347997,
+      "predicted_replica": false
+    },
+    {
+      "capture_group_id": "45/falso_05_02_clip_006_1080p_none_10fps_every10frames",
+      "source_category": "falso",
+      "viewpoints": 2,
+      "frames": 20,
+      "mean_replica_probability": 0.35554422422319404,
+      "predicted_replica": false
+    },
+    {
+      "capture_group_id": "45/falso_05_02_clip_007_1080p_none_10fps_every10frames",
+      "source_category": "falso",
+      "viewpoints": 2,
+      "frames": 20,
+      "mean_replica_probability": 0.29490949438067504,
+      "predicted_replica": false
+    },
+    {
+      "capture_group_id": "45/falso_05_05_clip_000_1080p_none_10fps_every10frames",
+      "source_category": "falso",
+      "viewpoints": 2,
+      "frames": 20,
+      "mean_replica_probability": 0.24375293540322565,
+      "predicted_replica": false
+    },
+    {
+      "capture_group_id": "45/falso_05_05_clip_001_1080p_none_10fps_every10frames",
+      "source_category": "falso",
+      "viewpoints": 2,
+      "frames": 20,
+      "mean_replica_probability": 0.3480616886339266,
+      "predicted_replica": false
+    },
+    {
+      "capture_group_id": "45/falso_05_05_clip_002_1080p_none_10fps_every10frames",
+      "source_category": "falso",
+      "viewpoints": 2,
+      "frames": 20,
+      "mean_replica_probability": 0.3795722794515361,
+      "predicted_replica": false
+    },
+    {
+      "capture_group_id": "45/falso_05_05_clip_003_1080p_none_10fps_every10frames",
+      "source_category": "falso",
+      "viewpoints": 2,
+      "frames": 20,
+      "mean_replica_probability": 0.42728803016300043,
+      "predicted_replica": false
+    },
+    {
+      "capture_group_id": "45/falso_05_05_clip_004_1080p_none_10fps_every10frames",
+      "source_category": "falso",
+      "viewpoints": 2,
+      "frames": 20,
+      "mean_replica_probability": 0.3769090231051445,
+      "predicted_replica": false
+    },
+    {
+      "capture_group_id": "45/falso_05_05_clip_005_1080p_none_10fps_every10frames",
+      "source_category": "falso",
+      "viewpoints": 2,
+      "frames": 20,
+      "mean_replica_probability": 0.30700941185203334,
+      "predicted_replica": false
+    },
+    {
+      "capture_group_id": "45/falso_05_05_clip_006_1080p_none_10fps_every10frames",
+      "source_category": "falso",
+      "viewpoints": 2,
+      "frames": 20,
+      "mean_replica_probability": 0.28907932837511346,
+      "predicted_replica": false
+    },
+    {
+      "capture_group_id": "45/falso_05_05_clip_007_1080p_none_10fps_every10frames",
+      "source_category": "falso",
+      "viewpoints": 2,
+      "frames": 20,
+      "mean_replica_probability": 0.18960240525676536,
+      "predicted_replica": false
+    },
+    {
+      "capture_group_id": "45/falso_10_02_clip_000_1080p_none_10fps_every10frames",
+      "source_category": "falso",
+      "viewpoints": 2,
+      "frames": 20,
+      "mean_replica_probability": 0.23073338668480928,
+      "predicted_replica": false
+    },
+    {
+      "capture_group_id": "45/falso_10_02_clip_001_1080p_none_10fps_every10frames",
+      "source_category": "falso",
+      "viewpoints": 2,
+      "frames": 20,
+      "mean_replica_probability": 0.2904352314567914,
+      "predicted_replica": false
+    },
+    {
+      "capture_group_id": "45/falso_10_02_clip_002_1080p_none_10fps_every10frames",
+      "source_category": "falso",
+      "viewpoints": 2,
+      "frames": 20,
+      "mean_replica_probability": 0.42152445080525397,
+      "predicted_replica": false
+    },
+    {
+      "capture_group_id": "45/falso_10_02_clip_003_1080p_none_10fps_every10frames",
+      "source_category": "falso",
+      "viewpoints": 2,
+      "frames": 20,
+      "mean_replica_probability": 0.28425509864565657,
+      "predicted_replica": false
+    },
+    {
+      "capture_group_id": "45/falso_10_02_clip_004_1080p_none_10fps_every10frames",
+      "source_category": "falso",
+      "viewpoints": 2,
+      "frames": 20,
+      "mean_replica_probability": 0.2501883453606928,
+      "predicted_replica": false
+    },
+    {
+      "capture_group_id": "45/falso_10_02_clip_005_1080p_none_10fps_every10frames",
+      "source_category": "falso",
+      "viewpoints": 2,
+      "frames": 20,
+      "mean_replica_probability": 0.18628376798322133,
+      "predicted_replica": false
+    },
+    {
+      "capture_group_id": "45/falso_10_02_clip_006_1080p_none_10fps_every10frames",
+      "source_category": "falso",
+      "viewpoints": 2,
+      "frames": 20,
+      "mean_replica_probability": 0.24232671693250074,
+      "predicted_replica": false
+    },
+    {
+      "capture_group_id": "45/falso_10_02_clip_007_1080p_none_10fps_every10frames",
+      "source_category": "falso",
+      "viewpoints": 2,
+      "frames": 20,
+      "mean_replica_probability": 0.23051236032886288,
+      "predicted_replica": false
+    },
+    {
+      "capture_group_id": "45/falso_10_05_clip_000_1080p_none_10fps_every10frames",
+      "source_category": "falso",
+      "viewpoints": 2,
+      "frames": 20,
+      "mean_replica_probability": 0.6012905874394233,
+      "predicted_replica": true
+    },
+    {
+      "capture_group_id": "45/falso_10_05_clip_001_1080p_none_10fps_every10frames",
+      "source_category": "falso",
+      "viewpoints": 2,
+      "frames": 20,
+      "mean_replica_probability": 0.46680333105544525,
+      "predicted_replica": false
+    },
+    {
+      "capture_group_id": "45/falso_10_05_clip_002_1080p_none_10fps_every10frames",
+      "source_category": "falso",
+      "viewpoints": 2,
+      "frames": 20,
+      "mean_replica_probability": 0.6875536838731555,
+      "predicted_replica": true
+    },
+    {
+      "capture_group_id": "45/falso_10_05_clip_003_1080p_none_10fps_every10frames",
+      "source_category": "falso",
+      "viewpoints": 2,
+      "frames": 20,
+      "mean_replica_probability": 0.3465883599217393,
+      "predicted_replica": false
+    },
+    {
+      "capture_group_id": "45/falso_10_05_clip_004_1080p_none_10fps_every10frames",
+      "source_category": "falso",
+      "viewpoints": 2,
+      "frames": 20,
+      "mean_replica_probability": 0.13382675941945013,
+      "predicted_replica": false
+    },
+    {
+      "capture_group_id": "45/real_05_02_clip_000_1080p_none_10fps_every10frames",
+      "source_category": "real",
+      "viewpoints": 2,
+      "frames": 20,
+      "mean_replica_probability": 0.18599889089019853,
+      "predicted_replica": false
+    },
+    {
+      "capture_group_id": "45/real_05_02_clip_001_1080p_none_10fps_every10frames",
+      "source_category": "real",
+      "viewpoints": 2,
+      "frames": 20,
+      "mean_replica_probability": 0.36172091968834696,
+      "predicted_replica": false
+    },
+    {
+      "capture_group_id": "45/real_05_02_clip_002_1080p_none_10fps_every10frames",
+      "source_category": "real",
+      "viewpoints": 2,
+      "frames": 20,
+      "mean_replica_probability": 0.41221888950107105,
+      "predicted_replica": false
+    },
+    {
+      "capture_group_id": "45/real_05_02_clip_003_1080p_none_10fps_every10frames",
+      "source_category": "real",
+      "viewpoints": 2,
+      "frames": 20,
+      "mean_replica_probability": 0.24146390146495111,
+      "predicted_replica": false
+    },
+    {
+      "capture_group_id": "45/real_05_02_clip_004_1080p_none_10fps_every10frames",
+      "source_category": "real",
+      "viewpoints": 2,
+      "frames": 20,
+      "mean_replica_probability": 0.18783421063063802,
+      "predicted_replica": false
+    },
+    {
+      "capture_group_id": "45/real_05_02_clip_005_1080p_none_10fps_every10frames",
+      "source_category": "real",
+      "viewpoints": 2,
+      "frames": 20,
+      "mean_replica_probability": 0.47681366294967314,
+      "predicted_replica": false
+    },
+    {
+      "capture_group_id": "45/real_05_02_clip_006_1080p_none_10fps_every10frames",
+      "source_category": "real",
+      "viewpoints": 2,
+      "frames": 20,
+      "mean_replica_probability": 0.5160652822366611,
+      "predicted_replica": true
+    },
+    {
+      "capture_group_id": "45/real_05_02_clip_007_1080p_none_10fps_every10frames",
+      "source_category": "real",
+      "viewpoints": 2,
+      "frames": 20,
+      "mean_replica_probability": 0.42173023959031586,
+      "predicted_replica": false
+    },
+    {
+      "capture_group_id": "45/real_05_05_clip_000_1080p_none_10fps_every10frames",
+      "source_category": "real",
+      "viewpoints": 2,
+      "frames": 20,
+      "mean_replica_probability": 0.4245815320380671,
+      "predicted_replica": false
+    },
+    {
+      "capture_group_id": "45/real_05_05_clip_001_1080p_none_10fps_every10frames",
+      "source_category": "real",
+      "viewpoints": 2,
+      "frames": 20,
+      "mean_replica_probability": 0.4639194353415673,
+      "predicted_replica": false
+    },
+    {
+      "capture_group_id": "45/real_05_05_clip_002_1080p_none_10fps_every10frames",
+      "source_category": "real",
+      "viewpoints": 2,
+      "frames": 20,
+      "mean_replica_probability": 0.4506643328391079,
+      "predicted_replica": false
+    },
+    {
+      "capture_group_id": "45/real_05_05_clip_003_1080p_none_10fps_every10frames",
+      "source_category": "real",
+      "viewpoints": 2,
+      "frames": 20,
+      "mean_replica_probability": 0.2917842802147284,
+      "predicted_replica": false
+    },
+    {
+      "capture_group_id": "45/real_05_05_clip_004_1080p_none_10fps_every10frames",
+      "source_category": "real",
+      "viewpoints": 2,
+      "frames": 20,
+      "mean_replica_probability": 0.2406946634308637,
+      "predicted_replica": false
+    },
+    {
+      "capture_group_id": "45/real_05_05_clip_005_1080p_none_10fps_every10frames",
+      "source_category": "real",
+      "viewpoints": 2,
+      "frames": 20,
+      "mean_replica_probability": 0.3162066207786465,
+      "predicted_replica": false
+    },
+    {
+      "capture_group_id": "45/real_05_05_clip_006_1080p_none_10fps_every10frames",
+      "source_category": "real",
+      "viewpoints": 2,
+      "frames": 20,
+      "mean_replica_probability": 0.2713494713006209,
+      "predicted_replica": false
+    },
+    {
+      "capture_group_id": "45/real_05_05_clip_007_1080p_none_10fps_every10frames",
+      "source_category": "real",
+      "viewpoints": 2,
+      "frames": 20,
+      "mean_replica_probability": 0.34212465570083683,
+      "predicted_replica": false
+    },
+    {
+      "capture_group_id": "45/real_10_02_clip_000_1080p_none_10fps_every10frames",
+      "source_category": "real",
+      "viewpoints": 2,
+      "frames": 20,
+      "mean_replica_probability": 0.2322596171935965,
+      "predicted_replica": false
+    },
+    {
+      "capture_group_id": "45/real_10_02_clip_001_1080p_none_10fps_every10frames",
+      "source_category": "real",
+      "viewpoints": 2,
+      "frames": 20,
+      "mean_replica_probability": 0.4127628643769354,
+      "predicted_replica": false
+    },
+    {
+      "capture_group_id": "45/real_10_02_clip_002_1080p_none_10fps_every10frames",
+      "source_category": "real",
+      "viewpoints": 2,
+      "frames": 20,
+      "mean_replica_probability": 0.342876272854874,
+      "predicted_replica": false
+    },
+    {
+      "capture_group_id": "45/real_10_02_clip_003_1080p_none_10fps_every10frames",
+      "source_category": "real",
+      "viewpoints": 2,
+      "frames": 20,
+      "mean_replica_probability": 0.22104944891141326,
+      "predicted_replica": false
+    },
+    {
+      "capture_group_id": "45/real_10_02_clip_004_1080p_none_10fps_every10frames",
+      "source_category": "real",
+      "viewpoints": 2,
+      "frames": 20,
+      "mean_replica_probability": 0.1727026559703247,
+      "predicted_replica": false
+    },
+    {
+      "capture_group_id": "45/real_10_02_clip_005_1080p_none_10fps_every10frames",
+      "source_category": "real",
+      "viewpoints": 2,
+      "frames": 20,
+      "mean_replica_probability": 0.26493720056351455,
+      "predicted_replica": false
+    },
+    {
+      "capture_group_id": "45/real_10_02_clip_006_1080p_none_10fps_every10frames",
+      "source_category": "real",
+      "viewpoints": 2,
+      "frames": 20,
+      "mean_replica_probability": 0.4124361038274559,
+      "predicted_replica": false
+    },
+    {
+      "capture_group_id": "45/real_10_02_clip_007_1080p_none_10fps_every10frames",
+      "source_category": "real",
+      "viewpoints": 2,
+      "frames": 20,
+      "mean_replica_probability": 0.21822945102997188,
+      "predicted_replica": false
+    },
+    {
+      "capture_group_id": "45/real_10_05_clip_000_1080p_none_10fps_every10frames",
+      "source_category": "real",
+      "viewpoints": 2,
+      "frames": 20,
+      "mean_replica_probability": 0.2724178890679056,
+      "predicted_replica": false
+    },
+    {
+      "capture_group_id": "45/real_10_05_clip_001_1080p_none_10fps_every10frames",
+      "source_category": "real",
+      "viewpoints": 2,
+      "frames": 20,
+      "mean_replica_probability": 0.5036465593250153,
+      "predicted_replica": true
+    },
+    {
+      "capture_group_id": "45/real_10_05_clip_002_1080p_none_10fps_every10frames",
+      "source_category": "real",
+      "viewpoints": 2,
+      "frames": 20,
+      "mean_replica_probability": 0.44101871408742604,
+      "predicted_replica": false
+    },
+    {
+      "capture_group_id": "45/real_10_05_clip_003_1080p_none_10fps_every10frames",
+      "source_category": "real",
+      "viewpoints": 2,
+      "frames": 20,
+      "mean_replica_probability": 0.259417693690693,
+      "predicted_replica": false
+    },
+    {
+      "capture_group_id": "45/real_10_05_clip_004_1080p_none_10fps_every10frames",
+      "source_category": "real",
+      "viewpoints": 2,
+      "frames": 20,
+      "mean_replica_probability": 0.11722246556903664,
+      "predicted_replica": false
+    },
+    {
+      "capture_group_id": "45/real_10_05_clip_005_1080p_none_10fps_every10frames",
+      "source_category": "real",
+      "viewpoints": 2,
+      "frames": 20,
+      "mean_replica_probability": 0.13995443794915277,
+      "predicted_replica": false
+    },
+    {
+      "capture_group_id": "45/real_10_05_clip_006_1080p_none_10fps_every10frames",
+      "source_category": "real",
+      "viewpoints": 2,
+      "frames": 20,
+      "mean_replica_probability": 0.20696169122847724,
+      "predicted_replica": false
+    },
+    {
+      "capture_group_id": "45/real_10_05_clip_007_1080p_none_10fps_every10frames",
+      "source_category": "real",
+      "viewpoints": 2,
+      "frames": 20,
+      "mean_replica_probability": 0.20014451616293982,
+      "predicted_replica": false
+    },
+    {
+      "capture_group_id": "90/falso_05_02_clip_000_1080p_none_10fps_every10frames",
+      "source_category": "falso",
+      "viewpoints": 2,
+      "frames": 20,
+      "mean_replica_probability": 0.37452784228631564,
+      "predicted_replica": false
+    },
+    {
+      "capture_group_id": "90/falso_05_02_clip_001_1080p_none_10fps_every10frames",
+      "source_category": "falso",
+      "viewpoints": 2,
+      "frames": 20,
+      "mean_replica_probability": 0.2871583483813037,
+      "predicted_replica": false
+    },
+    {
+      "capture_group_id": "90/falso_05_02_clip_002_1080p_none_10fps_every10frames",
+      "source_category": "falso",
+      "viewpoints": 2,
+      "frames": 20,
+      "mean_replica_probability": 0.3493857146802235,
+      "predicted_replica": false
+    },
+    {
+      "capture_group_id": "90/falso_05_02_clip_003_1080p_none_10fps_every10frames",
+      "source_category": "falso",
+      "viewpoints": 2,
+      "frames": 20,
+      "mean_replica_probability": 0.3222618625284893,
+      "predicted_replica": false
+    },
+    {
+      "capture_group_id": "90/falso_05_02_clip_004_1080p_none_10fps_every10frames",
+      "source_category": "falso",
+      "viewpoints": 2,
+      "frames": 20,
+      "mean_replica_probability": 0.392192173707225,
+      "predicted_replica": false
+    },
+    {
+      "capture_group_id": "90/falso_05_02_clip_005_1080p_none_10fps_every10frames",
+      "source_category": "falso",
+      "viewpoints": 2,
+      "frames": 20,
+      "mean_replica_probability": 0.34694261873523896,
+      "predicted_replica": false
+    },
+    {
+      "capture_group_id": "90/falso_05_02_clip_006_1080p_none_10fps_every10frames",
+      "source_category": "falso",
+      "viewpoints": 2,
+      "frames": 20,
+      "mean_replica_probability": 0.42180912585597274,
+      "predicted_replica": false
+    },
+    {
+      "capture_group_id": "90/falso_05_02_clip_007_1080p_none_10fps_every10frames",
+      "source_category": "falso",
+      "viewpoints": 2,
+      "frames": 20,
+      "mean_replica_probability": 0.2552104100301575,
+      "predicted_replica": false
+    },
+    {
+      "capture_group_id": "90/falso_05_05_clip_000_1080p_none_10fps_every10frames",
+      "source_category": "falso",
+      "viewpoints": 2,
+      "frames": 20,
+      "mean_replica_probability": 0.2829309980264232,
+      "predicted_replica": false
+    },
+    {
+      "capture_group_id": "90/falso_05_05_clip_001_1080p_none_10fps_every10frames",
+      "source_category": "falso",
+      "viewpoints": 2,
+      "frames": 20,
+      "mean_replica_probability": 0.30041958967076204,
+      "predicted_replica": false
+    },
+    {
+      "capture_group_id": "90/falso_05_05_clip_002_1080p_none_10fps_every10frames",
+      "source_category": "falso",
+      "viewpoints": 2,
+      "frames": 20,
+      "mean_replica_probability": 0.3531569638693847,
+      "predicted_replica": false
+    },
+    {
+      "capture_group_id": "90/falso_05_05_clip_003_1080p_none_10fps_every10frames",
+      "source_category": "falso",
+      "viewpoints": 2,
+      "frames": 20,
+      "mean_replica_probability": 0.3945426872194516,
+      "predicted_replica": false
+    },
+    {
+      "capture_group_id": "90/falso_05_05_clip_004_1080p_none_10fps_every10frames",
+      "source_category": "falso",
+      "viewpoints": 2,
+      "frames": 20,
+      "mean_replica_probability": 0.44518725649504737,
+      "predicted_replica": false
+    },
+    {
+      "capture_group_id": "90/falso_05_05_clip_005_1080p_none_10fps_every10frames",
+      "source_category": "falso",
+      "viewpoints": 2,
+      "frames": 20,
+      "mean_replica_probability": 0.3060176786433977,
+      "predicted_replica": false
+    },
+    {
+      "capture_group_id": "90/falso_05_05_clip_006_1080p_none_10fps_every10frames",
+      "source_category": "falso",
+      "viewpoints": 2,
+      "frames": 20,
+      "mean_replica_probability": 0.3652088376606483,
+      "predicted_replica": false
+    },
+    {
+      "capture_group_id": "90/falso_05_05_clip_007_1080p_none_10fps_every10frames",
+      "source_category": "falso",
+      "viewpoints": 2,
+      "frames": 20,
+      "mean_replica_probability": 0.3039533464178244,
+      "predicted_replica": false
+    },
+    {
+      "capture_group_id": "90/falso_10_02_clip_000_1080p_none_10fps_every10frames",
+      "source_category": "falso",
+      "viewpoints": 2,
+      "frames": 20,
+      "mean_replica_probability": 0.4595893508100358,
+      "predicted_replica": false
+    },
+    {
+      "capture_group_id": "90/falso_10_02_clip_001_1080p_none_10fps_every10frames",
+      "source_category": "falso",
+      "viewpoints": 2,
+      "frames": 20,
+      "mean_replica_probability": 0.39619367718353643,
+      "predicted_replica": false
+    },
+    {
+      "capture_group_id": "90/falso_10_02_clip_002_1080p_none_10fps_every10frames",
+      "source_category": "falso",
+      "viewpoints": 2,
+      "frames": 20,
+      "mean_replica_probability": 0.3091155475598914,
+      "predicted_replica": false
+    },
+    {
+      "capture_group_id": "90/falso_10_02_clip_003_1080p_none_10fps_every10frames",
+      "source_category": "falso",
+      "viewpoints": 2,
+      "frames": 20,
+      "mean_replica_probability": 0.25681067806042934,
+      "predicted_replica": false
+    },
+    {
+      "capture_group_id": "90/falso_10_02_clip_004_1080p_none_10fps_every10frames",
+      "source_category": "falso",
+      "viewpoints": 2,
+      "frames": 20,
+      "mean_replica_probability": 0.14756691095486305,
+      "predicted_replica": false
+    },
+    {
+      "capture_group_id": "90/falso_10_02_clip_005_1080p_none_10fps_every10frames",
+      "source_category": "falso",
+      "viewpoints": 2,
+      "frames": 20,
+      "mean_replica_probability": 0.30439474381515585,
+      "predicted_replica": false
+    },
+    {
+      "capture_group_id": "90/falso_10_02_clip_006_1080p_none_10fps_every10frames",
+      "source_category": "falso",
+      "viewpoints": 2,
+      "frames": 20,
+      "mean_replica_probability": 0.30787945766146824,
+      "predicted_replica": false
+    },
+    {
+      "capture_group_id": "90/falso_10_02_clip_007_1080p_none_10fps_every10frames",
+      "source_category": "falso",
+      "viewpoints": 2,
+      "frames": 20,
+      "mean_replica_probability": 0.2196094677478729,
+      "predicted_replica": false
+    },
+    {
+      "capture_group_id": "90/falso_10_05_clip_000_1080p_none_10fps_every10frames",
+      "source_category": "falso",
+      "viewpoints": 2,
+      "frames": 20,
+      "mean_replica_probability": 0.2998039494440069,
+      "predicted_replica": false
+    },
+    {
+      "capture_group_id": "90/falso_10_05_clip_001_1080p_none_10fps_every10frames",
+      "source_category": "falso",
+      "viewpoints": 2,
+      "frames": 20,
+      "mean_replica_probability": 0.35234508014365273,
+      "predicted_replica": false
+    },
+    {
+      "capture_group_id": "90/falso_10_05_clip_002_1080p_none_10fps_every10frames",
+      "source_category": "falso",
+      "viewpoints": 2,
+      "frames": 20,
+      "mean_replica_probability": 0.4143810390804841,
+      "predicted_replica": false
+    },
+    {
+      "capture_group_id": "90/falso_10_05_clip_003_1080p_none_10fps_every10frames",
+      "source_category": "falso",
+      "viewpoints": 2,
+      "frames": 20,
+      "mean_replica_probability": 0.3223059604427467,
+      "predicted_replica": false
+    },
+    {
+      "capture_group_id": "90/falso_10_05_clip_004_1080p_none_10fps_every10frames",
+      "source_category": "falso",
+      "viewpoints": 2,
+      "frames": 20,
+      "mean_replica_probability": 0.37264372446786925,
+      "predicted_replica": false
+    },
+    {
+      "capture_group_id": "90/falso_10_05_clip_005_1080p_none_10fps_every10frames",
+      "source_category": "falso",
+      "viewpoints": 2,
+      "frames": 20,
+      "mean_replica_probability": 0.3070152834832849,
+      "predicted_replica": false
+    },
+    {
+      "capture_group_id": "90/falso_10_05_clip_006_1080p_none_10fps_every10frames",
+      "source_category": "falso",
+      "viewpoints": 2,
+      "frames": 20,
+      "mean_replica_probability": 0.2320522413465817,
+      "predicted_replica": false
+    },
+    {
+      "capture_group_id": "90/falso_10_05_clip_007_1080p_none_10fps_every10frames",
+      "source_category": "falso",
+      "viewpoints": 2,
+      "frames": 20,
+      "mean_replica_probability": 0.23391683363767685,
+      "predicted_replica": false
+    },
+    {
+      "capture_group_id": "90/real_05_02_clip_000_1080p_none_10fps_every10frames",
+      "source_category": "real",
+      "viewpoints": 2,
+      "frames": 20,
+      "mean_replica_probability": 0.5161830920973427,
+      "predicted_replica": true
+    },
+    {
+      "capture_group_id": "90/real_05_02_clip_001_1080p_none_10fps_every10frames",
+      "source_category": "real",
+      "viewpoints": 2,
+      "frames": 20,
+      "mean_replica_probability": 0.38869450189977306,
+      "predicted_replica": false
+    },
+    {
+      "capture_group_id": "90/real_05_02_clip_002_1080p_none_10fps_every10frames",
+      "source_category": "real",
+      "viewpoints": 2,
+      "frames": 20,
+      "mean_replica_probability": 0.36998616114140814,
+      "predicted_replica": false
+    },
+    {
+      "capture_group_id": "90/real_05_02_clip_003_1080p_none_10fps_every10frames",
+      "source_category": "real",
+      "viewpoints": 2,
+      "frames": 20,
+      "mean_replica_probability": 0.3602837466490027,
+      "predicted_replica": false
+    },
+    {
+      "capture_group_id": "90/real_05_02_clip_004_1080p_none_10fps_every10frames",
+      "source_category": "real",
+      "viewpoints": 2,
+      "frames": 20,
+      "mean_replica_probability": 0.16820905882695852,
+      "predicted_replica": false
+    },
+    {
+      "capture_group_id": "90/real_05_02_clip_005_1080p_none_10fps_every10frames",
+      "source_category": "real",
+      "viewpoints": 2,
+      "frames": 20,
+      "mean_replica_probability": 0.44768174703932717,
+      "predicted_replica": false
+    },
+    {
+      "capture_group_id": "90/real_05_02_clip_006_1080p_none_10fps_every10frames",
+      "source_category": "real",
+      "viewpoints": 2,
+      "frames": 20,
+      "mean_replica_probability": 0.26082499938801884,
+      "predicted_replica": false
+    },
+    {
+      "capture_group_id": "90/real_05_02_clip_007_1080p_none_10fps_every10frames",
+      "source_category": "real",
+      "viewpoints": 2,
+      "frames": 20,
+      "mean_replica_probability": 0.3104636703716274,
+      "predicted_replica": false
+    },
+    {
+      "capture_group_id": "90/real_05_05_clip_000_1080p_none_10fps_every10frames",
+      "source_category": "real",
+      "viewpoints": 2,
+      "frames": 20,
+      "mean_replica_probability": 0.3699614076767461,
+      "predicted_replica": false
+    },
+    {
+      "capture_group_id": "90/real_05_05_clip_001_1080p_none_10fps_every10frames",
+      "source_category": "real",
+      "viewpoints": 2,
+      "frames": 20,
+      "mean_replica_probability": 0.2603699668490783,
+      "predicted_replica": false
+    },
+    {
+      "capture_group_id": "90/real_05_05_clip_002_1080p_none_10fps_every10frames",
+      "source_category": "real",
+      "viewpoints": 2,
+      "frames": 20,
+      "mean_replica_probability": 0.28165973797908006,
+      "predicted_replica": false
+    },
+    {
+      "capture_group_id": "90/real_05_05_clip_003_1080p_none_10fps_every10frames",
+      "source_category": "real",
+      "viewpoints": 2,
+      "frames": 20,
+      "mean_replica_probability": 0.2156700331904708,
+      "predicted_replica": false
+    },
+    {
+      "capture_group_id": "90/real_05_05_clip_004_1080p_none_10fps_every10frames",
+      "source_category": "real",
+      "viewpoints": 2,
+      "frames": 20,
+      "mean_replica_probability": 0.2796765527279197,
+      "predicted_replica": false
+    },
+    {
+      "capture_group_id": "90/real_05_05_clip_005_1080p_none_10fps_every10frames",
+      "source_category": "real",
+      "viewpoints": 2,
+      "frames": 20,
+      "mean_replica_probability": 0.2978266808749121,
+      "predicted_replica": false
+    },
+    {
+      "capture_group_id": "90/real_05_05_clip_006_1080p_none_10fps_every10frames",
+      "source_category": "real",
+      "viewpoints": 2,
+      "frames": 20,
+      "mean_replica_probability": 0.3498950797821421,
+      "predicted_replica": false
+    },
+    {
+      "capture_group_id": "90/real_05_05_clip_007_1080p_none_10fps_every10frames",
+      "source_category": "real",
+      "viewpoints": 2,
+      "frames": 20,
+      "mean_replica_probability": 0.2403947287287102,
+      "predicted_replica": false
+    },
+    {
+      "capture_group_id": "90/real_05_05_clip_008_1080p_none_10fps_every10frames",
+      "source_category": "real",
+      "viewpoints": 1,
+      "frames": 10,
+      "mean_replica_probability": 0.29407795462907044,
+      "predicted_replica": false
+    },
+    {
+      "capture_group_id": "90/real_05_05_clip_009_1080p_none_10fps_every10frames",
+      "source_category": "real",
+      "viewpoints": 1,
+      "frames": 10,
+      "mean_replica_probability": 0.05465645569179165,
+      "predicted_replica": false
+    },
+    {
+      "capture_group_id": "90/real_05_05_clip_010_1080p_none_10fps_every10frames",
+      "source_category": "real",
+      "viewpoints": 1,
+      "frames": 10,
+      "mean_replica_probability": 0.061721229757619935,
+      "predicted_replica": false
+    },
+    {
+      "capture_group_id": "90/real_05_05_clip_011_1080p_none_10fps_every10frames",
+      "source_category": "real",
+      "viewpoints": 1,
+      "frames": 10,
+      "mean_replica_probability": 0.05587681778860869,
+      "predicted_replica": false
+    },
+    {
+      "capture_group_id": "90/real_05_05_clip_012_1080p_none_10fps_every10frames",
+      "source_category": "real",
+      "viewpoints": 1,
+      "frames": 10,
+      "mean_replica_probability": 0.03788119158317218,
+      "predicted_replica": false
+    },
+    {
+      "capture_group_id": "90/real_05_05_clip_013_1080p_none_10fps_every10frames",
+      "source_category": "real",
+      "viewpoints": 1,
+      "frames": 10,
+      "mean_replica_probability": 0.03825133676990737,
+      "predicted_replica": false
+    },
+    {
+      "capture_group_id": "90/real_05_05_clip_014_1080p_none_10fps_every10frames",
+      "source_category": "real",
+      "viewpoints": 1,
+      "frames": 10,
+      "mean_replica_probability": 0.18411403100934207,
+      "predicted_replica": false
+    },
+    {
+      "capture_group_id": "90/real_05_05_clip_015_1080p_none_10fps_every10frames",
+      "source_category": "real",
+      "viewpoints": 1,
+      "frames": 10,
+      "mean_replica_probability": 0.23152542092992195,
+      "predicted_replica": false
+    },
+    {
+      "capture_group_id": "90/real_10_02_clip_000_1080p_none_10fps_every10frames",
+      "source_category": "real",
+      "viewpoints": 2,
+      "frames": 20,
+      "mean_replica_probability": 0.46648206892911653,
+      "predicted_replica": false
+    },
+    {
+      "capture_group_id": "90/real_10_02_clip_001_1080p_none_10fps_every10frames",
+      "source_category": "real",
+      "viewpoints": 2,
+      "frames": 20,
+      "mean_replica_probability": 0.5205749713591882,
+      "predicted_replica": true
+    },
+    {
+      "capture_group_id": "90/real_10_02_clip_002_1080p_none_10fps_every10frames",
+      "source_category": "real",
+      "viewpoints": 2,
+      "frames": 20,
+      "mean_replica_probability": 0.463615998121087,
+      "predicted_replica": false
+    },
+    {
+      "capture_group_id": "90/real_10_02_clip_003_1080p_none_10fps_every10frames",
+      "source_category": "real",
+      "viewpoints": 2,
+      "frames": 20,
+      "mean_replica_probability": 0.350177679736834,
+      "predicted_replica": false
+    },
+    {
+      "capture_group_id": "90/real_10_02_clip_004_1080p_none_10fps_every10frames",
+      "source_category": "real",
+      "viewpoints": 2,
+      "frames": 20,
+      "mean_replica_probability": 0.20548946477102487,
+      "predicted_replica": false
+    },
+    {
+      "capture_group_id": "90/real_10_02_clip_005_1080p_none_10fps_every10frames",
+      "source_category": "real",
+      "viewpoints": 2,
+      "frames": 20,
+      "mean_replica_probability": 0.23582934601172792,
+      "predicted_replica": false
+    },
+    {
+      "capture_group_id": "90/real_10_02_clip_006_1080p_none_10fps_every10frames",
+      "source_category": "real",
+      "viewpoints": 2,
+      "frames": 20,
+      "mean_replica_probability": 0.23057636390711406,
+      "predicted_replica": false
+    },
+    {
+      "capture_group_id": "90/real_10_02_clip_007_1080p_none_10fps_every10frames",
+      "source_category": "real",
+      "viewpoints": 2,
+      "frames": 20,
+      "mean_replica_probability": 0.21021545264165348,
+      "predicted_replica": false
+    },
+    {
+      "capture_group_id": "90/real_10_05_clip_000_1080p_none_10fps_every10frames",
+      "source_category": "real",
+      "viewpoints": 2,
+      "frames": 20,
+      "mean_replica_probability": 0.3024939457463431,
+      "predicted_replica": false
+    },
+    {
+      "capture_group_id": "90/real_10_05_clip_001_1080p_none_10fps_every10frames",
+      "source_category": "real",
+      "viewpoints": 2,
+      "frames": 20,
+      "mean_replica_probability": 0.2811541869460946,
+      "predicted_replica": false
+    },
+    {
+      "capture_group_id": "90/real_10_05_clip_002_1080p_none_10fps_every10frames",
+      "source_category": "real",
+      "viewpoints": 2,
+      "frames": 20,
+      "mean_replica_probability": 0.30709457371021986,
+      "predicted_replica": false
+    },
+    {
+      "capture_group_id": "90/real_10_05_clip_003_1080p_none_10fps_every10frames",
+      "source_category": "real",
+      "viewpoints": 2,
+      "frames": 20,
+      "mean_replica_probability": 0.3361591901278888,
+      "predicted_replica": false
+    },
+    {
+      "capture_group_id": "90/real_10_05_clip_004_1080p_none_10fps_every10frames",
+      "source_category": "real",
+      "viewpoints": 2,
+      "frames": 20,
+      "mean_replica_probability": 0.3105049746741289,
+      "predicted_replica": false
+    },
+    {
+      "capture_group_id": "90/real_10_05_clip_005_1080p_none_10fps_every10frames",
+      "source_category": "real",
+      "viewpoints": 1,
+      "frames": 10,
+      "mean_replica_probability": 0.15167068590427144,
+      "predicted_replica": false
+    }
+  ],
+  "capture_grouping_rule": "angle/folder basename; synchronized drone views paired, distinct angle setups separate; still one actor",
+  "reaggregation_source": {
+    "path": "logs/evaluation/dual_uav_proxy_v1.json",
+    "digest": {
+      "sha256": "618a90d570460848a842a297b728cc3bd7b3c32ec0633ca8b63932052798501a",
+      "size_bytes": 122238
+    }
+  }
+}
