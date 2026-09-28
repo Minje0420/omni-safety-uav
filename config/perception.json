@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "device": "cuda:0",
+  "detector": {
+    "config": "models/configs/mmdetection/rtmdet_tiny_youtube_gdd_fisheye.py",
+    "checkpoint": "models/trained/rtmdet_tiny_youtube_gdd_fisheye_360/best.pth",
+    "classes": ["person", "gun"]
+  },
+  "pose": {
+    "config": "external/vendor/mmpose/configs/body_2d_keypoint/rtmpose/humanart/rtmpose-m_8xb256-420e_humanart-256x192.py",
+    "checkpoint": "models/pretrained/rtmpose-m_humanart-256x192.pth"
+  },
+  "action": {
+    "config": "models/configs/mmaction2/tsm_r50_firearm_actions.py",
+    "checkpoint": "models/trained/tsm_r50_firearm_actions/best.pth",
+    "classes": ["neutral", "carrying", "pointing_like", "aiming_like", "unknown"]
+  },
+  "firearm_verifier": {
+    "checkpoint": "models/trained/firearm_verifier/best.pth",
+    "classes": ["lookalike", "firearm"]
+  },
+  "calibration_directory": "config/calibration",
+  "thresholds": {
+    "person_detection": 0.35,
+    "object_detection": 0.25,
+    "pose_keypoint": 0.30,
+    "maximum_people_per_camera": 32,
+    "action_minimum_track_frames": 8,
+    "action_history_frames": 32,
+    "action_inference_stride_frames": 3,
+    "track_history_expiry_frames": 60
+  },
+  "require_metric_depth_for_alignment": true
+}

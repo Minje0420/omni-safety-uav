@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "simulator": "ManiSkill-3.0.1/SAPIEN-3.0.3",
+  "scenario": "static_obstacle_adaptive_perception",
+  "camera_rig": {
+    "rig_id": "maniskill-underbody-single-fisheye-v1",
+    "mount_type": "underside",
+    "camera_count": 1,
+    "all_boresights_point_down": true
+  },
+  "states_seen": [
+    "NORMAL",
+    "CAUTION",
+    "ABORT",
+    "RECOVERY"
+  ],
+  "final_state": "NORMAL",
+  "final_position_enu": {
+    "x": -0.011032208800315857,
+    "y": -0.006819329224526882,
+    "z": 1.9939213991165161
+  },
+  "transitions": [
+    {
+      "time_s": 0.2,
+      "previous": "NORMAL",
+      "current": "CAUTION",
+      "reason": "sustained_caution_or_stale_perception"
+    },
+    {
+      "time_s": 0.8200000000000001,
+      "previous": "CAUTION",
+      "current": "ABORT",
+      "reason": "fresh_sustained_uav_directed_threat"
+    },
+    {
+      "time_s": 6.48,
+      "previous": "ABORT",
+      "current": "RECOVERY",
+      "reason": "risk_cleared_and_recovery_authorized"
+    },
+    {
+      "time_s": 17.28,
+      "previous": "RECOVERY",
+      "current": "NORMAL",
+      "reason": "reference_recovered_and_settled"
+    }
+  ],
+  "adaptive_detection_dispatches": {
+    "2.0": 1,
+    "5.0": 119,
+    "10.0": 63
+  },
+  "escape_maneuver": {
+    "type": "seeded_random_action_chunks_in_forward_moving_escape_planes",
+    "reproducible_simulation_seed": 20260915,
+    "candidate_count": 24,
+    "chunk_commit_s": 1.0,
+    "forward_step_m": 4.0,
+    "transverse_radius_m": 4.0,
+    "vertical_radius_m": 0.6,
+    "terminal_velocity_mps": 0.0,
+    "raw_setpoint_noise": false
+  },
+  "metrics": {
+    "physics_collision_count": 0,
+    "minimum_person_distance_m": 10.0,
+    "minimum_obstacle_center_distance_m": 2.2894901554917495,
+    "person_clearance_violations": 0,
+    "obstacle_clearance_violations": 0,
+    "geofence_violations": 0,
+    "recovery_error_m": 0.014323486684007639
+  },
+  "passed": true
+}

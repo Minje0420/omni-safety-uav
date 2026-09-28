@@ -1,0 +1,125 @@
+{
+  "schema_version": 1,
+  "sources": [
+    {
+      "name": "OmniNxt",
+      "role": "reference_hardware_and_integration",
+      "url": "https://github.com/HKUST-Aerial-Robotics/OmniNxt.git",
+      "ref": "main",
+      "commit": "79ce1d4b69a5a8c861417716adaac00c2bc6f594",
+      "destination": "external/vendor/OmniNxt",
+      "license": "NO-LICENSE-FILE-VERIFY-BEFORE-REDISTRIBUTION",
+      "group": "core"
+    },
+    {
+      "name": "D2SLAM",
+      "role": "omnidirectional_vio_and_depth",
+      "url": "https://github.com/HKUST-Aerial-Robotics/D2SLAM.git",
+      "ref": "pr_fix_main",
+      "commit": "3a4b8071f6f9c40a151c7685aa738b717ce8916a",
+      "destination": "external/vendor/D2SLAM",
+      "license": "GPL-3.0",
+      "group": "core"
+    },
+    {
+      "name": "OAK-FFC-4P ROS driver",
+      "role": "quad_fisheye_capture",
+      "url": "https://github.com/UAV-Swarm/driver-oak_ffc_4p_ros.git",
+      "ref": "main",
+      "commit": "3babba51c6842492dfef1bbf646fa11b9d3416cd",
+      "destination": "external/vendor/driver-oak_ffc_4p_ros",
+      "license": "NO-LICENSE-FILE-VERIFY-BEFORE-REDISTRIBUTION",
+      "group": "hardware"
+    },
+    {
+      "name": "quarterKalibr",
+      "role": "quad_fisheye_calibration",
+      "url": "https://github.com/UAV-Swarm/tools-quarterKalibr.git",
+      "ref": "main",
+      "commit": "5a2be86094d7f513c343d89fdf0d39ca009a1263",
+      "destination": "external/vendor/tools-quarterKalibr",
+      "license": "NO-LICENSE-FILE-VERIFY-BEFORE-REDISTRIBUTION",
+      "group": "hardware"
+    },
+    {
+      "name": "EGO-Planner",
+      "role": "local_collision_avoidance_planner",
+      "url": "https://github.com/ZJU-FAST-Lab/ego-planner.git",
+      "ref": "master",
+      "commit": "bfda51284c8c1b476043255a8145ef925a3778a5",
+      "destination": "external/vendor/ego-planner",
+      "license": "GPL-3.0",
+      "group": "core"
+    },
+    {
+      "name": "PX4 messages",
+      "role": "ros2_flight_controller_interfaces",
+      "url": "https://github.com/PX4/px4_msgs.git",
+      "ref": "release/1.16",
+      "commit": "392e831c1f659429ca83902e66820d7094591410",
+      "destination": "external/vendor/px4_msgs",
+      "license": "BSD-3-Clause",
+      "group": "core"
+    },
+    {
+      "name": "PX4 Autopilot",
+      "role": "flight_stack_and_sitl",
+      "url": "https://github.com/PX4/PX4-Autopilot.git",
+      "ref": "v1.16.2",
+      "commit": "54f0455ffcd755534539a7cf33a09a20bf71d29d",
+      "destination": "external/vendor/PX4-Autopilot",
+      "license": "BSD-3-Clause",
+      "group": "simulation"
+    },
+    {
+      "name": "Micro XRCE-DDS Agent",
+      "role": "px4_ros2_dds_transport",
+      "url": "https://github.com/eProsima/Micro-XRCE-DDS-Agent.git",
+      "ref": "v2.4.2",
+      "commit": "57d086216d01ec43121845d385894a25987f8a2c",
+      "destination": "external/vendor/Micro-XRCE-DDS-Agent",
+      "license": "Apache-2.0",
+      "group": "simulation"
+    },
+    {
+      "name": "MMDetection",
+      "role": "remote_object_detection",
+      "url": "https://github.com/open-mmlab/mmdetection.git",
+      "ref": "main",
+      "commit": "cfd5d3a985b0249de009b67d04f37263e11cdf3d",
+      "destination": "external/vendor/mmdetection",
+      "license": "Apache-2.0",
+      "group": "perception"
+    },
+    {
+      "name": "MMPose",
+      "role": "remote_body_pose",
+      "url": "https://github.com/open-mmlab/mmpose.git",
+      "ref": "main",
+      "commit": "759b39c13fea6ba094afc1fa932f51dc1b11cbf9",
+      "destination": "external/vendor/mmpose",
+      "license": "Apache-2.0",
+      "group": "perception"
+    },
+    {
+      "name": "MMAction2",
+      "role": "remote_temporal_action_recognition",
+      "url": "https://github.com/open-mmlab/mmaction2.git",
+      "ref": "main",
+      "commit": "a5a167dff2399e2d182a60332325f9c0d4663517",
+      "destination": "external/vendor/mmaction2",
+      "license": "Apache-2.0",
+      "group": "perception"
+    },
+    {
+      "name": "ByteTrack",
+      "role": "multi_object_tracking_reference",
+      "url": "https://github.com/ifzhang/ByteTrack.git",
+      "ref": "main",
+      "commit": "d1bf0191adff59bc8fcfeaa0b33d3d1642552a99",
+      "destination": "external/vendor/ByteTrack",
+      "license": "MIT",
+      "group": "perception"
+    }
+  ]
+}

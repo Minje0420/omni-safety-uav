@@ -1,0 +1,1078 @@
+{
+  "pid": 3179610,
+  "task": "single_RGB_security_image_classification",
+  "architecture": "torchvision.resnet18",
+  "classes": [
+    "ordinary",
+    "firearm_carrying",
+    "aiming_like"
+  ],
+  "image_size": 320,
+  "manifest": "data/processed/security_rgb_v1/manifest.json",
+  "manifest_sha256": "6545bec791c4a9a0db2ce6a75162fea8c1f71eb745230b8457c58978a44453de",
+  "epochs": 30,
+  "seed": 20260922,
+  "split_counts": {
+    "train": {
+      "images": 4733,
+      "classes": {
+        "aiming_like": 1164,
+        "firearm_carrying": 1092,
+        "ordinary": 2477
+      },
+      "sources": {
+        "firearm_actions_v2": 3084,
+        "sohas_everyday": 1649
+      },
+      "action_videos": 257
+    },
+    "validation": {
+      "images": 511,
+      "classes": {
+        "aiming_like": 84,
+        "firearm_carrying": 84,
+        "ordinary": 343
+      },
+      "sources": {
+        "firearm_actions_v2": 300,
+        "sohas_everyday": 211
+      },
+      "action_videos": 25
+    },
+    "test": {
+      "images": 1508,
+      "classes": {
+        "aiming_like": 456,
+        "firearm_carrying": 385,
+        "ordinary": 667
+      },
+      "sources": {
+        "firearm_actions_v2": 1297,
+        "sohas_everyday": 211
+      },
+      "action_videos": 109
+    }
+  },
+  "sampler": "equal class mass; equal source mass within class",
+  "physical_gpu_visible": "0",
+  "status": "completed",
+  "best_epoch": 10,
+  "elapsed_this_run_seconds": 261.9550238372758,
+  "selection_rule": "validation action-dataset macro-F1 minus 0.5 * validation ordinary-as-aiming rate; test never used for selection",
+  "calibration": {
+    "temperature": 2.351095812567216,
+    "validation_nll": 0.8302767754625284,
+    "method": "validation_only_log_grid_NLL",
+    "range": [
+      0.25,
+      8.0
+    ]
+  },
+  "alert_gate": {
+    "threshold": 0.7374944277705954,
+    "target_maximum_false_positive_rate": 0.01,
+    "validation_aiming_recall": 0.0,
+    "validation_false_positive_rates": {
+      "ordinary": 0.0029154518950437317,
+      "carrying": 0.0,
+      "action_dataset_ordinary": 0.007575757575757576
+    },
+    "method": "validation_only_maximum_recall_under_each_negative_subset_FPR_limit",
+    "purpose": "human_review_queue_only",
+    "alert_enabled": true,
+    "validation_support": {
+      "ordinary": 343,
+      "carrying": 84,
+      "action_dataset_ordinary": 132
+    }
+  },
+  "validation": {
+    "frame_or_image": {
+      "sample_count": 511,
+      "top1_accuracy": 0.6692759295499021,
+      "macro_f1": 0.6372767726241665,
+      "per_class": {
+        "ordinary": {
+          "precision": 1.0,
+          "recall": 0.6151603498542274,
+          "f1": 0.7617328519855596,
+          "support": 343
+        },
+        "firearm_carrying": {
+          "precision": 0.6206896551724138,
+          "recall": 0.6428571428571429,
+          "f1": 0.6315789473684211,
+          "support": 84
+        },
+        "aiming_like": {
+          "precision": 0.3615023474178404,
+          "recall": 0.9166666666666666,
+          "f1": 0.5185185185185186,
+          "support": 84
+        }
+      },
+      "confusion_matrix_truth_rows": [
+        [
+          211,
+          26,
+          106
+        ],
+        [
+          0,
+          54,
+          30
+        ],
+        [
+          0,
+          7,
+          77
+        ]
+      ],
+      "ece_10_bins": 0.1802153570062751,
+      "negative_log_likelihood": 0.8302767754625284,
+      "multiclass_brier_score": 0.44999747247045907,
+      "ordinary_argmax_as_aiming_count": 106,
+      "ordinary_argmax_as_armed_count": 132,
+      "aiming_review_threshold": 0.7374944277705954,
+      "aiming_review_by_truth": {
+        "ordinary": {
+          "count": 1,
+          "support": 343,
+          "rate": 0.0029154518950437317
+        },
+        "firearm_carrying": {
+          "count": 0,
+          "support": 84,
+          "rate": 0.0
+        },
+        "aiming_like": {
+          "count": 0,
+          "support": 84,
+          "rate": 0.0
+        }
+      }
+    },
+    "by_source": {
+      "firearm_actions_v2": {
+        "sample_count": 300,
+        "top1_accuracy": 0.43666666666666665,
+        "macro_f1": 0.3833658219623133,
+        "per_class": {
+          "ordinary": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 132
+          },
+          "firearm_carrying": {
+            "precision": 0.6206896551724138,
+            "recall": 0.6428571428571429,
+            "f1": 0.6315789473684211,
+            "support": 84
+          },
+          "aiming_like": {
+            "precision": 0.3615023474178404,
+            "recall": 0.9166666666666666,
+            "f1": 0.5185185185185186,
+            "support": 84
+          }
+        },
+        "confusion_matrix_truth_rows": [
+          [
+            0,
+            26,
+            106
+          ],
+          [
+            0,
+            54,
+            30
+          ],
+          [
+            0,
+            7,
+            77
+          ]
+        ],
+        "ece_10_bins": 0.1516247082408999,
+        "negative_log_likelihood": 1.21620881129064,
+        "multiclass_brier_score": 0.7023287212945717,
+        "ordinary_argmax_as_aiming_count": 106,
+        "ordinary_argmax_as_armed_count": 132,
+        "aiming_review_threshold": 0.7374944277705954,
+        "aiming_review_by_truth": {
+          "ordinary": {
+            "count": 1,
+            "support": 132,
+            "rate": 0.007575757575757576
+          },
+          "firearm_carrying": {
+            "count": 0,
+            "support": 84,
+            "rate": 0.0
+          },
+          "aiming_like": {
+            "count": 0,
+            "support": 84,
+            "rate": 0.0
+          }
+        }
+      },
+      "sohas_everyday": {
+        "sample_count": 211,
+        "top1_accuracy": 1.0,
+        "macro_f1": 0.3333333333333333,
+        "per_class": {
+          "ordinary": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 211
+          },
+          "firearm_carrying": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "aiming_like": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          }
+        },
+        "confusion_matrix_truth_rows": [
+          [
+            211,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "ece_10_bins": 0.24499856576476717,
+        "negative_log_likelihood": 0.28155824110976313,
+        "multiclass_brier_score": 0.09123266371579673,
+        "ordinary_argmax_as_aiming_count": 0,
+        "ordinary_argmax_as_armed_count": 0,
+        "aiming_review_threshold": 0.7374944277705954,
+        "aiming_review_by_truth": {
+          "ordinary": {
+            "count": 0,
+            "support": 211,
+            "rate": 0.0
+          },
+          "firearm_carrying": {
+            "count": 0,
+            "support": 0,
+            "rate": null
+          },
+          "aiming_like": {
+            "count": 0,
+            "support": 0,
+            "rate": null
+          }
+        }
+      }
+    },
+    "action_clip_mean_probability": {
+      "sample_count": 25,
+      "top1_accuracy": 0.52,
+      "macro_f1": 0.4723809523809524,
+      "per_class": {
+        "ordinary": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 11
+        },
+        "firearm_carrying": {
+          "precision": 0.8571428571428571,
+          "recall": 0.8571428571428571,
+          "f1": 0.8571428571428571,
+          "support": 7
+        },
+        "aiming_like": {
+          "precision": 0.3888888888888889,
+          "recall": 1.0,
+          "f1": 0.56,
+          "support": 7
+        }
+      },
+      "confusion_matrix_truth_rows": [
+        [
+          0,
+          1,
+          10
+        ],
+        [
+          0,
+          6,
+          1
+        ],
+        [
+          0,
+          0,
+          7
+        ]
+      ],
+      "ece_10_bins": 0.09691086349708564,
+      "negative_log_likelihood": 1.1783448208220961,
+      "multiclass_brier_score": 0.6776721073105199,
+      "ordinary_argmax_as_aiming_count": 10,
+      "ordinary_argmax_as_armed_count": 11,
+      "aiming_review_threshold": 0.7374944277705954,
+      "aiming_review_by_truth": {
+        "ordinary": {
+          "count": 0,
+          "support": 11,
+          "rate": 0.0
+        },
+        "firearm_carrying": {
+          "count": 0,
+          "support": 7,
+          "rate": 0.0
+        },
+        "aiming_like": {
+          "count": 0,
+          "support": 7,
+          "rate": 0.0
+        }
+      }
+    }
+  },
+  "test": {
+    "frame_or_image": {
+      "sample_count": 1508,
+      "top1_accuracy": 0.8527851458885941,
+      "macro_f1": 0.8529287235784949,
+      "per_class": {
+        "ordinary": {
+          "precision": 0.9654545454545455,
+          "recall": 0.7961019490254873,
+          "f1": 0.8726376335250617,
+          "support": 667
+        },
+        "firearm_carrying": {
+          "precision": 0.8837837837837837,
+          "recall": 0.8493506493506493,
+          "f1": 0.8662251655629138,
+          "support": 385
+        },
+        "aiming_like": {
+          "precision": 0.7278911564625851,
+          "recall": 0.9385964912280702,
+          "f1": 0.8199233716475096,
+          "support": 456
+        }
+      },
+      "confusion_matrix_truth_rows": [
+        [
+          531,
+          15,
+          121
+        ],
+        [
+          19,
+          327,
+          39
+        ],
+        [
+          0,
+          28,
+          428
+        ]
+      ],
+      "ece_10_bins": 0.17007556487927575,
+      "negative_log_likelihood": 0.5394890381383183,
+      "multiclass_brier_score": 0.27265511965880845,
+      "ordinary_argmax_as_aiming_count": 121,
+      "ordinary_argmax_as_armed_count": 136,
+      "aiming_review_threshold": 0.7374944277705954,
+      "aiming_review_by_truth": {
+        "ordinary": {
+          "count": 2,
+          "support": 667,
+          "rate": 0.0029985007496251873
+        },
+        "firearm_carrying": {
+          "count": 0,
+          "support": 385,
+          "rate": 0.0
+        },
+        "aiming_like": {
+          "count": 98,
+          "support": 456,
+          "rate": 0.2149122807017544
+        }
+      }
+    },
+    "by_source": {
+      "firearm_actions_v2": {
+        "sample_count": 1297,
+        "top1_accuracy": 0.8288357748650732,
+        "macro_f1": 0.8303933279171014,
+        "per_class": {
+          "ordinary": {
+            "precision": 0.943952802359882,
+            "recall": 0.7017543859649122,
+            "f1": 0.8050314465408805,
+            "support": 456
+          },
+          "firearm_carrying": {
+            "precision": 0.8837837837837837,
+            "recall": 0.8493506493506493,
+            "f1": 0.8662251655629138,
+            "support": 385
+          },
+          "aiming_like": {
+            "precision": 0.7278911564625851,
+            "recall": 0.9385964912280702,
+            "f1": 0.8199233716475096,
+            "support": 456
+          }
+        },
+        "confusion_matrix_truth_rows": [
+          [
+            320,
+            15,
+            121
+          ],
+          [
+            19,
+            327,
+            39
+          ],
+          [
+            0,
+            28,
+            428
+          ]
+        ],
+        "ece_10_bins": 0.1587669973941957,
+        "negative_log_likelihood": 0.5826286453116852,
+        "multiclass_brier_score": 0.3028382587572423,
+        "ordinary_argmax_as_aiming_count": 121,
+        "ordinary_argmax_as_armed_count": 136,
+        "aiming_review_threshold": 0.7374944277705954,
+        "aiming_review_by_truth": {
+          "ordinary": {
+            "count": 2,
+            "support": 456,
+            "rate": 0.0043859649122807015
+          },
+          "firearm_carrying": {
+            "count": 0,
+            "support": 385,
+            "rate": 0.0
+          },
+          "aiming_like": {
+            "count": 98,
+            "support": 456,
+            "rate": 0.2149122807017544
+          }
+        }
+      },
+      "sohas_everyday": {
+        "sample_count": 211,
+        "top1_accuracy": 1.0,
+        "macro_f1": 0.3333333333333333,
+        "per_class": {
+          "ordinary": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 211
+          },
+          "firearm_carrying": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "aiming_like": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          }
+        },
+        "confusion_matrix_truth_rows": [
+          [
+            211,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "ece_10_bins": 0.2395884180932507,
+        "negative_log_likelihood": 0.2743133485465791,
+        "multiclass_brier_score": 0.08712179543763,
+        "ordinary_argmax_as_aiming_count": 0,
+        "ordinary_argmax_as_armed_count": 0,
+        "aiming_review_threshold": 0.7374944277705954,
+        "aiming_review_by_truth": {
+          "ordinary": {
+            "count": 0,
+            "support": 211,
+            "rate": 0.0
+          },
+          "firearm_carrying": {
+            "count": 0,
+            "support": 0,
+            "rate": null
+          },
+          "aiming_like": {
+            "count": 0,
+            "support": 0,
+            "rate": null
+          }
+        }
+      }
+    },
+    "action_clip_mean_probability": {
+      "sample_count": 109,
+      "top1_accuracy": 0.8715596330275229,
+      "macro_f1": 0.8739958217570157,
+      "per_class": {
+        "ordinary": {
+          "precision": 0.9310344827586207,
+          "recall": 0.7105263157894737,
+          "f1": 0.8059701492537312,
+          "support": 38
+        },
+        "firearm_carrying": {
+          "precision": 1.0,
+          "recall": 0.9090909090909091,
+          "f1": 0.9523809523809523,
+          "support": 33
+        },
+        "aiming_like": {
+          "precision": 0.76,
+          "recall": 1.0,
+          "f1": 0.8636363636363636,
+          "support": 38
+        }
+      },
+      "confusion_matrix_truth_rows": [
+        [
+          27,
+          0,
+          11
+        ],
+        [
+          2,
+          30,
+          1
+        ],
+        [
+          0,
+          0,
+          38
+        ]
+      ],
+      "ece_10_bins": 0.21300656379342292,
+      "negative_log_likelihood": 0.5711739739133543,
+      "multiclass_brier_score": 0.2922154833800214,
+      "ordinary_argmax_as_aiming_count": 11,
+      "ordinary_argmax_as_armed_count": 11,
+      "aiming_review_threshold": 0.7374944277705954,
+      "aiming_review_by_truth": {
+        "ordinary": {
+          "count": 0,
+          "support": 38,
+          "rate": 0.0
+        },
+        "firearm_carrying": {
+          "count": 0,
+          "support": 33,
+          "rate": 0.0
+        },
+        "aiming_like": {
+          "count": 5,
+          "support": 38,
+          "rate": 0.13157894736842105
+        }
+      }
+    }
+  },
+  "history": [
+    {
+      "status": "training",
+      "pid": 3179610,
+      "epoch": 1,
+      "epochs": 30,
+      "train_loss": 0.5966859938930614,
+      "selection_score": 0.12160783686435547,
+      "validation_action_macro_f1": 0.29653495056697937,
+      "validation_ordinary_argmax_aiming_rate": 0.3498542274052478,
+      "best_epoch": 1,
+      "epoch_seconds": 10.51620137039572,
+      "eta_seconds": 319.9698397414759,
+      "estimated_finish_utc": "2026-09-22T14:03:49.475462+00:00",
+      "peak_allocated_vram_mib": 1760.32958984375
+    },
+    {
+      "status": "training",
+      "pid": 3179610,
+      "epoch": 2,
+      "epochs": 30,
+      "train_loss": 0.3075445849970282,
+      "selection_score": -0.022449692029171936,
+      "validation_action_macro_f1": 0.16997013304371436,
+      "validation_ordinary_argmax_aiming_rate": 0.3848396501457726,
+      "best_epoch": 1,
+      "epoch_seconds": 8.191745327785611,
+      "eta_seconds": 276.91125377453864,
+      "estimated_finish_utc": "2026-09-22T14:03:14.775761+00:00",
+      "peak_allocated_vram_mib": 1760.32958984375
+    },
+    {
+      "status": "training",
+      "pid": 3179610,
+      "epoch": 3,
+      "epochs": 30,
+      "train_loss": 0.24498984576556135,
+      "selection_score": 0.10452294232140444,
+      "validation_action_macro_f1": 0.28819641170915955,
+      "validation_ordinary_argmax_aiming_rate": 0.3673469387755102,
+      "best_epoch": 1,
+      "epoch_seconds": 8.591693080961704,
+      "eta_seconds": 260.6967580122873,
+      "estimated_finish_utc": "2026-09-22T14:03:07.382873+00:00",
+      "peak_allocated_vram_mib": 1760.32958984375
+    },
+    {
+      "status": "training",
+      "pid": 3179610,
+      "epoch": 4,
+      "epochs": 30,
+      "train_loss": 0.21348818471057457,
+      "selection_score": 0.16592607615387267,
+      "validation_action_macro_f1": 0.34231091580401846,
+      "validation_ordinary_argmax_aiming_rate": 0.35276967930029157,
+      "best_epoch": 4,
+      "epoch_seconds": 8.49265260528773,
+      "eta_seconds": 247.64990049879998,
+      "estimated_finish_utc": "2026-09-22T14:03:03.077559+00:00",
+      "peak_allocated_vram_mib": 1760.32958984375
+    },
+    {
+      "status": "training",
+      "pid": 3179610,
+      "epoch": 5,
+      "epochs": 30,
+      "train_loss": 0.19651474924110696,
+      "selection_score": 0.11452216214120972,
+      "validation_action_macro_f1": 0.29819563152896483,
+      "validation_ordinary_argmax_aiming_rate": 0.3673469387755102,
+      "best_epoch": 4,
+      "epoch_seconds": 8.165331752970815,
+      "eta_seconds": 234.7881206870079,
+      "estimated_finish_utc": "2026-09-22T14:02:58.585378+00:00",
+      "peak_allocated_vram_mib": 1760.32958984375
+    },
+    {
+      "status": "training",
+      "pid": 3179610,
+      "epoch": 6,
+      "epochs": 30,
+      "train_loss": 0.17980323977785737,
+      "selection_score": 0.14178713850845848,
+      "validation_action_macro_f1": 0.321087430053648,
+      "validation_ordinary_argmax_aiming_rate": 0.358600583090379,
+      "best_epoch": 4,
+      "epoch_seconds": 8.084057890810072,
+      "eta_seconds": 214.32230715751646,
+      "estimated_finish_utc": "2026-09-22T14:02:46.399203+00:00",
+      "peak_allocated_vram_mib": 1760.32958984375
+    },
+    {
+      "status": "training",
+      "pid": 3179610,
+      "epoch": 7,
+      "epochs": 30,
+      "train_loss": 0.1734994900999829,
+      "selection_score": 0.16871751163679918,
+      "validation_action_macro_f1": 0.34072917344437936,
+      "validation_ordinary_argmax_aiming_rate": 0.34402332361516036,
+      "best_epoch": 7,
+      "epoch_seconds": 8.250958680175245,
+      "eta_seconds": 206.2895924469456,
+      "estimated_finish_utc": "2026-09-22T14:02:46.792043+00:00",
+      "peak_allocated_vram_mib": 1760.32958984375
+    },
+    {
+      "status": "training",
+      "pid": 3179610,
+      "epoch": 8,
+      "epochs": 30,
+      "train_loss": 0.16298633604177631,
+      "selection_score": 0.15905414552490205,
+      "validation_action_macro_f1": 0.33835443707009155,
+      "validation_ordinary_argmax_aiming_rate": 0.358600583090379,
+      "best_epoch": 7,
+      "epoch_seconds": 8.365435572341084,
+      "eta_seconds": 196.97712060697376,
+      "estimated_finish_utc": "2026-09-22T14:02:46.035520+00:00",
+      "peak_allocated_vram_mib": 1760.32958984375
+    },
+    {
+      "status": "training",
+      "pid": 3179610,
+      "epoch": 9,
+      "epochs": 30,
+      "train_loss": 0.16463553752791873,
+      "selection_score": 0.04125854051190039,
+      "validation_action_macro_f1": 0.23076291368974297,
+      "validation_ordinary_argmax_aiming_rate": 0.37900874635568516,
+      "best_epoch": 7,
+      "epoch_seconds": 8.382519175298512,
+      "eta_seconds": 188.24287290070205,
+      "estimated_finish_utc": "2026-09-22T14:02:45.887522+00:00",
+      "peak_allocated_vram_mib": 1760.32958984375
+    },
+    {
+      "status": "training",
+      "pid": 3179610,
+      "epoch": 10,
+      "epochs": 30,
+      "train_loss": 0.16125027174214693,
+      "selection_score": 0.2288468715249955,
+      "validation_action_macro_f1": 0.3833658219623133,
+      "validation_ordinary_argmax_aiming_rate": 0.30903790087463556,
+      "best_epoch": 10,
+      "epoch_seconds": 8.225937134586275,
+      "eta_seconds": 180.23563381284475,
+      "estimated_finish_utc": "2026-09-22T14:02:46.322940+00:00",
+      "peak_allocated_vram_mib": 1760.32958984375
+    },
+    {
+      "status": "training",
+      "pid": 3179610,
+      "epoch": 11,
+      "epochs": 30,
+      "train_loss": 0.15530178169354864,
+      "selection_score": 0.19708811707208165,
+      "validation_action_macro_f1": 0.37201523077470555,
+      "validation_ordinary_argmax_aiming_rate": 0.3498542274052478,
+      "best_epoch": 10,
+      "epoch_seconds": 7.943121242336929,
+      "eta_seconds": 171.4382928580046,
+      "estimated_finish_utc": "2026-09-22T14:02:45.643293+00:00",
+      "peak_allocated_vram_mib": 1760.32958984375
+    },
+    {
+      "status": "training",
+      "pid": 3179610,
+      "epoch": 12,
+      "epochs": 30,
+      "train_loss": 0.1547167762380409,
+      "selection_score": 0.08655234930269232,
+      "validation_action_macro_f1": 0.274598996533013,
+      "validation_ordinary_argmax_aiming_rate": 0.3760932944606414,
+      "best_epoch": 10,
+      "epoch_seconds": 8.123412634246051,
+      "eta_seconds": 162.74553273171185,
+      "estimated_finish_utc": "2026-09-22T14:02:45.267443+00:00",
+      "peak_allocated_vram_mib": 1760.32958984375
+    },
+    {
+      "status": "training",
+      "pid": 3179610,
+      "epoch": 13,
+      "epochs": 30,
+      "train_loss": 0.15497892169085462,
+      "selection_score": 0.17408501088218192,
+      "validation_action_macro_f1": 0.35192757647984957,
+      "validation_ordinary_argmax_aiming_rate": 0.3556851311953353,
+      "best_epoch": 10,
+      "epoch_seconds": 8.102757897228003,
+      "eta_seconds": 153.64434348456564,
+      "estimated_finish_utc": "2026-09-22T14:02:44.491266+00:00",
+      "peak_allocated_vram_mib": 1760.32958984375
+    },
+    {
+      "status": "training",
+      "pid": 3179610,
+      "epoch": 14,
+      "epochs": 30,
+      "train_loss": 0.15363733787794032,
+      "selection_score": 0.22804753732749095,
+      "validation_action_macro_f1": 0.3840242137123306,
+      "validation_ordinary_argmax_aiming_rate": 0.3119533527696793,
+      "best_epoch": 10,
+      "epoch_seconds": 8.138235573656857,
+      "eta_seconds": 144.70708634257318,
+      "estimated_finish_utc": "2026-09-22T14:02:43.890778+00:00",
+      "peak_allocated_vram_mib": 1760.32958984375
+    },
+    {
+      "status": "training",
+      "pid": 3179610,
+      "epoch": 15,
+      "epochs": 30,
+      "train_loss": 0.15394913036979935,
+      "selection_score": 0.06902901262827049,
+      "validation_action_macro_f1": 0.25853338580611307,
+      "validation_ordinary_argmax_aiming_rate": 0.37900874635568516,
+      "best_epoch": 10,
+      "epoch_seconds": 8.50490983389318,
+      "eta_seconds": 137.43731154408306,
+      "estimated_finish_utc": "2026-09-22T14:02:45.305012+00:00",
+      "peak_allocated_vram_mib": 1760.32958984375
+    },
+    {
+      "status": "training",
+      "pid": 3179610,
+      "epoch": 16,
+      "epochs": 30,
+      "train_loss": 0.14948595939064388,
+      "selection_score": 0.08030689873040808,
+      "validation_action_macro_f1": 0.26981127190825066,
+      "validation_ordinary_argmax_aiming_rate": 0.37900874635568516,
+      "best_epoch": 10,
+      "epoch_seconds": 8.172830794937909,
+      "eta_seconds": 129.9180108550936,
+      "estimated_finish_utc": "2026-09-22T14:02:46.173070+00:00",
+      "peak_allocated_vram_mib": 1760.32958984375
+    },
+    {
+      "status": "training",
+      "pid": 3179610,
+      "epoch": 17,
+      "epochs": 30,
+      "train_loss": 0.14934291411486383,
+      "selection_score": 0.01936005128771598,
+      "validation_action_macro_f1": 0.21177987636060228,
+      "validation_ordinary_argmax_aiming_rate": 0.3848396501457726,
+      "best_epoch": 10,
+      "epoch_seconds": 8.255912674590945,
+      "eta_seconds": 122.05408161319792,
+      "estimated_finish_utc": "2026-09-22T14:02:46.785444+00:00",
+      "peak_allocated_vram_mib": 1760.32958984375
+    },
+    {
+      "status": "training",
+      "pid": 3179610,
+      "epoch": 18,
+      "epochs": 30,
+      "train_loss": 0.1478710267751836,
+      "selection_score": 0.11754106882666501,
+      "validation_action_macro_f1": 0.3055877160569857,
+      "validation_ordinary_argmax_aiming_rate": 0.3760932944606414,
+      "best_epoch": 10,
+      "epoch_seconds": 8.269772294908762,
+      "eta_seconds": 114.21998681277036,
+      "estimated_finish_utc": "2026-09-22T14:02:47.427068+00:00",
+      "peak_allocated_vram_mib": 1760.32958984375
+    },
+    {
+      "status": "training",
+      "pid": 3179610,
+      "epoch": 19,
+      "epochs": 30,
+      "train_loss": 0.14871136069348165,
+      "selection_score": 0.12300272164217743,
+      "validation_action_macro_f1": 0.30959164292497626,
+      "validation_ordinary_argmax_aiming_rate": 0.37317784256559766,
+      "best_epoch": 10,
+      "epoch_seconds": 8.1902867667377,
+      "eta_seconds": 106.06616720315068,
+      "estimated_finish_utc": "2026-09-22T14:02:47.666066+00:00",
+      "peak_allocated_vram_mib": 1760.32958984375
+    },
+    {
+      "status": "training",
+      "pid": 3179610,
+      "epoch": 20,
+      "epochs": 30,
+      "train_loss": 0.14716326137904306,
+      "selection_score": 0.12724300139266123,
+      "validation_action_macro_f1": 0.3152896486229819,
+      "validation_ordinary_argmax_aiming_rate": 0.3760932944606414,
+      "best_epoch": 10,
+      "epoch_seconds": 8.582247995771468,
+      "eta_seconds": 97.94210105389357,
+      "estimated_finish_utc": "2026-09-22T14:02:48.331512+00:00",
+      "peak_allocated_vram_mib": 1760.32958984375
+    },
+    {
+      "status": "training",
+      "pid": 3179610,
+      "epoch": 21,
+      "epochs": 30,
+      "train_loss": 0.14680064516328944,
+      "selection_score": 0.1376248785228377,
+      "validation_action_macro_f1": 0.3242137998056365,
+      "validation_ordinary_argmax_aiming_rate": 0.37317784256559766,
+      "best_epoch": 10,
+      "epoch_seconds": 8.280751070007682,
+      "eta_seconds": 89.8421474436298,
+      "estimated_finish_utc": "2026-09-22T14:02:48.729751+00:00",
+      "peak_allocated_vram_mib": 1760.32958984375
+    },
+    {
+      "status": "training",
+      "pid": 3179610,
+      "epoch": 22,
+      "epochs": 30,
+      "train_loss": 0.14642538905093364,
+      "selection_score": 0.12242879686581307,
+      "validation_action_macro_f1": 0.31047544409613376,
+      "validation_ordinary_argmax_aiming_rate": 0.3760932944606414,
+      "best_epoch": 10,
+      "epoch_seconds": 8.207324932329357,
+      "eta_seconds": 81.44861289560795,
+      "estimated_finish_utc": "2026-09-22T14:02:48.729024+00:00",
+      "peak_allocated_vram_mib": 1760.32958984375
+    },
+    {
+      "status": "training",
+      "pid": 3179610,
+      "epoch": 23,
+      "epochs": 30,
+      "train_loss": 0.14691030873371788,
+      "selection_score": 0.11754106882666501,
+      "validation_action_macro_f1": 0.3055877160569857,
+      "validation_ordinary_argmax_aiming_rate": 0.3760932944606414,
+      "best_epoch": 10,
+      "epoch_seconds": 8.307470968924463,
+      "eta_seconds": 73.19531442727894,
+      "estimated_finish_utc": "2026-09-22T14:02:48.981059+00:00",
+      "peak_allocated_vram_mib": 1760.32958984375
+    },
+    {
+      "status": "training",
+      "pid": 3179610,
+      "epoch": 24,
+      "epochs": 30,
+      "train_loss": 0.14660248953747543,
+      "selection_score": 0.13379243322944942,
+      "validation_action_macro_f1": 0.3218390804597701,
+      "validation_ordinary_argmax_aiming_rate": 0.3760932944606414,
+      "best_epoch": 10,
+      "epoch_seconds": 8.136566074565053,
+      "eta_seconds": 64.81723324991762,
+      "estimated_finish_utc": "2026-09-22T14:02:48.923457+00:00",
+      "peak_allocated_vram_mib": 1760.32958984375
+    },
+    {
+      "status": "training",
+      "pid": 3179610,
+      "epoch": 25,
+      "epochs": 30,
+      "train_loss": 0.14668142214376528,
+      "selection_score": 0.12163367188873095,
+      "validation_action_macro_f1": 0.30968031911905164,
+      "validation_ordinary_argmax_aiming_rate": 0.3760932944606414,
+      "best_epoch": 10,
+      "epoch_seconds": 8.697748289443552,
+      "eta_seconds": 56.62986133527011,
+      "estimated_finish_utc": "2026-09-22T14:02:49.630851+00:00",
+      "peak_allocated_vram_mib": 1760.32958984375
+    },
+    {
+      "status": "training",
+      "pid": 3179610,
+      "epoch": 26,
+      "epochs": 30,
+      "train_loss": 0.14598008062782586,
+      "selection_score": 0.1263211688616334,
+      "validation_action_macro_f1": 0.3143678160919541,
+      "validation_ordinary_argmax_aiming_rate": 0.3760932944606414,
+      "best_epoch": 10,
+      "epoch_seconds": 8.371544481255114,
+      "eta_seconds": 48.376523797214034,
+      "estimated_finish_utc": "2026-09-22T14:02:49.947161+00:00",
+      "peak_allocated_vram_mib": 1760.32958984375
+    },
+    {
+      "status": "training",
+      "pid": 3179610,
+      "epoch": 27,
+      "epochs": 30,
+      "train_loss": 0.14569360894593178,
+      "selection_score": 0.12724300139266123,
+      "validation_action_macro_f1": 0.3152896486229819,
+      "validation_ordinary_argmax_aiming_rate": 0.3760932944606414,
+      "best_epoch": 10,
+      "epoch_seconds": 8.477336883544922,
+      "eta_seconds": 40.19440001863987,
+      "estimated_finish_utc": "2026-09-22T14:02:50.424903+00:00",
+      "peak_allocated_vram_mib": 1760.32958984375
+    },
+    {
+      "status": "training",
+      "pid": 3179610,
+      "epoch": 28,
+      "epochs": 30,
+      "train_loss": 0.14630253514766492,
+      "selection_score": 0.12163367188873095,
+      "validation_action_macro_f1": 0.30968031911905164,
+      "validation_ordinary_argmax_aiming_rate": 0.3760932944606414,
+      "best_epoch": 10,
+      "epoch_seconds": 8.308601825498044,
+      "eta_seconds": 31.796719021722673,
+      "estimated_finish_utc": "2026-09-22T14:02:50.530154+00:00",
+      "peak_allocated_vram_mib": 1760.32958984375
+    },
+    {
+      "status": "training",
+      "pid": 3179610,
+      "epoch": 29,
+      "epochs": 30,
+      "train_loss": 0.14589371237043547,
+      "selection_score": 0.12443115745087382,
+      "validation_action_macro_f1": 0.3124778046811945,
+      "validation_ordinary_argmax_aiming_rate": 0.3760932944606414,
+      "best_epoch": 10,
+      "epoch_seconds": 8.757681222632527,
+      "eta_seconds": 23.522582540474833,
+      "estimated_finish_utc": "2026-09-22T14:02:51.194447+00:00",
+      "peak_allocated_vram_mib": 1760.32958984375
+    },
+    {
+      "status": "training",
+      "pid": 3179610,
+      "epoch": 30,
+      "epochs": 30,
+      "train_loss": 0.14612848434920747,
+      "selection_score": 0.12443115745087382,
+      "validation_action_macro_f1": 0.3124778046811945,
+      "validation_ordinary_argmax_aiming_rate": 0.3760932944606414,
+      "best_epoch": 10,
+      "epoch_seconds": 8.532652415335178,
+      "eta_seconds": 15.0,
+      "estimated_finish_utc": "2026-09-22T14:02:51.389998+00:00",
+      "peak_allocated_vram_mib": 1760.32958984375
+    }
+  ],
+  "limitations": [
+    "V3 has no handgun clips; firearm validation positives are long guns. Test V2 includes handguns, V4 adds an independent long-gun performer.",
+    "Clip action labels transferred to central RGB frames; visible annotated firearms required for armed clips. No per-frame intent labels.",
+    "Frame counts are correlated within videos; clip-mean metrics are reported separately.",
+    "SOHAS groups are source-separated, not proven person-separated. Only four actors are available in the action source.",
+    "No real fisheye, deployment-camera, or multi-person calibration; softmax cannot guarantee detection of out-of-distribution images.",
+    "ordinary is an observed no-firearm training class, not civilian identity or a guarantee of safety.",
+    "Firearm Actions data is CC BY-NC 3.0; commercial use requires the owner's permission."
+  ]
+}

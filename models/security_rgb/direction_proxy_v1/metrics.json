@@ -1,0 +1,771 @@
+{
+  "task": "security_camera_forward_aim_proxy",
+  "classes": [
+    "ordinary",
+    "firearm_carrying",
+    "aim_forward_proxy",
+    "aim_floor"
+  ],
+  "label_warning": "No camera-directed ground truth exists in this dataset; forward is not camera aiming.",
+  "source_manifest": "data/processed/security_rgb_regions_v1/manifest.json",
+  "source_manifest_sha256": "56f31534364e21a0f3ccb2c0d6f379367a15125f038f9a6bfd55704a17b81e1b",
+  "base_checkpoint": "models/security_rgb/resnet18_regions_v1/model.pt",
+  "base_checkpoint_sha256": "3d58c00625999e1aa4673e9e7b69e313d2ca79cf796c222b16678436311d09af",
+  "image_size": 320,
+  "preprocessing": {
+    "kind": "largest_detected_person",
+    "config": "models/configs/mmdetection/rtmdet_tiny_youtube_gdd.py",
+    "checkpoint": "models/trained/rtmdet_tiny_youtube_gdd/best.pth",
+    "minimum_confidence": 0.35,
+    "horizontal_margin": 0.25,
+    "vertical_margin": 0.1,
+    "selection": "maximum_person_area_times_confidence; whole-image fallback",
+    "checkpoint_sha256": "26d622161e14ee53ce5997532a074f074a8eecdf462e469358f40fa8c4539164"
+  },
+  "split_counts": {
+    "train": {
+      "aim_floor": 252,
+      "aim_forward_proxy": 324,
+      "firearm_carrying": 1092,
+      "ordinary": 2477
+    },
+    "validation": {
+      "aim_floor": 24,
+      "aim_forward_proxy": 36,
+      "firearm_carrying": 84,
+      "ordinary": 343
+    },
+    "test": {
+      "aim_floor": 96,
+      "aim_forward_proxy": 120,
+      "firearm_carrying": 385,
+      "ordinary": 667
+    }
+  },
+  "epochs": 24,
+  "seed": 20260923,
+  "physical_gpu_visible": "0",
+  "status": "completed",
+  "best_epoch": 10,
+  "calibration": {
+    "temperature": 0.9999999999999998,
+    "validation_nll": 0.4523550724493807,
+    "forward_review_threshold": 0.19148705541445282,
+    "validation_forward_recall": 0.8055555555555556,
+    "maximum_validation_negative_fpr": 0.05,
+    "meaning": "Forward means horizontally forward in source action taxonomy; not aimed at camera"
+  },
+  "validation": {
+    "images": 487,
+    "accuracy": 0.8562628336755647,
+    "macro_f1": 0.7084018873162519,
+    "by_class": {
+      "ordinary": {
+        "support": 343,
+        "precision": 0.8511166253101737,
+        "recall": 1.0,
+        "f1": 0.9195710455764076
+      },
+      "firearm_carrying": {
+        "support": 84,
+        "precision": 0.8775510204081632,
+        "recall": 0.5119047619047619,
+        "f1": 0.6466165413533834
+      },
+      "aim_forward_proxy": {
+        "support": 36,
+        "precision": 0.9130434782608695,
+        "recall": 0.5833333333333334,
+        "f1": 0.7118644067796611
+      },
+      "aim_floor": {
+        "support": 24,
+        "precision": 0.8333333333333334,
+        "recall": 0.4166666666666667,
+        "f1": 0.5555555555555556
+      }
+    },
+    "confusion_truth_rows": [
+      [
+        343,
+        0,
+        0,
+        0
+      ],
+      [
+        41,
+        43,
+        0,
+        0
+      ],
+      [
+        9,
+        4,
+        21,
+        2
+      ],
+      [
+        10,
+        2,
+        2,
+        10
+      ]
+    ],
+    "forward_proxy_review": {
+      "ordinary": {
+        "count": 12,
+        "support": 343,
+        "rate": 0.03498542274052478
+      },
+      "firearm_carrying": {
+        "count": 3,
+        "support": 84,
+        "rate": 0.03571428571428571
+      },
+      "aim_forward_proxy": {
+        "count": 29,
+        "support": 36,
+        "rate": 0.8055555555555556
+      },
+      "aim_floor": {
+        "count": 7,
+        "support": 24,
+        "rate": 0.2916666666666667
+      }
+    }
+  },
+  "test": {
+    "images": 1268,
+    "accuracy": 0.7996845425867508,
+    "macro_f1": 0.6181060086255978,
+    "by_class": {
+      "ordinary": {
+        "support": 667,
+        "precision": 0.8506849315068493,
+        "recall": 0.9310344827586207,
+        "f1": 0.8890479599141017
+      },
+      "firearm_carrying": {
+        "support": 385,
+        "precision": 0.8731988472622478,
+        "recall": 0.787012987012987,
+        "f1": 0.8278688524590164
+      },
+      "aim_forward_proxy": {
+        "support": 120,
+        "precision": 0.4873417721518987,
+        "recall": 0.6416666666666667,
+        "f1": 0.5539568345323741
+      },
+      "aim_floor": {
+        "support": 96,
+        "precision": 0.3939393939393939,
+        "recall": 0.13541666666666666,
+        "f1": 0.20155038759689922
+      }
+    },
+    "confusion_truth_rows": [
+      [
+        621,
+        28,
+        17,
+        1
+      ],
+      [
+        72,
+        303,
+        9,
+        1
+      ],
+      [
+        24,
+        1,
+        77,
+        18
+      ],
+      [
+        13,
+        15,
+        55,
+        13
+      ]
+    ],
+    "forward_proxy_review": {
+      "ordinary": {
+        "count": 58,
+        "support": 667,
+        "rate": 0.08695652173913043
+      },
+      "firearm_carrying": {
+        "count": 15,
+        "support": 385,
+        "rate": 0.03896103896103896
+      },
+      "aim_forward_proxy": {
+        "count": 96,
+        "support": 120,
+        "rate": 0.8
+      },
+      "aim_floor": {
+        "count": 63,
+        "support": 96,
+        "rate": 0.65625
+      }
+    }
+  },
+  "test_action_clips": {
+    "images": 89,
+    "accuracy": 0.8089887640449438,
+    "macro_f1": 0.6402777777777778,
+    "by_class": {
+      "ordinary": {
+        "support": 38,
+        "precision": 0.8372093023255814,
+        "recall": 0.9473684210526315,
+        "f1": 0.8888888888888888
+      },
+      "firearm_carrying": {
+        "support": 33,
+        "precision": 0.9333333333333333,
+        "recall": 0.8484848484848485,
+        "f1": 0.888888888888889
+      },
+      "aim_forward_proxy": {
+        "support": 10,
+        "precision": 0.5,
+        "recall": 0.7,
+        "f1": 0.5833333333333334
+      },
+      "aim_floor": {
+        "support": 8,
+        "precision": 0.5,
+        "recall": 0.125,
+        "f1": 0.2
+      }
+    },
+    "confusion_truth_rows": [
+      [
+        36,
+        1,
+        1,
+        0
+      ],
+      [
+        4,
+        28,
+        1,
+        0
+      ],
+      [
+        2,
+        0,
+        7,
+        1
+      ],
+      [
+        1,
+        1,
+        5,
+        1
+      ]
+    ],
+    "forward_proxy_review": {
+      "ordinary": {
+        "count": 4,
+        "support": 38,
+        "rate": 0.10526315789473684
+      },
+      "firearm_carrying": {
+        "count": 1,
+        "support": 33,
+        "rate": 0.030303030303030304
+      },
+      "aim_forward_proxy": {
+        "count": 8,
+        "support": 10,
+        "rate": 0.8
+      },
+      "aim_floor": {
+        "count": 5,
+        "support": 8,
+        "rate": 0.625
+      }
+    }
+  },
+  "test_by_subject": {
+    "V2": {
+      "images": 781,
+      "accuracy": 0.7720870678617158,
+      "macro_f1": 0.5908485139320084,
+      "by_class": {
+        "ordinary": {
+          "support": 324,
+          "precision": 0.8431952662721893,
+          "recall": 0.8796296296296297,
+          "f1": 0.8610271903323262
+        },
+        "firearm_carrying": {
+          "support": 301,
+          "precision": 0.8829787234042553,
+          "recall": 0.8272425249169435,
+          "f1": 0.8542024013722126
+        },
+        "aim_forward_proxy": {
+          "support": 84,
+          "precision": 0.46153846153846156,
+          "recall": 0.7857142857142857,
+          "f1": 0.5814977973568282
+        },
+        "aim_floor": {
+          "support": 72,
+          "precision": 0.16666666666666666,
+          "recall": 0.041666666666666664,
+          "f1": 0.06666666666666667
+        }
+      },
+      "confusion_truth_rows": [
+        [
+          285,
+          24,
+          14,
+          1
+        ],
+        [
+          42,
+          249,
+          9,
+          1
+        ],
+        [
+          5,
+          0,
+          66,
+          13
+        ],
+        [
+          6,
+          9,
+          54,
+          3
+        ]
+      ],
+      "forward_proxy_review": {
+        "ordinary": {
+          "count": 38,
+          "support": 324,
+          "rate": 0.11728395061728394
+        },
+        "firearm_carrying": {
+          "count": 15,
+          "support": 301,
+          "rate": 0.04983388704318937
+        },
+        "aim_forward_proxy": {
+          "count": 73,
+          "support": 84,
+          "rate": 0.8690476190476191
+        },
+        "aim_floor": {
+          "count": 61,
+          "support": 72,
+          "rate": 0.8472222222222222
+        }
+      }
+    },
+    "V4": {
+      "images": 276,
+      "accuracy": 0.7246376811594203,
+      "macro_f1": 0.616936830333414,
+      "by_class": {
+        "ordinary": {
+          "support": 132,
+          "precision": 0.6906077348066298,
+          "recall": 0.946969696969697,
+          "f1": 0.7987220447284344
+        },
+        "firearm_carrying": {
+          "support": 84,
+          "precision": 0.8307692307692308,
+          "recall": 0.6428571428571429,
+          "f1": 0.7248322147651007
+        },
+        "aim_forward_proxy": {
+          "support": 36,
+          "precision": 0.7333333333333333,
+          "recall": 0.3055555555555556,
+          "f1": 0.43137254901960786
+        },
+        "aim_floor": {
+          "support": 24,
+          "precision": 0.6666666666666666,
+          "recall": 0.4166666666666667,
+          "f1": 0.5128205128205129
+        }
+      },
+      "confusion_truth_rows": [
+        [
+          125,
+          4,
+          3,
+          0
+        ],
+        [
+          30,
+          54,
+          0,
+          0
+        ],
+        [
+          19,
+          1,
+          11,
+          5
+        ],
+        [
+          7,
+          6,
+          1,
+          10
+        ]
+      ],
+      "forward_proxy_review": {
+        "ordinary": {
+          "count": 20,
+          "support": 132,
+          "rate": 0.15151515151515152
+        },
+        "firearm_carrying": {
+          "count": 0,
+          "support": 84,
+          "rate": 0.0
+        },
+        "aim_forward_proxy": {
+          "count": 23,
+          "support": 36,
+          "rate": 0.6388888888888888
+        },
+        "aim_floor": {
+          "count": 2,
+          "support": 24,
+          "rate": 0.08333333333333333
+        }
+      }
+    }
+  },
+  "history": [
+    {
+      "status": "training",
+      "pid": 2238267,
+      "epoch": 1,
+      "epochs": 24,
+      "train_loss": 0.46659790764599857,
+      "validation_macro_f1": 0.6431573025009869,
+      "best_epoch": 1,
+      "epoch_seconds": 7.340769157744944,
+      "eta_seconds": 183.8376906281337,
+      "estimated_finish_utc": "2026-09-23T00:54:02.926776+00:00",
+      "peak_allocated_vram_mib": 1758.5869140625
+    },
+    {
+      "status": "training",
+      "pid": 2238267,
+      "epoch": 2,
+      "epochs": 24,
+      "train_loss": 0.27528533139619954,
+      "validation_macro_f1": 0.5833422841375597,
+      "best_epoch": 1,
+      "epoch_seconds": 5.033186541870236,
+      "eta_seconds": 151.11351269576699,
+      "estimated_finish_utc": "2026-09-23T00:53:35.349466+00:00",
+      "peak_allocated_vram_mib": 1758.5869140625
+    },
+    {
+      "status": "training",
+      "pid": 2238267,
+      "epoch": 3,
+      "epochs": 24,
+      "train_loss": 0.23854739988813642,
+      "validation_macro_f1": 0.6578477273257255,
+      "best_epoch": 3,
+      "epoch_seconds": 4.718203051015735,
+      "eta_seconds": 134.6451112544164,
+      "estimated_finish_utc": "2026-09-23T00:53:23.789467+00:00",
+      "peak_allocated_vram_mib": 1758.5869140625
+    },
+    {
+      "status": "training",
+      "pid": 2238267,
+      "epoch": 4,
+      "epochs": 24,
+      "train_loss": 0.22727341895296146,
+      "validation_macro_f1": 0.6303752781668754,
+      "best_epoch": 3,
+      "epoch_seconds": 5.303736576810479,
+      "eta_seconds": 126.97947663720697,
+      "estimated_finish_utc": "2026-09-23T00:53:21.599546+00:00",
+      "peak_allocated_vram_mib": 1758.5869140625
+    },
+    {
+      "status": "training",
+      "pid": 2238267,
+      "epoch": 5,
+      "epochs": 24,
+      "train_loss": 0.21348943002117557,
+      "validation_macro_f1": 0.6210760042334691,
+      "best_epoch": 3,
+      "epoch_seconds": 4.9339758306741714,
+      "eta_seconds": 118.85351040083914,
+      "estimated_finish_utc": "2026-09-23T00:53:18.611636+00:00",
+      "peak_allocated_vram_mib": 1758.5869140625
+    },
+    {
+      "status": "training",
+      "pid": 2238267,
+      "epoch": 6,
+      "epochs": 24,
+      "train_loss": 0.20352442730824824,
+      "validation_macro_f1": 0.6751191292252607,
+      "best_epoch": 6,
+      "epoch_seconds": 5.278162115253508,
+      "eta_seconds": 105.96215081624688,
+      "estimated_finish_utc": "2026-09-23T00:53:11.172415+00:00",
+      "peak_allocated_vram_mib": 1758.5869140625
+    },
+    {
+      "status": "training",
+      "pid": 2238267,
+      "epoch": 7,
+      "epochs": 24,
+      "train_loss": 0.19665699979364512,
+      "validation_macro_f1": 0.6657901972915378,
+      "best_epoch": 6,
+      "epoch_seconds": 5.168328430503607,
+      "eta_seconds": 101.36818041447549,
+      "estimated_finish_utc": "2026-09-23T00:53:11.953355+00:00",
+      "peak_allocated_vram_mib": 1758.5869140625
+    },
+    {
+      "status": "training",
+      "pid": 2238267,
+      "epoch": 8,
+      "epochs": 24,
+      "train_loss": 0.20013439299401672,
+      "validation_macro_f1": 0.6883001129406419,
+      "best_epoch": 8,
+      "epoch_seconds": 4.979841816239059,
+      "eta_seconds": 97.12494326233863,
+      "estimated_finish_utc": "2026-09-23T00:53:12.895139+00:00",
+      "peak_allocated_vram_mib": 1758.5869140625
+    },
+    {
+      "status": "training",
+      "pid": 2238267,
+      "epoch": 9,
+      "epochs": 24,
+      "train_loss": 0.19120028922727514,
+      "validation_macro_f1": 0.6843486119935767,
+      "best_epoch": 8,
+      "epoch_seconds": 5.323560611344874,
+      "eta_seconds": 92.05160641204566,
+      "estimated_finish_utc": "2026-09-23T00:53:13.313775+00:00",
+      "peak_allocated_vram_mib": 1758.5869140625
+    },
+    {
+      "status": "training",
+      "pid": 2238267,
+      "epoch": 10,
+      "epochs": 24,
+      "train_loss": 0.19035291122441125,
+      "validation_macro_f1": 0.7084018873162519,
+      "best_epoch": 10,
+      "epoch_seconds": 4.8458495968952775,
+      "eta_seconds": 86.66807919666171,
+      "estimated_finish_utc": "2026-09-23T00:53:12.978346+00:00",
+      "peak_allocated_vram_mib": 1758.5869140625
+    },
+    {
+      "status": "training",
+      "pid": 2238267,
+      "epoch": 11,
+      "epochs": 24,
+      "train_loss": 0.18625064748906686,
+      "validation_macro_f1": 0.6225745665497837,
+      "best_epoch": 10,
+      "epoch_seconds": 5.235621005296707,
+      "eta_seconds": 81.43832379672676,
+      "estimated_finish_utc": "2026-09-23T00:53:13.156178+00:00",
+      "peak_allocated_vram_mib": 1758.5869140625
+    },
+    {
+      "status": "training",
+      "pid": 2238267,
+      "epoch": 12,
+      "epochs": 24,
+      "train_loss": 0.18365142539916482,
+      "validation_macro_f1": 0.6538354580677415,
+      "best_epoch": 10,
+      "epoch_seconds": 4.769751125015318,
+      "eta_seconds": 75.37109797149895,
+      "estimated_finish_utc": "2026-09-23T00:53:12.058343+00:00",
+      "peak_allocated_vram_mib": 1758.5869140625
+    },
+    {
+      "status": "training",
+      "pid": 2238267,
+      "epoch": 13,
+      "epochs": 24,
+      "train_loss": 0.18337426140311255,
+      "validation_macro_f1": 0.6591688826068063,
+      "best_epoch": 10,
+      "epoch_seconds": 5.336788926273584,
+      "eta_seconds": 71.12545678261668,
+      "estimated_finish_utc": "2026-09-23T00:53:13.321282+00:00",
+      "peak_allocated_vram_mib": 1758.5869140625
+    },
+    {
+      "status": "training",
+      "pid": 2238267,
+      "epoch": 14,
+      "epochs": 24,
+      "train_loss": 0.1797001874561908,
+      "validation_macro_f1": 0.6323207727245613,
+      "best_epoch": 10,
+      "epoch_seconds": 4.833935731090605,
+      "eta_seconds": 65.04389276914299,
+      "estimated_finish_utc": "2026-09-23T00:53:12.278116+00:00",
+      "peak_allocated_vram_mib": 1758.5869140625
+    },
+    {
+      "status": "training",
+      "pid": 2238267,
+      "epoch": 15,
+      "epochs": 24,
+      "train_loss": 0.17959854885378562,
+      "validation_macro_f1": 0.6531030444964872,
+      "best_epoch": 10,
+      "epoch_seconds": 5.227233033627272,
+      "eta_seconds": 60.72599367834628,
+      "estimated_finish_utc": "2026-09-23T00:53:13.365893+00:00",
+      "peak_allocated_vram_mib": 1758.5869140625
+    },
+    {
+      "status": "training",
+      "pid": 2238267,
+      "epoch": 16,
+      "epochs": 24,
+      "train_loss": 0.18204109221517106,
+      "validation_macro_f1": 0.6730981931779804,
+      "best_epoch": 10,
+      "epoch_seconds": 4.8974035885185,
+      "eta_seconds": 55.104179847240445,
+      "estimated_finish_utc": "2026-09-23T00:53:12.845495+00:00",
+      "peak_allocated_vram_mib": 1758.5869140625
+    },
+    {
+      "status": "training",
+      "pid": 2238267,
+      "epoch": 17,
+      "epochs": 24,
+      "train_loss": 0.17895488489522576,
+      "validation_macro_f1": 0.6675283410604386,
+      "best_epoch": 10,
+      "epoch_seconds": 5.173570697195828,
+      "eta_seconds": 50.65650476738811,
+      "estimated_finish_utc": "2026-09-23T00:53:13.740743+00:00",
+      "peak_allocated_vram_mib": 1758.5869140625
+    },
+    {
+      "status": "training",
+      "pid": 2238267,
+      "epoch": 18,
+      "epochs": 24,
+      "train_loss": 0.1779760473671811,
+      "validation_macro_f1": 0.6745064728385514,
+      "best_epoch": 10,
+      "epoch_seconds": 4.881760047748685,
+      "eta_seconds": 45.016683717817074,
+      "estimated_finish_utc": "2026-09-23T00:53:13.189194+00:00",
+      "peak_allocated_vram_mib": 1758.5869140625
+    },
+    {
+      "status": "training",
+      "pid": 2238267,
+      "epoch": 19,
+      "epochs": 24,
+      "train_loss": 0.1777162929459849,
+      "validation_macro_f1": 0.672441568736049,
+      "best_epoch": 10,
+      "epoch_seconds": 4.880752260796726,
+      "eta_seconds": 40.06071962788701,
+      "estimated_finish_utc": "2026-09-23T00:53:13.287529+00:00",
+      "peak_allocated_vram_mib": 1758.5869140625
+    },
+    {
+      "status": "training",
+      "pid": 2238267,
+      "epoch": 20,
+      "epochs": 24,
+      "train_loss": 0.177240736428446,
+      "validation_macro_f1": 0.6797976801538698,
+      "best_epoch": 10,
+      "epoch_seconds": 4.838024138472974,
+      "eta_seconds": 34.73720858618617,
+      "estimated_finish_utc": "2026-09-23T00:53:12.994028+00:00",
+      "peak_allocated_vram_mib": 1758.5869140625
+    },
+    {
+      "status": "training",
+      "pid": 2238267,
+      "epoch": 21,
+      "epochs": 24,
+      "train_loss": 0.17609573928740402,
+      "validation_macro_f1": 0.680464809392688,
+      "best_epoch": 10,
+      "epoch_seconds": 5.121278839185834,
+      "eta_seconds": 29.937231590040028,
+      "estimated_finish_utc": "2026-09-23T00:53:13.502550+00:00",
+      "peak_allocated_vram_mib": 1758.5869140625
+    },
+    {
+      "status": "training",
+      "pid": 2238267,
+      "epoch": 22,
+      "epochs": 24,
+      "train_loss": 0.1763893467777457,
+      "validation_macro_f1": 0.677078847317052,
+      "best_epoch": 10,
+      "epoch_seconds": 5.166970175690949,
+      "eta_seconds": 24.955514184758066,
+      "estimated_finish_utc": "2026-09-23T00:53:13.889738+00:00",
+      "peak_allocated_vram_mib": 1758.5869140625
+    },
+    {
+      "status": "training",
+      "pid": 2238267,
+      "epoch": 23,
+      "epochs": 24,
+      "train_loss": 0.17612741301229407,
+      "validation_macro_f1": 0.6795671635681887,
+      "best_epoch": 10,
+      "epoch_seconds": 5.192398734390736,
+      "eta_seconds": 20.039884829707443,
+      "estimated_finish_utc": "2026-09-23T00:53:14.369687+00:00",
+      "peak_allocated_vram_mib": 1758.5869140625
+    },
+    {
+      "status": "training",
+      "pid": 2238267,
+      "epoch": 24,
+      "epochs": 24,
+      "train_loss": 0.17713163924303504,
+      "validation_macro_f1": 0.6714653489344543,
+      "best_epoch": 10,
+      "epoch_seconds": 4.917153834365308,
+      "eta_seconds": 15.0,
+      "estimated_finish_utc": "2026-09-23T00:53:14.452676+00:00",
+      "peak_allocated_vram_mib": 1758.5869140625
+    }
+  ],
+  "elapsed_seconds": 129.58515758439898,
+  "limit": "This experiment recognizes the source dataset's forward versus floor action code. It has no label or validated 95% metric for aiming at a camera."
+}

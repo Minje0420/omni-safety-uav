@@ -1,0 +1,73 @@
+# 하부 단일 어안 UAV의 자기 지향 조준 인식: 98% 목표
+
+목표는 **기체 하부에 장착한 단일 어안카메라를 향한 조준**을 휴대·타방향 조준·
+휴대전화/도구 지시와 구분하는 것이다. 기존 고정 RGB 분류기의 84.95%와 방향
+대리 모델의 80.90%는 이 목표의 성능이 아니다. 현재 실제 하부 어안 촬영
+세션과 실측 보정값은 없어 목표 모델 학습 및 98% 검증은 아직 시작하지 못했다.
+
+## 공개자료 확인 범위
+
+아래 자료는 보조 사전학습 또는 혼동 음성 연구에는 검토할 수 있으나, 이 목표의
+양성 정답이나 98% 독립 시험으로 바로 전용할 수 없다.
+
+| 자료 | 확인된 제공 내용 | 이 목표에 부족한 정답 |
+|---|---|---|
+| [Dual-UAV Dataset](https://zenodo.org/records/18746168) | 정지한 두 UAV의 모형 소총·우산, 한 사람의 회전·거리·고도 | 카메라를 향한 조준 구간 라벨과 움직이는 하부 어안 시점 |
+| [HRI drone pointing](https://sites.google.com/a/unizar.es/hri-drones) | 사람의 드론 길안내용 손가락 지시 방향 | 소품 총기 조준·카메라 자기 지향 정답 |
+| [AGHRI](https://github.com/LCAS/AGHRI-dataset-tools) | 이동 지상로봇의 어안 사람 영상·위치 주석 | 공중 하부 어안과 조준 행동 정답 |
+| [HABBOF](https://vip.bu.edu/projects/vsns/cossy/datasets/habbof/) | 천장 어안영상의 사람 경계상자 | 소품 및 조준 방향 주석 |
+
+이는 확인한 공개 후보의 범위에 대한 판단이지, 전 세계에 해당 자료가 전혀
+없다는 단정은 아니다. 확보한 정답과 실제 시점이 달라지면 다시 검토한다.
+
+기존 [`자체 하부 어안 수집 계약`](controlled-fisheye-collection.md)의 비기능성
+소품·참가자 동의·비행 안전 절차를 따른다. `config/calibration/<id>.json`에
+실측 Mei 보정값을 두고, 촬영 전에 사람·장면의 train/validation/test 소속을
+고정한다. 한 사건 구간은 한 사람의 한 행동으로 라벨링한다. 한 영상에서 행동이나
+표적 방향이 바뀌면 구간을 나눈다. 사람이 검토한 `reviewer_id`와 카메라 위치의
+`target_marker_id`가 없는 양성 구간은 학습 정답으로 받지 않는다.
+
+| 수집 행동 | 학습 라벨 |
+|---|---|
+| `neutral`, 휴대전화/도구의 `pointing_like` | `ordinary` (혼동 음성 포함) |
+| 소품 총기의 `carrying` | `firearm_carrying` |
+| `aiming_like`, `uav_directed=false` | `aim_elsewhere` |
+| `aiming_like`, `uav_directed=true`, 카메라 표식 확인 | `aim_at_camera` |
+| `unknown` 또는 방향 불명 | 제외 |
+
+세션의 `capture_mode`는 `ground_static` 또는 `flight`로 명시한다. 지상 촬영은
+데이터 경로와 예비 학습에 활용할 수 있지만, 움직이는 기체의 98% 독립 시험
+근거가 아니다. 실제 비행 시험은 지오펜스·수동 개입 확인이 기록돼야 한다.
+
+다음은 **실제 세션이 존재할 때만** 수행하는 명령이다. 경로는 프로젝트 내부에
+고정하고 기존 산출물은 덮어쓰지 않는다.
+
+```bash
+PYTHONPATH=src .conda/gpu/bin/python scripts/export_uav_self_aim_annotations.py \
+    --session data/raw/own_fisheye/train-001/session.json \
+    --session data/raw/own_fisheye/validation-001/session.json \
+    --session data/raw/own_fisheye/test-flight-001/session.json \
+    --output data/annotations/uav_self_aim/clips.json
+
+.conda/gpu/bin/python scripts/build_camera_target_manifest.py \
+    --annotations data/annotations/uav_self_aim/clips.json \
+    --output-root data/processed/uav_self_aim_v1 \
+    --manifest data/annotations/uav_self_aim/manifest.json \
+    --fps 2
+
+CUDA_VISIBLE_DEVICES=0 .conda/gpu/bin/python scripts/train_security_camera_target.py \
+    --manifest data/annotations/uav_self_aim/manifest.json \
+    --output-dir models/security_rgb/uav_self_aim_fisheye_v1 \
+    --epochs 30 --batch-size 32 --image-size 448 --num-workers 8 \
+    --required-success-rate 0.98 --minimum-test-events-per-class 100 \
+    --device cuda:0
+```
+
+학습기는 사람·세션·원본 영상·이미지 해시의 분리, 실제 보정·수집 파일의 SHA-256,
+네 클래스 존재와 동일한 영상 시점 여부를 확인한다. 검증 세트로만 임계값을 정하고,
+시험 사건에서 4분류 정확도·카메라 조준 분류 재현율·검토 경보 재현율을 각각
+98% 이상, 세 음성 클래스의 카메라 조준 오경보율을 각각 5% 이하로 검사한다.
+각 클래스 시험 사건은 최소 100개이고, 하부 어안 목표에서는 시험 전체가 실제
+`flight` 촬영이어야 통과한다. 사람·카메라 설정별 결과, 실패 사건과 Wilson
+95% 신뢰구간을 함께 보고한다. 이는 수집 조건의 관측 성능이지 다른 건물이나
+기체 전체에 대한 무오류 보증이 아니다.

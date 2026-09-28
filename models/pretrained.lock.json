@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "artifacts": [
+    {
+      "id": "cspnext_tiny_imagenet_600e",
+      "framework": "MMDetection",
+      "license": "Apache-2.0",
+      "source_url": "https://download.openmmlab.com/mmdetection/v3.0/rtmdet/cspnext_rsb_pretrain/cspnext-tiny_imagenet_600e.pth",
+      "path": "models/pretrained/cspnext-tiny_imagenet_600e.pth",
+      "size_bytes": 33036717,
+      "sha256": "23f02f06b61d25876524fcc1df7c0e324f6112ac8cf8ff67c5495ea8b50b3675"
+    },
+    {
+      "id": "tsm_r50_kinetics400",
+      "framework": "MMAction2",
+      "license": "Apache-2.0",
+      "source_url": "https://download.openmmlab.com/mmaction/v1.0/recognition/tsm/tsm_imagenet-pretrained-r50_8xb16-1x1x8-50e_kinetics400-rgb/tsm_imagenet-pretrained-r50_8xb16-1x1x8-50e_kinetics400-rgb_20220831-64d69186.pth",
+      "path": "models/pretrained/tsm_r50_kinetics400.pth",
+      "size_bytes": 97651119,
+      "sha256": "64d69186e5841556ac0a051ce5e961f3bf904c8f77f6041fc091f86d7a280892"
+    },
+    {
+      "id": "tsn_r50_kinetics400",
+      "framework": "MMAction2",
+      "license": "Apache-2.0",
+      "source_url": "https://download.openmmlab.com/mmaction/v1.0/recognition/tsn/tsn_imagenet-pretrained-r50_8xb32-1x1x3-100e_kinetics400-rgb/tsn_imagenet-pretrained-r50_8xb32-1x1x3-100e_kinetics400-rgb_20220906-cd10898e.pth",
+      "path": "models/pretrained/tsn_r50_kinetics400.pth",
+      "size_bytes": 97641409,
+      "sha256": "cd10898ec0a066e475b65f7aee17df5654cbc48693b8194baf03421c9f47b200"
+    },
+    {
+      "id": "rtmpose_m_humanart",
+      "framework": "MMPose",
+      "license": "Apache-2.0",
+      "source_url": "https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/rtmpose-m_8xb256-420e_humanart-256x192-8430627b_20230611.pth",
+      "path": "models/pretrained/rtmpose-m_humanart-256x192.pth",
+      "size_bytes": 54516311,
+      "sha256": "8430627b93c1e20c657a9c0e2c12b0cfee9997d26d3bf5a0fe28dba63e41f984"
+    },
+    {
+      "id": "torchvision_resnet18_imagenet1k_v1",
+      "framework": "TorchVision",
+      "license": "BSD-3-Clause",
+      "source_url": "https://download.pytorch.org/models/resnet18-f37072fd.pth",
+      "path": "models/pretrained/resnet18-f37072fd.pth",
+      "size_bytes": 46830571,
+      "sha256": "f37072fd47e89c5e827621c5baffa7500819f7896bbacec160b1a16c560e07ec"
+    }
+  ]
+}

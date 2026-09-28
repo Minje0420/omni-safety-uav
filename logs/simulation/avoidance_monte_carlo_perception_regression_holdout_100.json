@@ -1,0 +1,5775 @@
+{
+  "schema_version": 1,
+  "campaign": "randomized_indoor_avoidance_safety",
+  "scope": "Kinematic closed-loop planner validation within the selected simulation vehicle profile; not real-flight or projectile-evasion probability.",
+  "campaign_seed": 20261021,
+  "trials": 100,
+  "required_successes": 95,
+  "successes": 96,
+  "failures": 4,
+  "success_rate": 0.96,
+  "wilson_95_interval": {
+    "lower": 0.9016292856411208,
+    "upper": 0.9843366960084523
+  },
+  "passed": true,
+  "elapsed_s": 268.9107540883124,
+  "workers": 8,
+  "vehicle_profile": "research-quadrotor-simulation-v1",
+  "vehicle_maximum_speed_mps": 3.1,
+  "map_age_range_ms": [
+    0.0,
+    140.0
+  ],
+  "failure_counts": {
+    "ordered_state_chain": 4,
+    "returned_to_normal": 4,
+    "safe_distance_achieved": 4,
+    "recovery": 3,
+    "obstacle_clearance": 1
+  },
+  "layout_results": {
+    "corridor": {
+      "trials": 31,
+      "successes": 29
+    },
+    "offset_wall": {
+      "trials": 31,
+      "successes": 29
+    },
+    "corner": {
+      "trials": 34,
+      "successes": 34
+    },
+    "open": {
+      "trials": 4,
+      "successes": 4
+    }
+  },
+  "minimums": {
+    "person_distance_m": 8.751974559740429,
+    "obstacle_distance_m": 1.9635058000714363
+  },
+  "recovery_error_m": {
+    "maximum": 3.527967506812203,
+    "median": 0.16348352192505827
+  },
+  "results": [
+    {
+      "index": 0,
+      "seed": 20261021,
+      "layout": "corridor",
+      "passed": true,
+      "failed_checks": [],
+      "conditions": {
+        "initial_position_enu": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 2.819294008959483
+        },
+        "initial_velocity_enu": {
+          "x": 0.024606412762023643,
+          "y": -0.02276867889452002,
+          "z": -0.0009974488289260632
+        },
+        "initial_speed_mps": 0.033539278343207794,
+        "threat_position_enu": {
+          "x": 9.882666380547729,
+          "y": -8.727669418115475,
+          "z": 0.0
+        },
+        "threat_active_until_s": 2.6253895273465973,
+        "map_age_ms": 56.7945669592772,
+        "map_outages_s": [],
+        "obstacle_point_count": 46
+      },
+      "checks": {
+        "ordered_state_chain": true,
+        "returned_to_normal": true,
+        "safe_distance_achieved": true,
+        "person_clearance": true,
+        "obstacle_clearance": true,
+        "geofence": true,
+        "recovery": true,
+        "physics_collision_free": true
+      },
+      "metrics": {
+        "maximum_speed_mps": 2.760428223684857,
+        "minimum_person_distance_m": 13.48286790597873,
+        "minimum_obstacle_distance_m": 2.8999657758720567,
+        "maximum_abort_displacement_m": 4.541770912045548,
+        "recovery_error_m": 0.26179181524493006,
+        "final_state": "NORMAL",
+        "physics_collision_count": 0
+      },
+      "planner_diagnostics": {
+        "abort_chunk_selected": 3,
+        "abort_route_available": 11,
+        "recovery_chunk_selected": 3,
+        "recovery_route_available": 21
+      }
+    },
+    {
+      "index": 1,
+      "seed": 21261024,
+      "layout": "offset_wall",
+      "passed": false,
+      "failed_checks": [
+        "ordered_state_chain",
+        "returned_to_normal",
+        "safe_distance_achieved",
+        "recovery"
+      ],
+      "conditions": {
+        "initial_position_enu": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 2.5275322741921395
+        },
+        "initial_velocity_enu": {
+          "x": 0.869832602604005,
+          "y": -0.3027592848899385,
+          "z": 0.06571353431380242
+        },
+        "initial_speed_mps": 0.9233581156474097,
+        "threat_position_enu": {
+          "x": 8.277516866449094,
+          "y": 10.186883973000866,
+          "z": 0.0
+        },
+        "threat_active_until_s": 3.237220491591482,
+        "map_age_ms": 113.06410643291414,
+        "map_outages_s": [],
+        "obstacle_point_count": 15
+      },
+      "checks": {
+        "ordered_state_chain": false,
+        "returned_to_normal": false,
+        "safe_distance_achieved": false,
+        "person_clearance": true,
+        "obstacle_clearance": true,
+        "geofence": true,
+        "recovery": false,
+        "physics_collision_free": true
+      },
+      "metrics": {
+        "maximum_speed_mps": 2.5059301786903134,
+        "minimum_person_distance_m": 13.336167121332174,
+        "minimum_obstacle_distance_m": 2.4462978975185212,
+        "maximum_abort_displacement_m": 3.527967506812203,
+        "recovery_error_m": 3.527967506812203,
+        "final_state": "ABORT",
+        "physics_collision_count": 0
+      },
+      "planner_diagnostics": {
+        "abort_candidate_rejected:obstacle_clearance_violation": 30364,
+        "abort_candidate_rejected:speed_limit_violation": 24,
+        "abort_chunk_selected": 2,
+        "abort_no_valid_candidate": 1266,
+        "abort_route_available": 10,
+        "abort_route_missing": 211
+      }
+    },
+    {
+      "index": 2,
+      "seed": 22261027,
+      "layout": "corner",
+      "passed": true,
+      "failed_checks": [],
+      "conditions": {
+        "initial_position_enu": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 3.037507250275137
+        },
+        "initial_velocity_enu": {
+          "x": -0.10015992325527848,
+          "y": -0.043175896513571815,
+          "z": 0.0012138689636245741
+        },
+        "initial_speed_mps": 0.10907631156266143,
+        "threat_position_enu": {
+          "x": -8.406956535031133,
+          "y": 4.009905484936426,
+          "z": 0.0
+        },
+        "threat_active_until_s": 3.431295044667258,
+        "map_age_ms": 105.76513920232496,
+        "map_outages_s": [
+          [
+            1.1925031720061812,
+            1.6410425168777412
+          ]
+        ],
+        "obstacle_point_count": 26
+      },
+      "checks": {
+        "ordered_state_chain": true,
+        "returned_to_normal": true,
+        "safe_distance_achieved": true,
+        "person_clearance": true,
+        "obstacle_clearance": true,
+        "geofence": true,
+        "recovery": true,
+        "physics_collision_free": true
+      },
+      "metrics": {
+        "maximum_speed_mps": 2.622119514199946,
+        "minimum_person_distance_m": 9.796714639445804,
+        "minimum_obstacle_distance_m": 3.3506607008678153,
+        "maximum_abort_displacement_m": 3.805824627751305,
+        "recovery_error_m": 0.062473873942158656,
+        "final_state": "NORMAL",
+        "physics_collision_count": 0
+      },
+      "planner_diagnostics": {
+        "abort_candidate_rejected:speed_limit_violation": 48,
+        "abort_candidate_rejected:toward_threat_motion": 168,
+        "abort_chunk_selected": 3,
+        "abort_no_valid_candidate": 9,
+        "abort_route_available": 13,
+        "recovery_chunk_selected": 2,
+        "recovery_route_available": 11
+      }
+    },
+    {
+      "index": 3,
+      "seed": 23261030,
+      "layout": "corner",
+      "passed": true,
+      "failed_checks": [],
+      "conditions": {
+        "initial_position_enu": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 2.7539419657783046
+        },
+        "initial_velocity_enu": {
+          "x": 0.8509570412032704,
+          "y": -1.982126739301123,
+          "z": -0.0988200509139828
+        },
+        "initial_speed_mps": 2.159333160743976,
+        "threat_position_enu": {
+          "x": 9.515504087160398,
+          "y": 9.683205712206593,
+          "z": 0.0
+        },
+        "threat_active_until_s": 3.6296973238347903,
+        "map_age_ms": 132.15090670814186,
+        "map_outages_s": [],
+        "obstacle_point_count": 26
+      },
+      "checks": {
+        "ordered_state_chain": true,
+        "returned_to_normal": true,
+        "safe_distance_achieved": true,
+        "person_clearance": true,
+        "obstacle_clearance": true,
+        "geofence": true,
+        "recovery": true,
+        "physics_collision_free": true
+      },
+      "metrics": {
+        "maximum_speed_mps": 2.540497531116034,
+        "minimum_person_distance_m": 13.867665007718404,
+        "minimum_obstacle_distance_m": 3.224408109000391,
+        "maximum_abort_displacement_m": 4.710764443112439,
+        "recovery_error_m": 0.2787194834407304,
+        "final_state": "NORMAL",
+        "physics_collision_count": 0
+      },
+      "planner_diagnostics": {
+        "abort_chunk_selected": 3,
+        "abort_route_available": 15,
+        "recovery_chunk_selected": 3,
+        "recovery_route_available": 21
+      }
+    },
+    {
+      "index": 4,
+      "seed": 24261033,
+      "layout": "corridor",
+      "passed": true,
+      "failed_checks": [],
+      "conditions": {
+        "initial_position_enu": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 3.46479821646027
+        },
+        "initial_velocity_enu": {
+          "x": 2.3316337682801302,
+          "y": -1.1414196149574398,
+          "z": -0.1838724215689128
+        },
+        "initial_speed_mps": 2.602530275368071,
+        "threat_position_enu": {
+          "x": -1.6488964719048653,
+          "y": -9.867694153472932,
+          "z": 0.0
+        },
+        "threat_active_until_s": 3.879530595572345,
+        "map_age_ms": 28.039401002211786,
+        "map_outages_s": [
+          [
+            1.6601845918502316,
+            1.9526557732147334
+          ]
+        ],
+        "obstacle_point_count": 46
+      },
+      "checks": {
+        "ordered_state_chain": true,
+        "returned_to_normal": true,
+        "safe_distance_achieved": true,
+        "person_clearance": true,
+        "obstacle_clearance": true,
+        "geofence": true,
+        "recovery": true,
+        "physics_collision_free": true
+      },
+      "metrics": {
+        "maximum_speed_mps": 2.5404975311160576,
+        "minimum_person_distance_m": 10.377255797092205,
+        "minimum_obstacle_distance_m": 2.13686652994895,
+        "maximum_abort_displacement_m": 4.696393420456409,
+        "recovery_error_m": 0.2673183023640816,
+        "final_state": "NORMAL",
+        "physics_collision_count": 0
+      },
+      "planner_diagnostics": {
+        "abort_candidate_rejected:obstacle_clearance_violation": 32,
+        "abort_candidate_rejected:speed_limit_violation": 24,
+        "abort_candidate_rejected:toward_threat_motion": 154,
+        "abort_candidate_rejected:unknown_space_violation": 5,
+        "abort_chunk_selected": 3,
+        "abort_no_valid_candidate": 8,
+        "abort_route_available": 10,
+        "abort_route_missing": 5,
+        "recovery_chunk_selected": 4,
+        "recovery_route_available": 20,
+        "recovery_route_missing": 11
+      }
+    },
+    {
+      "index": 5,
+      "seed": 25261036,
+      "layout": "offset_wall",
+      "passed": true,
+      "failed_checks": [],
+      "conditions": {
+        "initial_position_enu": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 2.880495183341676
+        },
+        "initial_velocity_enu": {
+          "x": 0.5043886536580191,
+          "y": -0.19460632051513257,
+          "z": 0.0019325684038943515
+        },
+        "initial_speed_mps": 0.5406322860725424,
+        "threat_position_enu": {
+          "x": -11.39578230692329,
+          "y": 5.767264068439305,
+          "z": 0.0
+        },
+        "threat_active_until_s": 3.6153726488887568,
+        "map_age_ms": 31.891047478478875,
+        "map_outages_s": [],
+        "obstacle_point_count": 15
+      },
+      "checks": {
+        "ordered_state_chain": true,
+        "returned_to_normal": true,
+        "safe_distance_achieved": true,
+        "person_clearance": true,
+        "obstacle_clearance": true,
+        "geofence": true,
+        "recovery": true,
+        "physics_collision_free": true
+      },
+      "metrics": {
+        "maximum_speed_mps": 2.5396120318739706,
+        "minimum_person_distance_m": 13.101788477758733,
+        "minimum_obstacle_distance_m": 2.4600344378761716,
+        "maximum_abort_displacement_m": 4.847355404230728,
+        "recovery_error_m": 0.036938767603794505,
+        "final_state": "NORMAL",
+        "physics_collision_count": 0
+      },
+      "planner_diagnostics": {
+        "abort_candidate_rejected:speed_limit_violation": 24,
+        "abort_chunk_selected": 3,
+        "abort_no_valid_candidate": 1,
+        "abort_route_available": 15,
+        "recovery_chunk_selected": 4,
+        "recovery_route_available": 29,
+        "recovery_route_missing": 2
+      }
+    },
+    {
+      "index": 6,
+      "seed": 26261039,
+      "layout": "offset_wall",
+      "passed": true,
+      "failed_checks": [],
+      "conditions": {
+        "initial_position_enu": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 2.4437667572053003
+        },
+        "initial_velocity_enu": {
+          "x": 2.802605460920953,
+          "y": -1.061388835305324,
+          "z": -0.23646424308997496
+        },
+        "initial_speed_mps": 3.006170149468399,
+        "threat_position_enu": {
+          "x": 8.183088269055245,
+          "y": -8.389973651086242,
+          "z": 0.0
+        },
+        "threat_active_until_s": 3.7874669102384777,
+        "map_age_ms": 41.58326547815297,
+        "map_outages_s": [],
+        "obstacle_point_count": 15
+      },
+      "checks": {
+        "ordered_state_chain": true,
+        "returned_to_normal": true,
+        "safe_distance_achieved": true,
+        "person_clearance": true,
+        "obstacle_clearance": true,
+        "geofence": true,
+        "recovery": true,
+        "physics_collision_free": true
+      },
+      "metrics": {
+        "maximum_speed_mps": 2.926170149468399,
+        "minimum_person_distance_m": 10.991703821540558,
+        "minimum_obstacle_distance_m": 2.6141331382721305,
+        "maximum_abort_displacement_m": 3.7184180771215756,
+        "recovery_error_m": 0.046990736060217704,
+        "final_state": "NORMAL",
+        "physics_collision_count": 0
+      },
+      "planner_diagnostics": {
+        "abort_candidate_rejected:obstacle_clearance_violation": 552,
+        "abort_candidate_rejected:speed_limit_violation": 24,
+        "abort_candidate_rejected:toward_threat_motion": 144,
+        "abort_chunk_selected": 2,
+        "abort_no_valid_candidate": 30,
+        "abort_route_available": 11,
+        "abort_route_missing": 4,
+        "recovery_chunk_selected": 2,
+        "recovery_route_available": 10,
+        "recovery_route_missing": 1
+      }
+    },
+    {
+      "index": 7,
+      "seed": 27261042,
+      "layout": "offset_wall",
+      "passed": true,
+      "failed_checks": [],
+      "conditions": {
+        "initial_position_enu": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 3.1695853377724315
+        },
+        "initial_velocity_enu": {
+          "x": -0.24231550289694548,
+          "y": 2.525870984809175,
+          "z": -0.04905425811609456
+        },
+        "initial_speed_mps": 2.537941558642435,
+        "threat_position_enu": {
+          "x": -5.209260224377572,
+          "y": -10.439009111222296,
+          "z": 0.0
+        },
+        "threat_active_until_s": 3.9013818499472492,
+        "map_age_ms": 75.70825173456271,
+        "map_outages_s": [],
+        "obstacle_point_count": 15
+      },
+      "checks": {
+        "ordered_state_chain": true,
+        "returned_to_normal": true,
+        "safe_distance_achieved": true,
+        "person_clearance": true,
+        "obstacle_clearance": true,
+        "geofence": true,
+        "recovery": true,
+        "physics_collision_free": true
+      },
+      "metrics": {
+        "maximum_speed_mps": 2.457941558642435,
+        "minimum_person_distance_m": 12.129489920538528,
+        "minimum_obstacle_distance_m": 2.6253646654548377,
+        "maximum_abort_displacement_m": 4.163904183422801,
+        "recovery_error_m": 0.033530421289876926,
+        "final_state": "NORMAL",
+        "physics_collision_count": 0
+      },
+      "planner_diagnostics": {
+        "abort_candidate_rejected:toward_threat_motion": 11,
+        "abort_chunk_selected": 4,
+        "abort_route_available": 13,
+        "abort_route_missing": 3,
+        "recovery_chunk_selected": 3,
+        "recovery_route_available": 17,
+        "recovery_route_missing": 9
+      }
+    },
+    {
+      "index": 8,
+      "seed": 28261045,
+      "layout": "corridor",
+      "passed": true,
+      "failed_checks": [],
+      "conditions": {
+        "initial_position_enu": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 2.4242101114875525
+        },
+        "initial_velocity_enu": {
+          "x": -0.8869572917369501,
+          "y": -0.16886221321516484,
+          "z": -0.047433108171570364
+        },
+        "initial_speed_mps": 0.9041336096883495,
+        "threat_position_enu": {
+          "x": 10.599175195974341,
+          "y": -7.467192769477685,
+          "z": 0.0
+        },
+        "threat_active_until_s": 3.507787366304872,
+        "map_age_ms": 108.4665979732316,
+        "map_outages_s": [],
+        "obstacle_point_count": 46
+      },
+      "checks": {
+        "ordered_state_chain": true,
+        "returned_to_normal": true,
+        "safe_distance_achieved": true,
+        "person_clearance": true,
+        "obstacle_clearance": true,
+        "geofence": true,
+        "recovery": true,
+        "physics_collision_free": true
+      },
+      "metrics": {
+        "maximum_speed_mps": 2.5404975311160256,
+        "minimum_person_distance_m": 13.20117986556514,
+        "minimum_obstacle_distance_m": 2.812949470446295,
+        "maximum_abort_displacement_m": 4.16240847275941,
+        "recovery_error_m": 0.3076663579875951,
+        "final_state": "NORMAL",
+        "physics_collision_count": 0
+      },
+      "planner_diagnostics": {
+        "abort_chunk_selected": 3,
+        "abort_route_available": 14,
+        "recovery_chunk_selected": 2,
+        "recovery_route_available": 11
+      }
+    },
+    {
+      "index": 9,
+      "seed": 29261048,
+      "layout": "corner",
+      "passed": true,
+      "failed_checks": [],
+      "conditions": {
+        "initial_position_enu": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 2.277923851542728
+        },
+        "initial_velocity_enu": {
+          "x": -2.824137214183483,
+          "y": -0.39551739317910733,
+          "z": 0.02165950586387371
+        },
+        "initial_speed_mps": 2.8517808728998633,
+        "threat_position_enu": {
+          "x": 9.323643430359269,
+          "y": 1.4466867441483744,
+          "z": 0.0
+        },
+        "threat_active_until_s": 3.157566726097066,
+        "map_age_ms": 2.5689833904516095,
+        "map_outages_s": [],
+        "obstacle_point_count": 26
+      },
+      "checks": {
+        "ordered_state_chain": true,
+        "returned_to_normal": true,
+        "safe_distance_achieved": true,
+        "person_clearance": true,
+        "obstacle_clearance": true,
+        "geofence": true,
+        "recovery": true,
+        "physics_collision_free": true
+      },
+      "metrics": {
+        "maximum_speed_mps": 2.771780872899863,
+        "minimum_person_distance_m": 9.760282103455538,
+        "minimum_obstacle_distance_m": 3.1128606849561447,
+        "maximum_abort_displacement_m": 3.7740460245467777,
+        "recovery_error_m": 0.2674497019501072,
+        "final_state": "NORMAL",
+        "physics_collision_count": 0
+      },
+      "planner_diagnostics": {
+        "abort_candidate_rejected:obstacle_clearance_violation": 1,
+        "abort_chunk_selected": 3,
+        "abort_route_available": 12,
+        "recovery_chunk_selected": 3,
+        "recovery_route_available": 19,
+        "recovery_route_missing": 2
+      }
+    },
+    {
+      "index": 10,
+      "seed": 30261051,
+      "layout": "corridor",
+      "passed": true,
+      "failed_checks": [],
+      "conditions": {
+        "initial_position_enu": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 2.3673346720783193
+        },
+        "initial_velocity_enu": {
+          "x": 0.8210734357363985,
+          "y": 0.70360269096197,
+          "z": 0.060835054707310356
+        },
+        "initial_speed_mps": 1.0830139599664173,
+        "threat_position_enu": {
+          "x": 5.341781481409752,
+          "y": 7.338926748367626,
+          "z": 0.0
+        },
+        "threat_active_until_s": 3.032533296372736,
+        "map_age_ms": 89.71994671999185,
+        "map_outages_s": [],
+        "obstacle_point_count": 46
+      },
+      "checks": {
+        "ordered_state_chain": true,
+        "returned_to_normal": true,
+        "safe_distance_achieved": true,
+        "person_clearance": true,
+        "obstacle_clearance": true,
+        "geofence": true,
+        "recovery": true,
+        "physics_collision_free": true
+      },
+      "metrics": {
+        "maximum_speed_mps": 3.1,
+        "minimum_person_distance_m": 9.255013902458854,
+        "minimum_obstacle_distance_m": 3.0289064478517824,
+        "maximum_abort_displacement_m": 5.069213892991247,
+        "recovery_error_m": 0.3056793363341758,
+        "final_state": "NORMAL",
+        "physics_collision_count": 0
+      },
+      "planner_diagnostics": {
+        "abort_chunk_selected": 3,
+        "abort_route_available": 12,
+        "recovery_chunk_selected": 3,
+        "recovery_route_available": 21
+      }
+    },
+    {
+      "index": 11,
+      "seed": 31261054,
+      "layout": "corner",
+      "passed": true,
+      "failed_checks": [],
+      "conditions": {
+        "initial_position_enu": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 3.0524744099491325
+        },
+        "initial_velocity_enu": {
+          "x": 0.21375633345552297,
+          "y": 1.173215160005587,
+          "z": 0.050074933838636516
+        },
+        "initial_speed_mps": 1.193579943178599,
+        "threat_position_enu": {
+          "x": -1.9402919746946283,
+          "y": 13.689060732750896,
+          "z": 0.0
+        },
+        "threat_active_until_s": 3.031115076223987,
+        "map_age_ms": 119.83843010349625,
+        "map_outages_s": [],
+        "obstacle_point_count": 26
+      },
+      "checks": {
+        "ordered_state_chain": true,
+        "returned_to_normal": true,
+        "safe_distance_achieved": true,
+        "person_clearance": true,
+        "obstacle_clearance": true,
+        "geofence": true,
+        "recovery": true,
+        "physics_collision_free": true
+      },
+      "metrics": {
+        "maximum_speed_mps": 2.587937707259195,
+        "minimum_person_distance_m": 14.006632061940213,
+        "minimum_obstacle_distance_m": 2.974805154343234,
+        "maximum_abort_displacement_m": 3.704762571897234,
+        "recovery_error_m": 0.034933590516547375,
+        "final_state": "NORMAL",
+        "physics_collision_count": 0
+      },
+      "planner_diagnostics": {
+        "abort_chunk_selected": 3,
+        "abort_route_available": 12,
+        "recovery_chunk_selected": 2,
+        "recovery_route_available": 16,
+        "recovery_route_missing": 4
+      }
+    },
+    {
+      "index": 12,
+      "seed": 32261057,
+      "layout": "corner",
+      "passed": true,
+      "failed_checks": [],
+      "conditions": {
+        "initial_position_enu": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 2.8394556802275286
+        },
+        "initial_velocity_enu": {
+          "x": -0.0878290912567681,
+          "y": -0.014518182606452911,
+          "z": 0.0007994338890117605
+        },
+        "initial_speed_mps": 0.08902452466442554,
+        "threat_position_enu": {
+          "x": -9.000924328245707,
+          "y": 5.353065001048621,
+          "z": 0.0
+        },
+        "threat_active_until_s": 3.4722528777986903,
+        "map_age_ms": 61.912495425412246,
+        "map_outages_s": [],
+        "obstacle_point_count": 26
+      },
+      "checks": {
+        "ordered_state_chain": true,
+        "returned_to_normal": true,
+        "safe_distance_achieved": true,
+        "person_clearance": true,
+        "obstacle_clearance": true,
+        "geofence": true,
+        "recovery": true,
+        "physics_collision_free": true
+      },
+      "metrics": {
+        "maximum_speed_mps": 2.54049753111603,
+        "minimum_person_distance_m": 10.85041801326415,
+        "minimum_obstacle_distance_m": 2.686606142243991,
+        "maximum_abort_displacement_m": 4.69068994041887,
+        "recovery_error_m": 0.2768020044977535,
+        "final_state": "NORMAL",
+        "physics_collision_count": 0
+      },
+      "planner_diagnostics": {
+        "abort_candidate_rejected:speed_limit_violation": 24,
+        "abort_chunk_selected": 3,
+        "abort_no_valid_candidate": 1,
+        "abort_route_available": 14,
+        "recovery_chunk_selected": 3,
+        "recovery_route_available": 21
+      }
+    },
+    {
+      "index": 13,
+      "seed": 33261060,
+      "layout": "offset_wall",
+      "passed": true,
+      "failed_checks": [],
+      "conditions": {
+        "initial_position_enu": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 2.0690929409929213
+        },
+        "initial_velocity_enu": {
+          "x": 2.059836924641269,
+          "y": 0.9158227412390548,
+          "z": -0.08104446296439276
+        },
+        "initial_speed_mps": 2.2557100111635373,
+        "threat_position_enu": {
+          "x": -4.1616479853414035,
+          "y": 7.7403743626239,
+          "z": 0.0
+        },
+        "threat_active_until_s": 3.468466658203896,
+        "map_age_ms": 20.961715340318705,
+        "map_outages_s": [],
+        "obstacle_point_count": 15
+      },
+      "checks": {
+        "ordered_state_chain": true,
+        "returned_to_normal": true,
+        "safe_distance_achieved": true,
+        "person_clearance": true,
+        "obstacle_clearance": true,
+        "geofence": true,
+        "recovery": true,
+        "physics_collision_free": true
+      },
+      "metrics": {
+        "maximum_speed_mps": 2.5593169138384813,
+        "minimum_person_distance_m": 8.751974559740429,
+        "minimum_obstacle_distance_m": 2.647104883449103,
+        "maximum_abort_displacement_m": 3.727229931614273,
+        "recovery_error_m": 0.01236490737811965,
+        "final_state": "NORMAL",
+        "physics_collision_count": 0
+      },
+      "planner_diagnostics": {
+        "abort_candidate_rejected:obstacle_clearance_violation": 1,
+        "abort_chunk_selected": 3,
+        "abort_route_available": 14,
+        "recovery_chunk_selected": 2,
+        "recovery_route_available": 14,
+        "recovery_route_missing": 3
+      }
+    },
+    {
+      "index": 14,
+      "seed": 34261063,
+      "layout": "offset_wall",
+      "passed": true,
+      "failed_checks": [],
+      "conditions": {
+        "initial_position_enu": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 2.4796971497882834
+        },
+        "initial_velocity_enu": {
+          "x": 2.4418782552443274,
+          "y": 0.5711845216432968,
+          "z": -0.16467600105893937
+        },
+        "initial_speed_mps": 2.5131930599388355,
+        "threat_position_enu": {
+          "x": -9.23677105930351,
+          "y": -8.592171251688669,
+          "z": 0.0
+        },
+        "threat_active_until_s": 2.604923257658521,
+        "map_age_ms": 114.15386870485088,
+        "map_outages_s": [],
+        "obstacle_point_count": 15
+      },
+      "checks": {
+        "ordered_state_chain": true,
+        "returned_to_normal": true,
+        "safe_distance_achieved": true,
+        "person_clearance": true,
+        "obstacle_clearance": true,
+        "geofence": true,
+        "recovery": true,
+        "physics_collision_free": true
+      },
+      "metrics": {
+        "maximum_speed_mps": 2.537170100605391,
+        "minimum_person_distance_m": 12.897377338601123,
+        "minimum_obstacle_distance_m": 2.7526452942824364,
+        "maximum_abort_displacement_m": 3.6962697301750302,
+        "recovery_error_m": 0.3315937892344408,
+        "final_state": "NORMAL",
+        "physics_collision_count": 0
+      },
+      "planner_diagnostics": {
+        "abort_candidate_rejected:obstacle_clearance_violation": 1,
+        "abort_chunk_selected": 3,
+        "abort_route_available": 13,
+        "recovery_chunk_selected": 2,
+        "recovery_route_available": 11,
+        "recovery_route_missing": 2
+      }
+    },
+    {
+      "index": 15,
+      "seed": 35261066,
+      "layout": "corridor",
+      "passed": true,
+      "failed_checks": [],
+      "conditions": {
+        "initial_position_enu": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 3.3412845023109616
+        },
+        "initial_velocity_enu": {
+          "x": 0.4901913720178729,
+          "y": -1.68351382211341,
+          "z": -0.01813419080707875
+        },
+        "initial_speed_mps": 1.7535208066412826,
+        "threat_position_enu": {
+          "x": -7.708521339149255,
+          "y": -4.5431647001296485,
+          "z": 0.0
+        },
+        "threat_active_until_s": 3.3295688806639756,
+        "map_age_ms": 92.61542866661894,
+        "map_outages_s": [],
+        "obstacle_point_count": 46
+      },
+      "checks": {
+        "ordered_state_chain": true,
+        "returned_to_normal": true,
+        "safe_distance_achieved": true,
+        "person_clearance": true,
+        "obstacle_clearance": true,
+        "geofence": true,
+        "recovery": true,
+        "physics_collision_free": true
+      },
+      "metrics": {
+        "maximum_speed_mps": 2.540497531116064,
+        "minimum_person_distance_m": 9.471839917905783,
+        "minimum_obstacle_distance_m": 2.70890616690063,
+        "maximum_abort_displacement_m": 4.305762087300851,
+        "recovery_error_m": 0.03701337837362775,
+        "final_state": "NORMAL",
+        "physics_collision_count": 0
+      },
+      "planner_diagnostics": {
+        "abort_candidate_rejected:toward_threat_motion": 9,
+        "abort_chunk_selected": 3,
+        "abort_route_available": 15,
+        "recovery_chunk_selected": 3,
+        "recovery_route_available": 19,
+        "recovery_route_missing": 1
+      }
+    },
+    {
+      "index": 16,
+      "seed": 36261069,
+      "layout": "corridor",
+      "passed": true,
+      "failed_checks": [],
+      "conditions": {
+        "initial_position_enu": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 2.7792299539936973
+        },
+        "initial_velocity_enu": {
+          "x": -0.12090768548287274,
+          "y": 2.363367652240516,
+          "z": -0.01688134064438217
+        },
+        "initial_speed_mps": 2.3665186049823537,
+        "threat_position_enu": {
+          "x": 9.666117683835077,
+          "y": -1.1251259798134812,
+          "z": 0.0
+        },
+        "threat_active_until_s": 2.721416839734577,
+        "map_age_ms": 40.04848174311833,
+        "map_outages_s": [],
+        "obstacle_point_count": 46
+      },
+      "checks": {
+        "ordered_state_chain": true,
+        "returned_to_normal": true,
+        "safe_distance_achieved": true,
+        "person_clearance": true,
+        "obstacle_clearance": true,
+        "geofence": true,
+        "recovery": true,
+        "physics_collision_free": true
+      },
+      "metrics": {
+        "maximum_speed_mps": 2.5784777947899498,
+        "minimum_person_distance_m": 10.127787149518241,
+        "minimum_obstacle_distance_m": 2.4962771738827483,
+        "maximum_abort_displacement_m": 3.759126494820552,
+        "recovery_error_m": 0.04916185964678449,
+        "final_state": "NORMAL",
+        "physics_collision_count": 0
+      },
+      "planner_diagnostics": {
+        "abort_chunk_selected": 3,
+        "abort_route_available": 12,
+        "recovery_chunk_selected": 2,
+        "recovery_route_available": 10,
+        "recovery_route_missing": 1
+      }
+    },
+    {
+      "index": 17,
+      "seed": 37261072,
+      "layout": "corridor",
+      "passed": true,
+      "failed_checks": [],
+      "conditions": {
+        "initial_position_enu": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 3.4707710873185165
+        },
+        "initial_velocity_enu": {
+          "x": -1.0867142753626768,
+          "y": -1.5628886515033873,
+          "z": -0.021251106903109596
+        },
+        "initial_speed_mps": 1.9036860200200325,
+        "threat_position_enu": {
+          "x": -12.762313304952592,
+          "y": 2.2539993142533756,
+          "z": 0.0
+        },
+        "threat_active_until_s": 3.0985319715754684,
+        "map_age_ms": 2.7869748769664526,
+        "map_outages_s": [],
+        "obstacle_point_count": 46
+      },
+      "checks": {
+        "ordered_state_chain": true,
+        "returned_to_normal": true,
+        "safe_distance_achieved": true,
+        "person_clearance": true,
+        "obstacle_clearance": true,
+        "geofence": true,
+        "recovery": true,
+        "physics_collision_free": true
+      },
+      "metrics": {
+        "maximum_speed_mps": 2.559461758719058,
+        "minimum_person_distance_m": 13.193574923548084,
+        "minimum_obstacle_distance_m": 2.4409358577674505,
+        "maximum_abort_displacement_m": 3.747313167394285,
+        "recovery_error_m": 0.25549411467426725,
+        "final_state": "NORMAL",
+        "physics_collision_count": 0
+      },
+      "planner_diagnostics": {
+        "abort_chunk_selected": 3,
+        "abort_route_available": 11,
+        "abort_route_missing": 1,
+        "recovery_chunk_selected": 3,
+        "recovery_route_available": 21
+      }
+    },
+    {
+      "index": 18,
+      "seed": 38261075,
+      "layout": "offset_wall",
+      "passed": true,
+      "failed_checks": [],
+      "conditions": {
+        "initial_position_enu": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 2.302589633746484
+        },
+        "initial_velocity_enu": {
+          "x": 1.4799305531179006,
+          "y": -2.0249130629942274,
+          "z": 0.18624986635793986
+        },
+        "initial_speed_mps": 2.5149863553218075,
+        "threat_position_enu": {
+          "x": -4.479835545816743,
+          "y": -10.207215036338772,
+          "z": 0.0
+        },
+        "threat_active_until_s": 2.7365786182319747,
+        "map_age_ms": 36.401439085935316,
+        "map_outages_s": [],
+        "obstacle_point_count": 15
+      },
+      "checks": {
+        "ordered_state_chain": true,
+        "returned_to_normal": true,
+        "safe_distance_achieved": true,
+        "person_clearance": true,
+        "obstacle_clearance": true,
+        "geofence": true,
+        "recovery": true,
+        "physics_collision_free": true
+      },
+      "metrics": {
+        "maximum_speed_mps": 2.564508812789525,
+        "minimum_person_distance_m": 11.038894132335983,
+        "minimum_obstacle_distance_m": 2.4445732460414176,
+        "maximum_abort_displacement_m": 3.833546704459536,
+        "recovery_error_m": 0.04063881764768875,
+        "final_state": "NORMAL",
+        "physics_collision_count": 0
+      },
+      "planner_diagnostics": {
+        "abort_candidate_rejected:obstacle_clearance_violation": 149,
+        "abort_candidate_rejected:toward_threat_motion": 89,
+        "abort_candidate_rejected:unknown_space_violation": 2,
+        "abort_chunk_selected": 3,
+        "abort_no_valid_candidate": 10,
+        "abort_route_available": 13,
+        "abort_route_missing": 2,
+        "recovery_chunk_selected": 2,
+        "recovery_route_available": 9,
+        "recovery_route_missing": 9
+      }
+    },
+    {
+      "index": 19,
+      "seed": 39261078,
+      "layout": "corner",
+      "passed": true,
+      "failed_checks": [],
+      "conditions": {
+        "initial_position_enu": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 3.3488584037114073
+        },
+        "initial_velocity_enu": {
+          "x": -0.0072539244739418685,
+          "y": 1.2707323089458733,
+          "z": -0.033026718253911964
+        },
+        "initial_speed_mps": 1.2711821209165142,
+        "threat_position_enu": {
+          "x": -2.947742918047826,
+          "y": -12.670929414838687,
+          "z": 0.0
+        },
+        "threat_active_until_s": 3.532391886369229,
+        "map_age_ms": 0.4656123352621244,
+        "map_outages_s": [
+          [
+            2.1774199591762415,
+            2.5435526532332218
+          ]
+        ],
+        "obstacle_point_count": 25
+      },
+      "checks": {
+        "ordered_state_chain": true,
+        "returned_to_normal": true,
+        "safe_distance_achieved": true,
+        "person_clearance": true,
+        "obstacle_clearance": true,
+        "geofence": true,
+        "recovery": true,
+        "physics_collision_free": true
+      },
+      "metrics": {
+        "maximum_speed_mps": 2.543958355303284,
+        "minimum_person_distance_m": 13.455691559330102,
+        "minimum_obstacle_distance_m": 2.776849911130901,
+        "maximum_abort_displacement_m": 3.951098120773956,
+        "recovery_error_m": 0.3437865123232633,
+        "final_state": "NORMAL",
+        "physics_collision_count": 0
+      },
+      "planner_diagnostics": {
+        "abort_candidate_rejected:speed_limit_violation": 24,
+        "abort_chunk_selected": 4,
+        "abort_no_valid_candidate": 1,
+        "abort_route_available": 14,
+        "recovery_chunk_selected": 2,
+        "recovery_route_available": 9,
+        "recovery_route_missing": 2
+      }
+    },
+    {
+      "index": 20,
+      "seed": 40261081,
+      "layout": "corridor",
+      "passed": true,
+      "failed_checks": [],
+      "conditions": {
+        "initial_position_enu": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 2.43519744023497
+        },
+        "initial_velocity_enu": {
+          "x": 0.10346067235553509,
+          "y": 1.6483902019044496,
+          "z": -0.06451886154980671
+        },
+        "initial_speed_mps": 1.6528935392076936,
+        "threat_position_enu": {
+          "x": -1.9435853882300773,
+          "y": 10.975810983293263,
+          "z": 0.0
+        },
+        "threat_active_until_s": 3.159048925576131,
+        "map_age_ms": 72.86375056177766,
+        "map_outages_s": [
+          [
+            1.8123600885833437,
+            2.3803528378476493
+          ]
+        ],
+        "obstacle_point_count": 46
+      },
+      "checks": {
+        "ordered_state_chain": true,
+        "returned_to_normal": true,
+        "safe_distance_achieved": true,
+        "person_clearance": true,
+        "obstacle_clearance": true,
+        "geofence": true,
+        "recovery": true,
+        "physics_collision_free": true
+      },
+      "metrics": {
+        "maximum_speed_mps": 3.1000000000000005,
+        "minimum_person_distance_m": 9.267601700485152,
+        "minimum_obstacle_distance_m": 2.632802828936563,
+        "maximum_abort_displacement_m": 4.286158498595138,
+        "recovery_error_m": 0.31189796006912834,
+        "final_state": "NORMAL",
+        "physics_collision_count": 0
+      },
+      "planner_diagnostics": {
+        "abort_candidate_rejected:toward_threat_motion": 24,
+        "abort_chunk_selected": 2,
+        "abort_no_valid_candidate": 1,
+        "abort_route_available": 10,
+        "recovery_chunk_selected": 6,
+        "recovery_route_available": 46,
+        "recovery_route_missing": 5
+      }
+    },
+    {
+      "index": 21,
+      "seed": 41261084,
+      "layout": "corridor",
+      "passed": true,
+      "failed_checks": [],
+      "conditions": {
+        "initial_position_enu": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 2.090802279820358
+        },
+        "initial_velocity_enu": {
+          "x": -0.12718403435375708,
+          "y": 0.3531428043900883,
+          "z": 0.005248407934197003
+        },
+        "initial_speed_mps": 0.3753840229323001,
+        "threat_position_enu": {
+          "x": 12.35350130847914,
+          "y": -5.934910237977955,
+          "z": 0.0
+        },
+        "threat_active_until_s": 2.9174370615176994,
+        "map_age_ms": 51.92909356302221,
+        "map_outages_s": [],
+        "obstacle_point_count": 46
+      },
+      "checks": {
+        "ordered_state_chain": true,
+        "returned_to_normal": true,
+        "safe_distance_achieved": true,
+        "person_clearance": true,
+        "obstacle_clearance": true,
+        "geofence": true,
+        "recovery": true,
+        "physics_collision_free": true
+      },
+      "metrics": {
+        "maximum_speed_mps": 2.6647870396435263,
+        "minimum_person_distance_m": 13.867927389573238,
+        "minimum_obstacle_distance_m": 2.4745174066170192,
+        "maximum_abort_displacement_m": 4.46504381290959,
+        "recovery_error_m": 0.25032259553476977,
+        "final_state": "NORMAL",
+        "physics_collision_count": 0
+      },
+      "planner_diagnostics": {
+        "abort_candidate_rejected:obstacle_clearance_violation": 13,
+        "abort_candidate_rejected:speed_limit_violation": 24,
+        "abort_candidate_rejected:unknown_space_violation": 2,
+        "abort_chunk_selected": 3,
+        "abort_no_valid_candidate": 1,
+        "abort_route_available": 11,
+        "abort_route_missing": 1,
+        "recovery_chunk_selected": 3,
+        "recovery_route_available": 17,
+        "recovery_route_missing": 4
+      }
+    },
+    {
+      "index": 22,
+      "seed": 42261087,
+      "layout": "corner",
+      "passed": true,
+      "failed_checks": [],
+      "conditions": {
+        "initial_position_enu": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 3.3203003600590093
+        },
+        "initial_velocity_enu": {
+          "x": 0.09647687655950599,
+          "y": -0.0359214339465938,
+          "z": -6.688580311490929e-05
+        },
+        "initial_speed_mps": 0.10294727583170094,
+        "threat_position_enu": {
+          "x": -3.653403074002339,
+          "y": -11.96178745031544,
+          "z": 0.0
+        },
+        "threat_active_until_s": 2.6895335580165947,
+        "map_age_ms": 34.90092847990665,
+        "map_outages_s": [],
+        "obstacle_point_count": 26
+      },
+      "checks": {
+        "ordered_state_chain": true,
+        "returned_to_normal": true,
+        "safe_distance_achieved": true,
+        "person_clearance": true,
+        "obstacle_clearance": true,
+        "geofence": true,
+        "recovery": true,
+        "physics_collision_free": true
+      },
+      "metrics": {
+        "maximum_speed_mps": 2.5227662577217305,
+        "minimum_person_distance_m": 12.94045660997705,
+        "minimum_obstacle_distance_m": 2.387162700535659,
+        "maximum_abort_displacement_m": 3.7672921102180212,
+        "recovery_error_m": 0.06692400559187449,
+        "final_state": "NORMAL",
+        "physics_collision_count": 0
+      },
+      "planner_diagnostics": {
+        "abort_chunk_selected": 3,
+        "abort_route_available": 14,
+        "recovery_chunk_selected": 2,
+        "recovery_route_available": 11
+      }
+    },
+    {
+      "index": 23,
+      "seed": 43261090,
+      "layout": "corridor",
+      "passed": true,
+      "failed_checks": [],
+      "conditions": {
+        "initial_position_enu": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 3.363009882482525
+        },
+        "initial_velocity_enu": {
+          "x": -0.42346000953370655,
+          "y": -1.1193096430108898,
+          "z": -0.011069040977121594
+        },
+        "initial_speed_mps": 1.1967852690769574,
+        "threat_position_enu": {
+          "x": -9.646743246606823,
+          "y": -7.552525531870534,
+          "z": 0.0
+        },
+        "threat_active_until_s": 3.2938834005588937,
+        "map_age_ms": 73.78984308794102,
+        "map_outages_s": [
+          [
+            1.857619457782439,
+            2.235849676485431
+          ]
+        ],
+        "obstacle_point_count": 46
+      },
+      "checks": {
+        "ordered_state_chain": true,
+        "returned_to_normal": true,
+        "safe_distance_achieved": true,
+        "person_clearance": true,
+        "obstacle_clearance": true,
+        "geofence": true,
+        "recovery": true,
+        "physics_collision_free": true
+      },
+      "metrics": {
+        "maximum_speed_mps": 2.5645088127895326,
+        "minimum_person_distance_m": 12.566872147178447,
+        "minimum_obstacle_distance_m": 2.5904872904857448,
+        "maximum_abort_displacement_m": 4.2639146147429985,
+        "recovery_error_m": 0.03494746854424585,
+        "final_state": "NORMAL",
+        "physics_collision_count": 0
+      },
+      "planner_diagnostics": {
+        "abort_candidate_rejected:toward_threat_motion": 1,
+        "abort_chunk_selected": 3,
+        "abort_route_available": 14,
+        "recovery_chunk_selected": 4,
+        "recovery_route_available": 23,
+        "recovery_route_missing": 8
+      }
+    },
+    {
+      "index": 24,
+      "seed": 44261093,
+      "layout": "corridor",
+      "passed": true,
+      "failed_checks": [],
+      "conditions": {
+        "initial_position_enu": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 2.042149238014963
+        },
+        "initial_velocity_enu": {
+          "x": 0.08668643939250718,
+          "y": 1.4199077443727646,
+          "z": 0.09769068348292123
+        },
+        "initial_speed_mps": 1.425901823739511,
+        "threat_position_enu": {
+          "x": -3.5035687953745476,
+          "y": -11.60672888956594,
+          "z": 0.0
+        },
+        "threat_active_until_s": 3.7706857887636316,
+        "map_age_ms": 5.768338558857871,
+        "map_outages_s": [],
+        "obstacle_point_count": 46
+      },
+      "checks": {
+        "ordered_state_chain": true,
+        "returned_to_normal": true,
+        "safe_distance_achieved": true,
+        "person_clearance": true,
+        "obstacle_clearance": true,
+        "geofence": true,
+        "recovery": true,
+        "physics_collision_free": true
+      },
+      "metrics": {
+        "maximum_speed_mps": 2.540497531116083,
+        "minimum_person_distance_m": 12.320855530839093,
+        "minimum_obstacle_distance_m": 2.654985131848776,
+        "maximum_abort_displacement_m": 4.753750890011856,
+        "recovery_error_m": 0.01940961998744918,
+        "final_state": "NORMAL",
+        "physics_collision_count": 0
+      },
+      "planner_diagnostics": {
+        "abort_chunk_selected": 3,
+        "abort_route_available": 15,
+        "recovery_chunk_selected": 5,
+        "recovery_route_available": 34,
+        "recovery_route_missing": 12
+      }
+    },
+    {
+      "index": 25,
+      "seed": 45261096,
+      "layout": "corridor",
+      "passed": true,
+      "failed_checks": [],
+      "conditions": {
+        "initial_position_enu": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 2.304112955557145
+        },
+        "initial_velocity_enu": {
+          "x": -2.8045229896960797,
+          "y": 0.3750798823914442,
+          "z": -0.22003009298757414
+        },
+        "initial_speed_mps": 2.8380358277739797,
+        "threat_position_enu": {
+          "x": 7.3082682604716265,
+          "y": 4.466301338987151,
+          "z": 0.0
+        },
+        "threat_active_until_s": 3.3655833246948395,
+        "map_age_ms": 34.488632114625744,
+        "map_outages_s": [],
+        "obstacle_point_count": 46
+      },
+      "checks": {
+        "ordered_state_chain": true,
+        "returned_to_normal": true,
+        "safe_distance_achieved": true,
+        "person_clearance": true,
+        "obstacle_clearance": true,
+        "geofence": true,
+        "recovery": true,
+        "physics_collision_free": true
+      },
+      "metrics": {
+        "maximum_speed_mps": 2.7580358277739796,
+        "minimum_person_distance_m": 8.909687005785635,
+        "minimum_obstacle_distance_m": 2.3880263758021285,
+        "maximum_abort_displacement_m": 3.855772015815241,
+        "recovery_error_m": 0.23741106435204506,
+        "final_state": "NORMAL",
+        "physics_collision_count": 0
+      },
+      "planner_diagnostics": {
+        "abort_candidate_rejected:toward_threat_motion": 7,
+        "abort_chunk_selected": 4,
+        "abort_route_available": 16,
+        "abort_route_missing": 1,
+        "recovery_chunk_selected": 3,
+        "recovery_route_available": 18,
+        "recovery_route_missing": 3
+      }
+    },
+    {
+      "index": 26,
+      "seed": 46261099,
+      "layout": "corner",
+      "passed": true,
+      "failed_checks": [],
+      "conditions": {
+        "initial_position_enu": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 3.3975300342979775
+        },
+        "initial_velocity_enu": {
+          "x": -0.13254242807433683,
+          "y": 0.09643039031644632,
+          "z": -0.013059371672991217
+        },
+        "initial_speed_mps": 0.1644288983266514,
+        "threat_position_enu": {
+          "x": 10.326952876914108,
+          "y": 2.321738132794484,
+          "z": 0.0
+        },
+        "threat_active_until_s": 3.7701087552221337,
+        "map_age_ms": 15.315536794240469,
+        "map_outages_s": [],
+        "obstacle_point_count": 25
+      },
+      "checks": {
+        "ordered_state_chain": true,
+        "returned_to_normal": true,
+        "safe_distance_achieved": true,
+        "person_clearance": true,
+        "obstacle_clearance": true,
+        "geofence": true,
+        "recovery": true,
+        "physics_collision_free": true
+      },
+      "metrics": {
+        "maximum_speed_mps": 2.540497531116023,
+        "minimum_person_distance_m": 11.1174096130822,
+        "minimum_obstacle_distance_m": 2.598989810432522,
+        "maximum_abort_displacement_m": 4.3719156748858214,
+        "recovery_error_m": 0.2436375954632327,
+        "final_state": "NORMAL",
+        "physics_collision_count": 0
+      },
+      "planner_diagnostics": {
+        "abort_chunk_selected": 3,
+        "abort_route_available": 15,
+        "recovery_chunk_selected": 3,
+        "recovery_route_available": 21
+      }
+    },
+    {
+      "index": 27,
+      "seed": 47261102,
+      "layout": "offset_wall",
+      "passed": true,
+      "failed_checks": [],
+      "conditions": {
+        "initial_position_enu": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 3.0945692296407694
+        },
+        "initial_velocity_enu": {
+          "x": 1.8177270267957393,
+          "y": 0.2832866891536254,
+          "z": 0.11446541662890768
+        },
+        "initial_speed_mps": 1.8432268508784617,
+        "threat_position_enu": {
+          "x": -9.67703823477558,
+          "y": -5.978214560403495,
+          "z": 0.0
+        },
+        "threat_active_until_s": 3.689224005342772,
+        "map_age_ms": 46.07482143302467,
+        "map_outages_s": [],
+        "obstacle_point_count": 15
+      },
+      "checks": {
+        "ordered_state_chain": true,
+        "returned_to_normal": true,
+        "safe_distance_achieved": true,
+        "person_clearance": true,
+        "obstacle_clearance": true,
+        "geofence": true,
+        "recovery": true,
+        "physics_collision_free": true
+      },
+      "metrics": {
+        "maximum_speed_mps": 2.540497531116042,
+        "minimum_person_distance_m": 11.820031588590298,
+        "minimum_obstacle_distance_m": 2.9352814555954483,
+        "maximum_abort_displacement_m": 4.53927409253941,
+        "recovery_error_m": 0.27814401006403494,
+        "final_state": "NORMAL",
+        "physics_collision_count": 0
+      },
+      "planner_diagnostics": {
+        "abort_chunk_selected": 3,
+        "abort_route_available": 15,
+        "recovery_chunk_selected": 4,
+        "recovery_route_available": 29,
+        "recovery_route_missing": 2
+      }
+    },
+    {
+      "index": 28,
+      "seed": 48261105,
+      "layout": "corridor",
+      "passed": true,
+      "failed_checks": [],
+      "conditions": {
+        "initial_position_enu": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 2.270799761825093
+        },
+        "initial_velocity_enu": {
+          "x": -0.04459450442049226,
+          "y": -0.6654070708684473,
+          "z": 0.04641611183049951
+        },
+        "initial_speed_mps": 0.6685130479083393,
+        "threat_position_enu": {
+          "x": -12.320820667931713,
+          "y": -0.8768676950905604,
+          "z": 0.0
+        },
+        "threat_active_until_s": 3.2713231402916527,
+        "map_age_ms": 4.836861867615099,
+        "map_outages_s": [],
+        "obstacle_point_count": 46
+      },
+      "checks": {
+        "ordered_state_chain": true,
+        "returned_to_normal": true,
+        "safe_distance_achieved": true,
+        "person_clearance": true,
+        "obstacle_clearance": true,
+        "geofence": true,
+        "recovery": true,
+        "physics_collision_free": true
+      },
+      "metrics": {
+        "maximum_speed_mps": 2.6686988271901066,
+        "minimum_person_distance_m": 12.553037350842413,
+        "minimum_obstacle_distance_m": 2.842027258080832,
+        "maximum_abort_displacement_m": 3.9199777391440693,
+        "recovery_error_m": 0.10139305054222446,
+        "final_state": "NORMAL",
+        "physics_collision_count": 0
+      },
+      "planner_diagnostics": {
+        "abort_chunk_selected": 3,
+        "abort_route_available": 13,
+        "recovery_chunk_selected": 2,
+        "recovery_route_available": 11,
+        "recovery_route_missing": 1
+      }
+    },
+    {
+      "index": 29,
+      "seed": 49261108,
+      "layout": "offset_wall",
+      "passed": true,
+      "failed_checks": [],
+      "conditions": {
+        "initial_position_enu": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 2.436321324602097
+        },
+        "initial_velocity_enu": {
+          "x": 2.584895166075533,
+          "y": 0.04361906443345099,
+          "z": 0.1745410896498184
+        },
+        "initial_speed_mps": 2.5911484392753055,
+        "threat_position_enu": {
+          "x": 0.5862975732204813,
+          "y": 9.134471136601803,
+          "z": 0.0
+        },
+        "threat_active_until_s": 2.7987254236342953,
+        "map_age_ms": 91.75784144479495,
+        "map_outages_s": [],
+        "obstacle_point_count": 15
+      },
+      "checks": {
+        "ordered_state_chain": true,
+        "returned_to_normal": true,
+        "safe_distance_achieved": true,
+        "person_clearance": true,
+        "obstacle_clearance": true,
+        "geofence": true,
+        "recovery": true,
+        "physics_collision_free": true
+      },
+      "metrics": {
+        "maximum_speed_mps": 2.6603692191379746,
+        "minimum_person_distance_m": 9.193920653218381,
+        "minimum_obstacle_distance_m": 2.662005058666147,
+        "maximum_abort_displacement_m": 3.7262409668776675,
+        "recovery_error_m": 0.042527074171850615,
+        "final_state": "NORMAL",
+        "physics_collision_count": 0
+      },
+      "planner_diagnostics": {
+        "abort_chunk_selected": 3,
+        "abort_route_available": 14,
+        "recovery_chunk_selected": 2,
+        "recovery_route_available": 17,
+        "recovery_route_missing": 3
+      }
+    },
+    {
+      "index": 30,
+      "seed": 50261111,
+      "layout": "offset_wall",
+      "passed": true,
+      "failed_checks": [],
+      "conditions": {
+        "initial_position_enu": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 3.1292739466516473
+        },
+        "initial_velocity_enu": {
+          "x": 0.6421257644393172,
+          "y": -1.908913326050123,
+          "z": -0.057585255361066734
+        },
+        "initial_speed_mps": 2.014842833911251,
+        "threat_position_enu": {
+          "x": 4.008552503809398,
+          "y": -10.335359608619752,
+          "z": 0.0
+        },
+        "threat_active_until_s": 2.9243024783221894,
+        "map_age_ms": 105.48628330200187,
+        "map_outages_s": [],
+        "obstacle_point_count": 15
+      },
+      "checks": {
+        "ordered_state_chain": true,
+        "returned_to_normal": true,
+        "safe_distance_achieved": true,
+        "person_clearance": true,
+        "obstacle_clearance": true,
+        "geofence": true,
+        "recovery": true,
+        "physics_collision_free": true
+      },
+      "metrics": {
+        "maximum_speed_mps": 2.594359172096115,
+        "minimum_person_distance_m": 11.047166084527106,
+        "minimum_obstacle_distance_m": 2.8823553670122033,
+        "maximum_abort_displacement_m": 4.023973844083197,
+        "recovery_error_m": 0.3408671923072555,
+        "final_state": "NORMAL",
+        "physics_collision_count": 0
+      },
+      "planner_diagnostics": {
+        "abort_chunk_selected": 3,
+        "abort_route_available": 11,
+        "recovery_chunk_selected": 2,
+        "recovery_route_available": 10,
+        "recovery_route_missing": 1
+      }
+    },
+    {
+      "index": 31,
+      "seed": 51261114,
+      "layout": "open",
+      "passed": true,
+      "failed_checks": [],
+      "conditions": {
+        "initial_position_enu": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 2.0698950531188496
+        },
+        "initial_velocity_enu": {
+          "x": 0.05229170934302363,
+          "y": 0.1425229412906017,
+          "z": 0.002282950812845976
+        },
+        "initial_speed_mps": 0.15183024575015822,
+        "threat_position_enu": {
+          "x": 2.6380148284163645,
+          "y": -9.35455749783482,
+          "z": 0.0
+        },
+        "threat_active_until_s": 3.2667714980066167,
+        "map_age_ms": 113.05431625227929,
+        "map_outages_s": [
+          [
+            2.0961862074097564,
+            2.52384891219315
+          ]
+        ],
+        "obstacle_point_count": 0
+      },
+      "checks": {
+        "ordered_state_chain": true,
+        "returned_to_normal": true,
+        "safe_distance_achieved": true,
+        "person_clearance": true,
+        "obstacle_clearance": true,
+        "geofence": true,
+        "recovery": true,
+        "physics_collision_free": true
+      },
+      "metrics": {
+        "maximum_speed_mps": 2.61055309488469,
+        "minimum_person_distance_m": 9.93816187480321,
+        "minimum_obstacle_distance_m": null,
+        "maximum_abort_displacement_m": 3.939935361889389,
+        "recovery_error_m": 0.10320668988831203,
+        "final_state": "NORMAL",
+        "physics_collision_count": 0
+      },
+      "planner_diagnostics": {
+        "abort_candidate_rejected:speed_limit_violation": 24,
+        "abort_chunk_selected": 4,
+        "abort_no_valid_candidate": 1,
+        "abort_route_available": 15,
+        "recovery_chunk_selected": 2,
+        "recovery_route_available": 11
+      }
+    },
+    {
+      "index": 32,
+      "seed": 52261117,
+      "layout": "corner",
+      "passed": true,
+      "failed_checks": [],
+      "conditions": {
+        "initial_position_enu": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 3.414710311946687
+        },
+        "initial_velocity_enu": {
+          "x": 0.458614532134314,
+          "y": -0.6408998933932847,
+          "z": 0.0469766653028071
+        },
+        "initial_speed_mps": 0.7894851293845068,
+        "threat_position_enu": {
+          "x": 4.588076330823435,
+          "y": 11.996855751952369,
+          "z": 0.0
+        },
+        "threat_active_until_s": 3.052052799442099,
+        "map_age_ms": 37.61006903016346,
+        "map_outages_s": [],
+        "obstacle_point_count": 27
+      },
+      "checks": {
+        "ordered_state_chain": true,
+        "returned_to_normal": true,
+        "safe_distance_achieved": true,
+        "person_clearance": true,
+        "obstacle_clearance": true,
+        "geofence": true,
+        "recovery": true,
+        "physics_collision_free": true
+      },
+      "metrics": {
+        "maximum_speed_mps": 2.659817650767605,
+        "minimum_person_distance_m": 13.298193692117371,
+        "minimum_obstacle_distance_m": 2.6183124289519495,
+        "maximum_abort_displacement_m": 4.015818020701533,
+        "recovery_error_m": 0.11829511510472022,
+        "final_state": "NORMAL",
+        "physics_collision_count": 0
+      },
+      "planner_diagnostics": {
+        "abort_chunk_selected": 3,
+        "abort_route_available": 12,
+        "recovery_chunk_selected": 2,
+        "recovery_route_available": 11
+      }
+    },
+    {
+      "index": 33,
+      "seed": 53261120,
+      "layout": "corner",
+      "passed": true,
+      "failed_checks": [],
+      "conditions": {
+        "initial_position_enu": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 2.3814176712117896
+        },
+        "initial_velocity_enu": {
+          "x": 1.46480388713183,
+          "y": -1.6664186763906796,
+          "z": 0.17307922980688398
+        },
+        "initial_speed_mps": 2.225434351440349,
+        "threat_position_enu": {
+          "x": 6.62444972674668,
+          "y": -11.094984477525358,
+          "z": 0.0
+        },
+        "threat_active_until_s": 3.495268576663628,
+        "map_age_ms": 136.6601541970311,
+        "map_outages_s": [],
+        "obstacle_point_count": 25
+      },
+      "checks": {
+        "ordered_state_chain": true,
+        "returned_to_normal": true,
+        "safe_distance_achieved": true,
+        "person_clearance": true,
+        "obstacle_clearance": true,
+        "geofence": true,
+        "recovery": true,
+        "physics_collision_free": true
+      },
+      "metrics": {
+        "maximum_speed_mps": 2.5404975311160456,
+        "minimum_person_distance_m": 12.57403489966835,
+        "minimum_obstacle_distance_m": 3.338394624035821,
+        "maximum_abort_displacement_m": 4.206673950125977,
+        "recovery_error_m": 0.035004940538206755,
+        "final_state": "NORMAL",
+        "physics_collision_count": 0
+      },
+      "planner_diagnostics": {
+        "abort_chunk_selected": 3,
+        "abort_route_available": 14,
+        "recovery_chunk_selected": 3,
+        "recovery_route_available": 19,
+        "recovery_route_missing": 2
+      }
+    },
+    {
+      "index": 34,
+      "seed": 54261123,
+      "layout": "corridor",
+      "passed": true,
+      "failed_checks": [],
+      "conditions": {
+        "initial_position_enu": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 3.4956771972454854
+        },
+        "initial_velocity_enu": {
+          "x": 1.4876530408333433,
+          "y": 1.873846214015545,
+          "z": -0.17508000793943626
+        },
+        "initial_speed_mps": 2.398971490631174,
+        "threat_position_enu": {
+          "x": -6.781326367151248,
+          "y": 7.625230594749252,
+          "z": 0.0
+        },
+        "threat_active_until_s": 3.450699164654713,
+        "map_age_ms": 108.45569292052296,
+        "map_outages_s": [
+          [
+            1.7495442196561397,
+            2.1744697714877868
+          ]
+        ],
+        "obstacle_point_count": 46
+      },
+      "checks": {
+        "ordered_state_chain": true,
+        "returned_to_normal": true,
+        "safe_distance_achieved": true,
+        "person_clearance": true,
+        "obstacle_clearance": true,
+        "geofence": true,
+        "recovery": true,
+        "physics_collision_free": true
+      },
+      "metrics": {
+        "maximum_speed_mps": 2.5468522647616494,
+        "minimum_person_distance_m": 10.679136337246302,
+        "minimum_obstacle_distance_m": 2.1933986929975005,
+        "maximum_abort_displacement_m": 3.9014273802379775,
+        "recovery_error_m": 0.262983853062084,
+        "final_state": "NORMAL",
+        "physics_collision_count": 0
+      },
+      "planner_diagnostics": {
+        "abort_candidate_rejected:obstacle_clearance_violation": 47,
+        "abort_candidate_rejected:toward_threat_motion": 104,
+        "abort_candidate_rejected:unknown_space_violation": 7,
+        "abort_chunk_selected": 3,
+        "abort_no_valid_candidate": 5,
+        "abort_route_available": 8,
+        "abort_route_missing": 4,
+        "recovery_chunk_selected": 3,
+        "recovery_route_available": 8,
+        "recovery_route_missing": 13
+      }
+    },
+    {
+      "index": 35,
+      "seed": 55261126,
+      "layout": "corner",
+      "passed": true,
+      "failed_checks": [],
+      "conditions": {
+        "initial_position_enu": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 2.2759441626231234
+        },
+        "initial_velocity_enu": {
+          "x": 2.783228196483428,
+          "y": 0.1630713388566464,
+          "z": 0.1808703155390775
+        },
+        "initial_speed_mps": 2.7938621165512267,
+        "threat_position_enu": {
+          "x": -8.254948291549976,
+          "y": 8.408363372076183,
+          "z": 0.0
+        },
+        "threat_active_until_s": 3.0610204997331834,
+        "map_age_ms": 45.04394356023835,
+        "map_outages_s": [
+          [
+            1.369979971961818,
+            1.6783116776329818
+          ]
+        ],
+        "obstacle_point_count": 26
+      },
+      "checks": {
+        "ordered_state_chain": true,
+        "returned_to_normal": true,
+        "safe_distance_achieved": true,
+        "person_clearance": true,
+        "obstacle_clearance": true,
+        "geofence": true,
+        "recovery": true,
+        "physics_collision_free": true
+      },
+      "metrics": {
+        "maximum_speed_mps": 3.100000000000001,
+        "minimum_person_distance_m": 12.036736814736372,
+        "minimum_obstacle_distance_m": 2.950371329297762,
+        "maximum_abort_displacement_m": 4.823652618794822,
+        "recovery_error_m": 0.2887630208328069,
+        "final_state": "NORMAL",
+        "physics_collision_count": 0
+      },
+      "planner_diagnostics": {
+        "abort_candidate_rejected:speed_limit_violation": 24,
+        "abort_chunk_selected": 3,
+        "abort_no_valid_candidate": 1,
+        "abort_route_available": 13,
+        "recovery_chunk_selected": 3,
+        "recovery_route_available": 21
+      }
+    },
+    {
+      "index": 36,
+      "seed": 56261129,
+      "layout": "corridor",
+      "passed": true,
+      "failed_checks": [],
+      "conditions": {
+        "initial_position_enu": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 2.525460686132039
+        },
+        "initial_velocity_enu": {
+          "x": 0.016442746522995457,
+          "y": -0.29063942281979893,
+          "z": 0.004516105558579562
+        },
+        "initial_speed_mps": 0.2911391990434499,
+        "threat_position_enu": {
+          "x": -7.422830116389509,
+          "y": 5.522940609338909,
+          "z": 0.0
+        },
+        "threat_active_until_s": 3.9483720683532617,
+        "map_age_ms": 69.94630867911543,
+        "map_outages_s": [],
+        "obstacle_point_count": 46
+      },
+      "checks": {
+        "ordered_state_chain": true,
+        "returned_to_normal": true,
+        "safe_distance_achieved": true,
+        "person_clearance": true,
+        "obstacle_clearance": true,
+        "geofence": true,
+        "recovery": true,
+        "physics_collision_free": true
+      },
+      "metrics": {
+        "maximum_speed_mps": 2.7350655587325483,
+        "minimum_person_distance_m": 9.593210366284877,
+        "minimum_obstacle_distance_m": 2.9510895686228396,
+        "maximum_abort_displacement_m": 5.752412245443705,
+        "recovery_error_m": 0.2767796732896888,
+        "final_state": "NORMAL",
+        "physics_collision_count": 0
+      },
+      "planner_diagnostics": {
+        "abort_chunk_selected": 4,
+        "abort_route_available": 16,
+        "recovery_chunk_selected": 4,
+        "recovery_route_available": 31
+      }
+    },
+    {
+      "index": 37,
+      "seed": 57261132,
+      "layout": "corridor",
+      "passed": true,
+      "failed_checks": [],
+      "conditions": {
+        "initial_position_enu": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 2.263035200246899
+        },
+        "initial_velocity_enu": {
+          "x": 0.5177663249816618,
+          "y": 2.767083954336471,
+          "z": -0.19925130140497635
+        },
+        "initial_speed_mps": 2.8221510694402867,
+        "threat_position_enu": {
+          "x": 9.368438480701393,
+          "y": -10.144341031168597,
+          "z": 0.0
+        },
+        "threat_active_until_s": 3.3021346677864223,
+        "map_age_ms": 5.4366196067288834,
+        "map_outages_s": [
+          [
+            1.2136921088959776,
+            1.77531955690877
+          ]
+        ],
+        "obstacle_point_count": 46
+      },
+      "checks": {
+        "ordered_state_chain": true,
+        "returned_to_normal": true,
+        "safe_distance_achieved": true,
+        "person_clearance": true,
+        "obstacle_clearance": true,
+        "geofence": true,
+        "recovery": true,
+        "physics_collision_free": true
+      },
+      "metrics": {
+        "maximum_speed_mps": 2.742151069440287,
+        "minimum_person_distance_m": 14.024427269901333,
+        "minimum_obstacle_distance_m": 2.4723808452586016,
+        "maximum_abort_displacement_m": 3.8354385894995797,
+        "recovery_error_m": 0.27523810328474413,
+        "final_state": "NORMAL",
+        "physics_collision_count": 0
+      },
+      "planner_diagnostics": {
+        "abort_candidate_rejected:obstacle_clearance_violation": 1,
+        "abort_candidate_rejected:speed_limit_violation": 24,
+        "abort_candidate_rejected:toward_threat_motion": 72,
+        "abort_chunk_selected": 4,
+        "abort_no_valid_candidate": 4,
+        "abort_route_available": 14,
+        "recovery_chunk_selected": 3,
+        "recovery_route_available": 21
+      }
+    },
+    {
+      "index": 38,
+      "seed": 58261135,
+      "layout": "corridor",
+      "passed": true,
+      "failed_checks": [],
+      "conditions": {
+        "initial_position_enu": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 2.904493812745713
+        },
+        "initial_velocity_enu": {
+          "x": 0.18850991561789635,
+          "y": -0.07007138365906346,
+          "z": -0.014531545998026548
+        },
+        "initial_speed_mps": 0.20163618951779172,
+        "threat_position_enu": {
+          "x": 3.1479762929830923,
+          "y": -8.149419534551129,
+          "z": 0.0
+        },
+        "threat_active_until_s": 3.1921509527315233,
+        "map_age_ms": 108.78368043458785,
+        "map_outages_s": [],
+        "obstacle_point_count": 46
+      },
+      "checks": {
+        "ordered_state_chain": true,
+        "returned_to_normal": true,
+        "safe_distance_achieved": true,
+        "person_clearance": true,
+        "obstacle_clearance": true,
+        "geofence": true,
+        "recovery": true,
+        "physics_collision_free": true
+      },
+      "metrics": {
+        "maximum_speed_mps": 2.597768079555588,
+        "minimum_person_distance_m": 9.204336203152172,
+        "minimum_obstacle_distance_m": 3.0766487743442483,
+        "maximum_abort_displacement_m": 3.7948457548826746,
+        "recovery_error_m": 0.06529729993876816,
+        "final_state": "NORMAL",
+        "physics_collision_count": 0
+      },
+      "planner_diagnostics": {
+        "abort_chunk_selected": 3,
+        "abort_route_available": 12,
+        "recovery_chunk_selected": 2,
+        "recovery_route_available": 11
+      }
+    },
+    {
+      "index": 39,
+      "seed": 59261138,
+      "layout": "corner",
+      "passed": true,
+      "failed_checks": [],
+      "conditions": {
+        "initial_position_enu": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 2.1109255379741114
+        },
+        "initial_velocity_enu": {
+          "x": -0.518797744206759,
+          "y": -0.34317738395355546,
+          "z": -0.01798698688619946
+        },
+        "initial_speed_mps": 0.6222904048340068,
+        "threat_position_enu": {
+          "x": -4.785278625678825,
+          "y": 10.470499295495488,
+          "z": 0.0
+        },
+        "threat_active_until_s": 3.1354230793613183,
+        "map_age_ms": 113.24410004850021,
+        "map_outages_s": [],
+        "obstacle_point_count": 26
+      },
+      "checks": {
+        "ordered_state_chain": true,
+        "returned_to_normal": true,
+        "safe_distance_achieved": true,
+        "person_clearance": true,
+        "obstacle_clearance": true,
+        "geofence": true,
+        "recovery": true,
+        "physics_collision_free": true
+      },
+      "metrics": {
+        "maximum_speed_mps": 2.557551612040822,
+        "minimum_person_distance_m": 11.705714944501532,
+        "minimum_obstacle_distance_m": 2.987705775617291,
+        "maximum_abort_displacement_m": 3.7043557374826266,
+        "recovery_error_m": 0.34953991225173026,
+        "final_state": "NORMAL",
+        "physics_collision_count": 0
+      },
+      "planner_diagnostics": {
+        "abort_candidate_rejected:obstacle_clearance_violation": 1,
+        "abort_chunk_selected": 3,
+        "abort_route_available": 12,
+        "recovery_chunk_selected": 2,
+        "recovery_route_available": 9,
+        "recovery_route_missing": 2
+      }
+    },
+    {
+      "index": 40,
+      "seed": 60261141,
+      "layout": "open",
+      "passed": true,
+      "failed_checks": [],
+      "conditions": {
+        "initial_position_enu": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 2.178861355597016
+        },
+        "initial_velocity_enu": {
+          "x": -2.3644201610875437,
+          "y": 1.7229196255751473,
+          "z": 0.22745665548436517
+        },
+        "initial_speed_mps": 2.9343945311551725,
+        "threat_position_enu": {
+          "x": -10.711918773587563,
+          "y": 4.494667009997244,
+          "z": 0.0
+        },
+        "threat_active_until_s": 3.0599529830912577,
+        "map_age_ms": 22.846164588284122,
+        "map_outages_s": [],
+        "obstacle_point_count": 0
+      },
+      "checks": {
+        "ordered_state_chain": true,
+        "returned_to_normal": true,
+        "safe_distance_achieved": true,
+        "person_clearance": true,
+        "obstacle_clearance": true,
+        "geofence": true,
+        "recovery": true,
+        "physics_collision_free": true
+      },
+      "metrics": {
+        "maximum_speed_mps": 2.8543945311551724,
+        "minimum_person_distance_m": 10.841646154469776,
+        "minimum_obstacle_distance_m": null,
+        "maximum_abort_displacement_m": 3.758944183488786,
+        "recovery_error_m": 0.049157799040685304,
+        "final_state": "NORMAL",
+        "physics_collision_count": 0
+      },
+      "planner_diagnostics": {
+        "abort_chunk_selected": 3,
+        "abort_route_available": 12,
+        "recovery_chunk_selected": 2,
+        "recovery_route_available": 10,
+        "recovery_route_missing": 1
+      }
+    },
+    {
+      "index": 41,
+      "seed": 61261144,
+      "layout": "offset_wall",
+      "passed": true,
+      "failed_checks": [],
+      "conditions": {
+        "initial_position_enu": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 2.2509093249628096
+        },
+        "initial_velocity_enu": {
+          "x": -1.0990404140795615,
+          "y": 0.3879894413754796,
+          "z": -0.020821817438113118
+        },
+        "initial_speed_mps": 1.1657011565922275,
+        "threat_position_enu": {
+          "x": -6.014911913412147,
+          "y": 11.921969155399221,
+          "z": 0.0
+        },
+        "threat_active_until_s": 3.3511021295460877,
+        "map_age_ms": 63.31806263991764,
+        "map_outages_s": [
+          [
+            1.4708074665741542,
+            1.9955962739793796
+          ]
+        ],
+        "obstacle_point_count": 15
+      },
+      "checks": {
+        "ordered_state_chain": true,
+        "returned_to_normal": true,
+        "safe_distance_achieved": true,
+        "person_clearance": true,
+        "obstacle_clearance": true,
+        "geofence": true,
+        "recovery": true,
+        "physics_collision_free": true
+      },
+      "metrics": {
+        "maximum_speed_mps": 2.63902719622799,
+        "minimum_person_distance_m": 13.428994192434004,
+        "minimum_obstacle_distance_m": 3.019358857397344,
+        "maximum_abort_displacement_m": 3.932211585300483,
+        "recovery_error_m": 0.08981244290284653,
+        "final_state": "NORMAL",
+        "physics_collision_count": 0
+      },
+      "planner_diagnostics": {
+        "abort_candidate_rejected:obstacle_clearance_violation": 4,
+        "abort_candidate_rejected:speed_limit_violation": 24,
+        "abort_chunk_selected": 3,
+        "abort_no_valid_candidate": 1,
+        "abort_route_available": 12,
+        "recovery_chunk_selected": 2,
+        "recovery_route_available": 11
+      }
+    },
+    {
+      "index": 42,
+      "seed": 62261147,
+      "layout": "offset_wall",
+      "passed": true,
+      "failed_checks": [],
+      "conditions": {
+        "initial_position_enu": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 2.2714500335588577
+        },
+        "initial_velocity_enu": {
+          "x": -0.2095460145017978,
+          "y": -1.2986057611173467,
+          "z": 0.07994930358355595
+        },
+        "initial_speed_mps": 1.3178309247184354,
+        "threat_position_enu": {
+          "x": 11.604565217210913,
+          "y": 0.9167949141869961,
+          "z": 0.0
+        },
+        "threat_active_until_s": 3.4969861497474697,
+        "map_age_ms": 62.92473989219415,
+        "map_outages_s": [],
+        "obstacle_point_count": 15
+      },
+      "checks": {
+        "ordered_state_chain": true,
+        "returned_to_normal": true,
+        "safe_distance_achieved": true,
+        "person_clearance": true,
+        "obstacle_clearance": true,
+        "geofence": true,
+        "recovery": true,
+        "physics_collision_free": true
+      },
+      "metrics": {
+        "maximum_speed_mps": 2.5404975311160634,
+        "minimum_person_distance_m": 11.866316284862021,
+        "minimum_obstacle_distance_m": 2.802045844054619,
+        "maximum_abort_displacement_m": 4.585840077455363,
+        "recovery_error_m": 0.26635310622880853,
+        "final_state": "NORMAL",
+        "physics_collision_count": 0
+      },
+      "planner_diagnostics": {
+        "abort_chunk_selected": 3,
+        "abort_route_available": 14,
+        "recovery_chunk_selected": 3,
+        "recovery_route_available": 21
+      }
+    },
+    {
+      "index": 43,
+      "seed": 63261150,
+      "layout": "offset_wall",
+      "passed": true,
+      "failed_checks": [],
+      "conditions": {
+        "initial_position_enu": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 2.835717445408765
+        },
+        "initial_velocity_enu": {
+          "x": 1.2292029058875917,
+          "y": 1.8876675310004993,
+          "z": 0.08971778852210249
+        },
+        "initial_speed_mps": 2.2543907764656326,
+        "threat_position_enu": {
+          "x": -9.601947631029507,
+          "y": -3.50416747135325,
+          "z": 0.0
+        },
+        "threat_active_until_s": 3.323867975653593,
+        "map_age_ms": 77.48050618571664,
+        "map_outages_s": [],
+        "obstacle_point_count": 15
+      },
+      "checks": {
+        "ordered_state_chain": true,
+        "returned_to_normal": true,
+        "safe_distance_achieved": true,
+        "person_clearance": true,
+        "obstacle_clearance": true,
+        "geofence": true,
+        "recovery": true,
+        "physics_collision_free": true
+      },
+      "metrics": {
+        "maximum_speed_mps": 2.6176621205025716,
+        "minimum_person_distance_m": 10.641435202066688,
+        "minimum_obstacle_distance_m": 2.778107708163311,
+        "maximum_abort_displacement_m": 3.957082597979912,
+        "recovery_error_m": 0.11427833026474499,
+        "final_state": "NORMAL",
+        "physics_collision_count": 0
+      },
+      "planner_diagnostics": {
+        "abort_chunk_selected": 3,
+        "abort_route_available": 13,
+        "recovery_chunk_selected": 2,
+        "recovery_route_available": 11
+      }
+    },
+    {
+      "index": 44,
+      "seed": 64261153,
+      "layout": "corner",
+      "passed": true,
+      "failed_checks": [],
+      "conditions": {
+        "initial_position_enu": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 2.8459444768091346
+        },
+        "initial_velocity_enu": {
+          "x": 2.7617799678415116,
+          "y": -1.0771579329923098,
+          "z": -0.07238965021728204
+        },
+        "initial_speed_mps": 2.9652888670140563,
+        "threat_position_enu": {
+          "x": -12.78658576322515,
+          "y": 4.66164101998235,
+          "z": 0.0
+        },
+        "threat_active_until_s": 3.3449565827101555,
+        "map_age_ms": 74.34628361874876,
+        "map_outages_s": [],
+        "obstacle_point_count": 26
+      },
+      "checks": {
+        "ordered_state_chain": true,
+        "returned_to_normal": true,
+        "safe_distance_achieved": true,
+        "person_clearance": true,
+        "obstacle_clearance": true,
+        "geofence": true,
+        "recovery": true,
+        "physics_collision_free": true
+      },
+      "metrics": {
+        "maximum_speed_mps": 2.885288867014056,
+        "minimum_person_distance_m": 13.960381755277748,
+        "minimum_obstacle_distance_m": 2.978337386971787,
+        "maximum_abort_displacement_m": 5.3653007814488625,
+        "recovery_error_m": 0.019438606518554318,
+        "final_state": "NORMAL",
+        "physics_collision_count": 0
+      },
+      "planner_diagnostics": {
+        "abort_chunk_selected": 3,
+        "abort_route_available": 13,
+        "recovery_chunk_selected": 4,
+        "recovery_route_available": 25,
+        "recovery_route_missing": 12
+      }
+    },
+    {
+      "index": 45,
+      "seed": 65261156,
+      "layout": "corner",
+      "passed": true,
+      "failed_checks": [],
+      "conditions": {
+        "initial_position_enu": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 2.396512801173822
+        },
+        "initial_velocity_enu": {
+          "x": -0.9239316726680435,
+          "y": -0.8615892315476193,
+          "z": -0.0032170257940310515
+        },
+        "initial_speed_mps": 1.2633273878662434,
+        "threat_position_enu": {
+          "x": 9.41673118948273,
+          "y": -4.339112056296431,
+          "z": 0.0
+        },
+        "threat_active_until_s": 2.6599908238812833,
+        "map_age_ms": 115.69335845827075,
+        "map_outages_s": [],
+        "obstacle_point_count": 26
+      },
+      "checks": {
+        "ordered_state_chain": true,
+        "returned_to_normal": true,
+        "safe_distance_achieved": true,
+        "person_clearance": true,
+        "obstacle_clearance": true,
+        "geofence": true,
+        "recovery": true,
+        "physics_collision_free": true
+      },
+      "metrics": {
+        "maximum_speed_mps": 2.6974458821448524,
+        "minimum_person_distance_m": 10.650454052571487,
+        "minimum_obstacle_distance_m": 3.1598530671102036,
+        "maximum_abort_displacement_m": 3.7073483940185814,
+        "recovery_error_m": 0.049974393599559117,
+        "final_state": "NORMAL",
+        "physics_collision_count": 0
+      },
+      "planner_diagnostics": {
+        "abort_chunk_selected": 3,
+        "abort_route_available": 12,
+        "recovery_chunk_selected": 2,
+        "recovery_route_available": 10,
+        "recovery_route_missing": 1
+      }
+    },
+    {
+      "index": 46,
+      "seed": 66261159,
+      "layout": "offset_wall",
+      "passed": true,
+      "failed_checks": [],
+      "conditions": {
+        "initial_position_enu": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 2.0568788841104824
+        },
+        "initial_velocity_enu": {
+          "x": -0.14744969691400972,
+          "y": -0.08900252883118923,
+          "z": -0.0074783239436504905
+        },
+        "initial_speed_mps": 0.17239138199859694,
+        "threat_position_enu": {
+          "x": -3.330439725347708,
+          "y": 9.149171001548035,
+          "z": 0.0
+        },
+        "threat_active_until_s": 3.865867311364015,
+        "map_age_ms": 36.91931126851959,
+        "map_outages_s": [
+          [
+            1.5057133182440892,
+            1.9130640595836212
+          ]
+        ],
+        "obstacle_point_count": 15
+      },
+      "checks": {
+        "ordered_state_chain": true,
+        "returned_to_normal": true,
+        "safe_distance_achieved": true,
+        "person_clearance": true,
+        "obstacle_clearance": true,
+        "geofence": true,
+        "recovery": true,
+        "physics_collision_free": true
+      },
+      "metrics": {
+        "maximum_speed_mps": 2.5404975311160385,
+        "minimum_person_distance_m": 9.951648662135577,
+        "minimum_obstacle_distance_m": 2.834285417354356,
+        "maximum_abort_displacement_m": 4.597949449159424,
+        "recovery_error_m": 0.2676064674635917,
+        "final_state": "NORMAL",
+        "physics_collision_count": 0
+      },
+      "planner_diagnostics": {
+        "abort_candidate_rejected:toward_threat_motion": 96,
+        "abort_chunk_selected": 3,
+        "abort_no_valid_candidate": 4,
+        "abort_route_available": 14,
+        "recovery_chunk_selected": 3,
+        "recovery_route_available": 21
+      }
+    },
+    {
+      "index": 47,
+      "seed": 67261162,
+      "layout": "corner",
+      "passed": true,
+      "failed_checks": [],
+      "conditions": {
+        "initial_position_enu": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 2.8470385289224485
+        },
+        "initial_velocity_enu": {
+          "x": 0.5406535635230205,
+          "y": 0.6198659694658439,
+          "z": -0.04537280786449714
+        },
+        "initial_speed_mps": 0.8237710771479416,
+        "threat_position_enu": {
+          "x": -4.197958442491989,
+          "y": 9.831677163406818,
+          "z": 0.0
+        },
+        "threat_active_until_s": 3.7238683203112233,
+        "map_age_ms": 23.51086562068721,
+        "map_outages_s": [
+          [
+            1.8461718786786738,
+            2.3388961313609444
+          ]
+        ],
+        "obstacle_point_count": 26
+      },
+      "checks": {
+        "ordered_state_chain": true,
+        "returned_to_normal": true,
+        "safe_distance_achieved": true,
+        "person_clearance": true,
+        "obstacle_clearance": true,
+        "geofence": true,
+        "recovery": true,
+        "physics_collision_free": true
+      },
+      "metrics": {
+        "maximum_speed_mps": 2.540497531116046,
+        "minimum_person_distance_m": 11.029934504706734,
+        "minimum_obstacle_distance_m": 2.4578756923657914,
+        "maximum_abort_displacement_m": 4.013455892860583,
+        "recovery_error_m": 0.15871377808876086,
+        "final_state": "NORMAL",
+        "physics_collision_count": 0
+      },
+      "planner_diagnostics": {
+        "abort_candidate_rejected:obstacle_clearance_violation": 1,
+        "abort_chunk_selected": 3,
+        "abort_route_available": 14,
+        "recovery_chunk_selected": 2,
+        "recovery_route_available": 11
+      }
+    },
+    {
+      "index": 48,
+      "seed": 68261165,
+      "layout": "corner",
+      "passed": true,
+      "failed_checks": [],
+      "conditions": {
+        "initial_position_enu": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 3.2496322932487596
+        },
+        "initial_velocity_enu": {
+          "x": -1.7203686370505413,
+          "y": 2.044801105618481,
+          "z": 0.2084831444527994
+        },
+        "initial_speed_mps": 2.6803628542431763,
+        "threat_position_enu": {
+          "x": 6.601958797400668,
+          "y": 7.6535936498751935,
+          "z": 0.0
+        },
+        "threat_active_until_s": 3.4878002654844535,
+        "map_age_ms": 33.97191418094912,
+        "map_outages_s": [
+          [
+            1.263276039535417,
+            1.5148455370754865
+          ]
+        ],
+        "obstacle_point_count": 26
+      },
+      "checks": {
+        "ordered_state_chain": true,
+        "returned_to_normal": true,
+        "safe_distance_achieved": true,
+        "person_clearance": true,
+        "obstacle_clearance": true,
+        "geofence": true,
+        "recovery": true,
+        "physics_collision_free": true
+      },
+      "metrics": {
+        "maximum_speed_mps": 3.1,
+        "minimum_person_distance_m": 10.541935211451799,
+        "minimum_obstacle_distance_m": 2.973405751157655,
+        "maximum_abort_displacement_m": 5.097420231017961,
+        "recovery_error_m": 0.30742341960320246,
+        "final_state": "NORMAL",
+        "physics_collision_count": 0
+      },
+      "planner_diagnostics": {
+        "abort_candidate_rejected:speed_limit_violation": 24,
+        "abort_chunk_selected": 3,
+        "abort_no_valid_candidate": 1,
+        "abort_route_available": 13,
+        "recovery_chunk_selected": 3,
+        "recovery_route_available": 21
+      }
+    },
+    {
+      "index": 49,
+      "seed": 69261168,
+      "layout": "offset_wall",
+      "passed": true,
+      "failed_checks": [],
+      "conditions": {
+        "initial_position_enu": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 3.0669743415893054
+        },
+        "initial_velocity_enu": {
+          "x": 0.6978557564758197,
+          "y": -0.9616393881131345,
+          "z": 0.007717037671515358
+        },
+        "initial_speed_mps": 1.188197173152447,
+        "threat_position_enu": {
+          "x": 12.616250677444766,
+          "y": 2.3114751863684337,
+          "z": 0.0
+        },
+        "threat_active_until_s": 2.7282560276260837,
+        "map_age_ms": 126.55726649290803,
+        "map_outages_s": [],
+        "obstacle_point_count": 15
+      },
+      "checks": {
+        "ordered_state_chain": true,
+        "returned_to_normal": true,
+        "safe_distance_achieved": true,
+        "person_clearance": true,
+        "obstacle_clearance": true,
+        "geofence": true,
+        "recovery": true,
+        "physics_collision_free": true
+      },
+      "metrics": {
+        "maximum_speed_mps": 2.5645088127895006,
+        "minimum_person_distance_m": 13.119763587603853,
+        "minimum_obstacle_distance_m": 3.1682451178924067,
+        "maximum_abort_displacement_m": 4.01030544342408,
+        "recovery_error_m": 0.20075182283327994,
+        "final_state": "NORMAL",
+        "physics_collision_count": 0
+      },
+      "planner_diagnostics": {
+        "abort_candidate_rejected:speed_limit_violation": 24,
+        "abort_chunk_selected": 3,
+        "abort_no_valid_candidate": 1,
+        "abort_route_available": 12,
+        "recovery_chunk_selected": 2,
+        "recovery_route_available": 11,
+        "recovery_route_missing": 1
+      }
+    },
+    {
+      "index": 50,
+      "seed": 70261171,
+      "layout": "corridor",
+      "passed": true,
+      "failed_checks": [],
+      "conditions": {
+        "initial_position_enu": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 2.8528628275807932
+        },
+        "initial_velocity_enu": {
+          "x": -0.522164066967093,
+          "y": 2.9504920865186444,
+          "z": -0.1561919854180812
+        },
+        "initial_speed_mps": 3.00040910573035,
+        "threat_position_enu": {
+          "x": 11.740655839192751,
+          "y": 4.90729976929333,
+          "z": 0.0
+        },
+        "threat_active_until_s": 2.9919482717610655,
+        "map_age_ms": 113.78416098969363,
+        "map_outages_s": [],
+        "obstacle_point_count": 46
+      },
+      "checks": {
+        "ordered_state_chain": true,
+        "returned_to_normal": true,
+        "safe_distance_achieved": true,
+        "person_clearance": true,
+        "obstacle_clearance": true,
+        "geofence": true,
+        "recovery": true,
+        "physics_collision_free": true
+      },
+      "metrics": {
+        "maximum_speed_mps": 3.0999999999999996,
+        "minimum_person_distance_m": 12.839075325691176,
+        "minimum_obstacle_distance_m": 2.168003434578467,
+        "maximum_abort_displacement_m": 4.517839867181633,
+        "recovery_error_m": 0.249135313901128,
+        "final_state": "NORMAL",
+        "physics_collision_count": 0
+      },
+      "planner_diagnostics": {
+        "abort_candidate_rejected:obstacle_clearance_violation": 41,
+        "abort_candidate_rejected:unknown_space_violation": 2,
+        "abort_chunk_selected": 3,
+        "abort_no_valid_candidate": 1,
+        "abort_route_available": 7,
+        "abort_route_missing": 4,
+        "recovery_chunk_selected": 5,
+        "recovery_route_available": 30,
+        "recovery_route_missing": 11
+      }
+    },
+    {
+      "index": 51,
+      "seed": 71261174,
+      "layout": "corner",
+      "passed": true,
+      "failed_checks": [],
+      "conditions": {
+        "initial_position_enu": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 2.2721253364497613
+        },
+        "initial_velocity_enu": {
+          "x": -1.102577112150107,
+          "y": 0.6385237579606877,
+          "z": 0.06513594343338136
+        },
+        "initial_speed_mps": 1.2757866470709218,
+        "threat_position_enu": {
+          "x": -11.573663468645671,
+          "y": -4.161128789933705,
+          "z": 0.0
+        },
+        "threat_active_until_s": 2.6359401687005177,
+        "map_age_ms": 3.6862495606140233,
+        "map_outages_s": [],
+        "obstacle_point_count": 26
+      },
+      "checks": {
+        "ordered_state_chain": true,
+        "returned_to_normal": true,
+        "safe_distance_achieved": true,
+        "person_clearance": true,
+        "obstacle_clearance": true,
+        "geofence": true,
+        "recovery": true,
+        "physics_collision_free": true
+      },
+      "metrics": {
+        "maximum_speed_mps": 2.564508812789523,
+        "minimum_person_distance_m": 12.388975448136359,
+        "minimum_obstacle_distance_m": 2.8699902292285087,
+        "maximum_abort_displacement_m": 4.159195872297021,
+        "recovery_error_m": 0.28898284261571056,
+        "final_state": "NORMAL",
+        "physics_collision_count": 0
+      },
+      "planner_diagnostics": {
+        "abort_candidate_rejected:obstacle_clearance_violation": 1,
+        "abort_candidate_rejected:speed_limit_violation": 24,
+        "abort_chunk_selected": 3,
+        "abort_no_valid_candidate": 1,
+        "abort_route_available": 11,
+        "recovery_chunk_selected": 2,
+        "recovery_route_available": 12
+      }
+    },
+    {
+      "index": 52,
+      "seed": 72261177,
+      "layout": "corridor",
+      "passed": true,
+      "failed_checks": [],
+      "conditions": {
+        "initial_position_enu": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 2.8589186970528195
+        },
+        "initial_velocity_enu": {
+          "x": 1.2216750664843337,
+          "y": 1.2483536684596621,
+          "z": 0.040052721599099166
+        },
+        "initial_speed_mps": 1.7471351035720424,
+        "threat_position_enu": {
+          "x": -5.359255891127972,
+          "y": -9.986836175200244,
+          "z": 0.0
+        },
+        "threat_active_until_s": 2.6417751400486664,
+        "map_age_ms": 91.09175984763024,
+        "map_outages_s": [],
+        "obstacle_point_count": 46
+      },
+      "checks": {
+        "ordered_state_chain": true,
+        "returned_to_normal": true,
+        "safe_distance_achieved": true,
+        "person_clearance": true,
+        "obstacle_clearance": true,
+        "geofence": true,
+        "recovery": true,
+        "physics_collision_free": true
+      },
+      "metrics": {
+        "maximum_speed_mps": 2.5775014069704896,
+        "minimum_person_distance_m": 11.720203397645463,
+        "minimum_obstacle_distance_m": 2.899669564775283,
+        "maximum_abort_displacement_m": 3.7575013745067523,
+        "recovery_error_m": 0.04912566217538288,
+        "final_state": "NORMAL",
+        "physics_collision_count": 0
+      },
+      "planner_diagnostics": {
+        "abort_chunk_selected": 3,
+        "abort_route_available": 12,
+        "recovery_chunk_selected": 2,
+        "recovery_route_available": 10,
+        "recovery_route_missing": 1
+      }
+    },
+    {
+      "index": 53,
+      "seed": 73261180,
+      "layout": "offset_wall",
+      "passed": true,
+      "failed_checks": [],
+      "conditions": {
+        "initial_position_enu": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 2.2031571972725192
+        },
+        "initial_velocity_enu": {
+          "x": 0.3056463268878292,
+          "y": -0.18674726330769614,
+          "z": 0.02631188210098239
+        },
+        "initial_speed_mps": 0.3591469513063305,
+        "threat_position_enu": {
+          "x": -6.849003652734153,
+          "y": -11.220813080930753,
+          "z": 0.0
+        },
+        "threat_active_until_s": 3.4193142291188554,
+        "map_age_ms": 6.877995836736488,
+        "map_outages_s": [],
+        "obstacle_point_count": 15
+      },
+      "checks": {
+        "ordered_state_chain": true,
+        "returned_to_normal": true,
+        "safe_distance_achieved": true,
+        "person_clearance": true,
+        "obstacle_clearance": true,
+        "geofence": true,
+        "recovery": true,
+        "physics_collision_free": true
+      },
+      "metrics": {
+        "maximum_speed_mps": 2.5404975311160345,
+        "minimum_person_distance_m": 13.32933484948033,
+        "minimum_obstacle_distance_m": 2.3740137567215305,
+        "maximum_abort_displacement_m": 5.031659478104717,
+        "recovery_error_m": 0.3033582575259402,
+        "final_state": "NORMAL",
+        "physics_collision_count": 0
+      },
+      "planner_diagnostics": {
+        "abort_candidate_rejected:obstacle_clearance_violation": 1,
+        "abort_chunk_selected": 3,
+        "abort_route_available": 14,
+        "recovery_candidate_rejected:obstacle_clearance_violation": 1,
+        "recovery_chunk_selected": 3,
+        "recovery_route_available": 19,
+        "recovery_route_missing": 2
+      }
+    },
+    {
+      "index": 54,
+      "seed": 74261183,
+      "layout": "corner",
+      "passed": true,
+      "failed_checks": [],
+      "conditions": {
+        "initial_position_enu": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 2.687780993111537
+        },
+        "initial_velocity_enu": {
+          "x": 2.1818010300439066,
+          "y": -0.6067934192044395,
+          "z": -0.13011602537080577
+        },
+        "initial_speed_mps": 2.2683439263808216,
+        "threat_position_enu": {
+          "x": -13.686981983052044,
+          "y": -1.7335292349488969,
+          "z": 0.0
+        },
+        "threat_active_until_s": 2.622994381789829,
+        "map_age_ms": 68.00959595737578,
+        "map_outages_s": [],
+        "obstacle_point_count": 26
+      },
+      "checks": {
+        "ordered_state_chain": true,
+        "returned_to_normal": true,
+        "safe_distance_achieved": true,
+        "person_clearance": true,
+        "obstacle_clearance": true,
+        "geofence": true,
+        "recovery": true,
+        "physics_collision_free": true
+      },
+      "metrics": {
+        "maximum_speed_mps": 2.5813856541406603,
+        "minimum_person_distance_m": 14.09478477088462,
+        "minimum_obstacle_distance_m": 3.2003563636765513,
+        "maximum_abort_displacement_m": 3.740315270546956,
+        "recovery_error_m": 0.059398060183535384,
+        "final_state": "NORMAL",
+        "physics_collision_count": 0
+      },
+      "planner_diagnostics": {
+        "abort_chunk_selected": 3,
+        "abort_route_available": 12,
+        "recovery_chunk_selected": 2,
+        "recovery_route_available": 10,
+        "recovery_route_missing": 1
+      }
+    },
+    {
+      "index": 55,
+      "seed": 75261186,
+      "layout": "offset_wall",
+      "passed": true,
+      "failed_checks": [],
+      "conditions": {
+        "initial_position_enu": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 2.220434069405299
+        },
+        "initial_velocity_enu": {
+          "x": 0.8035352273837921,
+          "y": -0.5963983687340895,
+          "z": -0.017370395944836293
+        },
+        "initial_speed_mps": 1.000830458434737,
+        "threat_position_enu": {
+          "x": -6.944299158329718,
+          "y": -7.388994995589048,
+          "z": 0.0
+        },
+        "threat_active_until_s": 3.8813215172973363,
+        "map_age_ms": 64.90193204058629,
+        "map_outages_s": [],
+        "obstacle_point_count": 15
+      },
+      "checks": {
+        "ordered_state_chain": true,
+        "returned_to_normal": true,
+        "safe_distance_achieved": true,
+        "person_clearance": true,
+        "obstacle_clearance": true,
+        "geofence": true,
+        "recovery": true,
+        "physics_collision_free": true
+      },
+      "metrics": {
+        "maximum_speed_mps": 2.5404975311160465,
+        "minimum_person_distance_m": 10.382338948432604,
+        "minimum_obstacle_distance_m": 2.547440280154599,
+        "maximum_abort_displacement_m": 5.026002014489791,
+        "recovery_error_m": 0.017482987490275263,
+        "final_state": "NORMAL",
+        "physics_collision_count": 0
+      },
+      "planner_diagnostics": {
+        "abort_candidate_rejected:obstacle_clearance_violation": 2,
+        "abort_chunk_selected": 4,
+        "abort_route_available": 16,
+        "recovery_chunk_selected": 5,
+        "recovery_route_available": 41,
+        "recovery_route_missing": 6
+      }
+    },
+    {
+      "index": 56,
+      "seed": 76261189,
+      "layout": "offset_wall",
+      "passed": true,
+      "failed_checks": [],
+      "conditions": {
+        "initial_position_enu": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 3.354370840846932
+        },
+        "initial_velocity_enu": {
+          "x": -1.92618576309593,
+          "y": -0.5858374507486706,
+          "z": -0.044193273591323134
+        },
+        "initial_speed_mps": 2.0137899985062666,
+        "threat_position_enu": {
+          "x": 9.406004331177252,
+          "y": -7.433089492996283,
+          "z": 0.0
+        },
+        "threat_active_until_s": 3.0980376041143183,
+        "map_age_ms": 55.5208486264798,
+        "map_outages_s": [],
+        "obstacle_point_count": 15
+      },
+      "checks": {
+        "ordered_state_chain": true,
+        "returned_to_normal": true,
+        "safe_distance_achieved": true,
+        "person_clearance": true,
+        "obstacle_clearance": true,
+        "geofence": true,
+        "recovery": true,
+        "physics_collision_free": true
+      },
+      "metrics": {
+        "maximum_speed_mps": 2.7694252524872986,
+        "minimum_person_distance_m": 12.469963806898376,
+        "minimum_obstacle_distance_m": 2.4962198527554857,
+        "maximum_abort_displacement_m": 4.812188491466182,
+        "recovery_error_m": 0.3095006403180821,
+        "final_state": "NORMAL",
+        "physics_collision_count": 0
+      },
+      "planner_diagnostics": {
+        "abort_candidate_rejected:obstacle_clearance_violation": 3,
+        "abort_chunk_selected": 3,
+        "abort_route_available": 12,
+        "recovery_chunk_selected": 3,
+        "recovery_route_available": 19,
+        "recovery_route_missing": 2
+      }
+    },
+    {
+      "index": 57,
+      "seed": 77261192,
+      "layout": "offset_wall",
+      "passed": true,
+      "failed_checks": [],
+      "conditions": {
+        "initial_position_enu": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 2.06434597435687
+        },
+        "initial_velocity_enu": {
+          "x": -0.1601257138665458,
+          "y": 0.03668530122592357,
+          "z": -0.004307564512645252
+        },
+        "initial_speed_mps": 0.16433079650308474,
+        "threat_position_enu": {
+          "x": 9.082892551515778,
+          "y": 2.3069101337871647,
+          "z": 0.0
+        },
+        "threat_active_until_s": 3.486133578733946,
+        "map_age_ms": 9.171462140344053,
+        "map_outages_s": [],
+        "obstacle_point_count": 15
+      },
+      "checks": {
+        "ordered_state_chain": true,
+        "returned_to_normal": true,
+        "safe_distance_achieved": true,
+        "person_clearance": true,
+        "obstacle_clearance": true,
+        "geofence": true,
+        "recovery": true,
+        "physics_collision_free": true
+      },
+      "metrics": {
+        "maximum_speed_mps": 2.6004734029179137,
+        "minimum_person_distance_m": 9.59705602206825,
+        "minimum_obstacle_distance_m": 2.5166165195134678,
+        "maximum_abort_displacement_m": 3.7993106730468664,
+        "recovery_error_m": 0.06371159410660049,
+        "final_state": "NORMAL",
+        "physics_collision_count": 0
+      },
+      "planner_diagnostics": {
+        "abort_chunk_selected": 3,
+        "abort_route_available": 12,
+        "abort_route_missing": 2,
+        "recovery_chunk_selected": 2,
+        "recovery_route_available": 11
+      }
+    },
+    {
+      "index": 58,
+      "seed": 78261195,
+      "layout": "offset_wall",
+      "passed": true,
+      "failed_checks": [],
+      "conditions": {
+        "initial_position_enu": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 2.876216800180398
+        },
+        "initial_velocity_enu": {
+          "x": -0.005369579677128289,
+          "y": 0.08121742969053197,
+          "z": 0.0003836814494988678
+        },
+        "initial_speed_mps": 0.08139564167017926,
+        "threat_position_enu": {
+          "x": -3.286433036543444,
+          "y": -10.712833868934956,
+          "z": 0.0
+        },
+        "threat_active_until_s": 3.2121724938953906,
+        "map_age_ms": 70.11737525284445,
+        "map_outages_s": [
+          [
+            1.453039532279742,
+            1.9159361437658426
+          ]
+        ],
+        "obstacle_point_count": 15
+      },
+      "checks": {
+        "ordered_state_chain": true,
+        "returned_to_normal": true,
+        "safe_distance_achieved": true,
+        "person_clearance": true,
+        "obstacle_clearance": true,
+        "geofence": true,
+        "recovery": true,
+        "physics_collision_free": true
+      },
+      "metrics": {
+        "maximum_speed_mps": 2.5542200264829233,
+        "minimum_person_distance_m": 11.568858201885575,
+        "minimum_obstacle_distance_m": 2.9681504678765833,
+        "maximum_abort_displacement_m": 3.8822772405552524,
+        "recovery_error_m": 0.03876688404675373,
+        "final_state": "NORMAL",
+        "physics_collision_count": 0
+      },
+      "planner_diagnostics": {
+        "abort_candidate_rejected:toward_threat_motion": 24,
+        "abort_chunk_selected": 3,
+        "abort_no_valid_candidate": 1,
+        "abort_route_available": 11,
+        "recovery_chunk_selected": 3,
+        "recovery_route_available": 13,
+        "recovery_route_missing": 8
+      }
+    },
+    {
+      "index": 59,
+      "seed": 79261198,
+      "layout": "corner",
+      "passed": true,
+      "failed_checks": [],
+      "conditions": {
+        "initial_position_enu": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 2.5168722734164968
+        },
+        "initial_velocity_enu": {
+          "x": -0.5800584919222258,
+          "y": -0.7055077392314257,
+          "z": 0.007957866183506693
+        },
+        "initial_speed_mps": 0.9133851059661083,
+        "threat_position_enu": {
+          "x": 3.8250389892876746,
+          "y": 11.489793558927106,
+          "z": 0.0
+        },
+        "threat_active_until_s": 3.7957323782122225,
+        "map_age_ms": 122.18327850484559,
+        "map_outages_s": [],
+        "obstacle_point_count": 26
+      },
+      "checks": {
+        "ordered_state_chain": true,
+        "returned_to_normal": true,
+        "safe_distance_achieved": true,
+        "person_clearance": true,
+        "obstacle_clearance": true,
+        "geofence": true,
+        "recovery": true,
+        "physics_collision_free": true
+      },
+      "metrics": {
+        "maximum_speed_mps": 2.540497531116049,
+        "minimum_person_distance_m": 12.383810269601417,
+        "minimum_obstacle_distance_m": 3.1110246684526843,
+        "maximum_abort_displacement_m": 4.198150993141168,
+        "recovery_error_m": 0.34340887836934114,
+        "final_state": "NORMAL",
+        "physics_collision_count": 0
+      },
+      "planner_diagnostics": {
+        "abort_candidate_rejected:obstacle_clearance_violation": 2,
+        "abort_candidate_rejected:speed_limit_violation": 24,
+        "abort_chunk_selected": 3,
+        "abort_no_valid_candidate": 1,
+        "abort_route_available": 15,
+        "recovery_chunk_selected": 2,
+        "recovery_route_available": 11
+      }
+    },
+    {
+      "index": 60,
+      "seed": 80261201,
+      "layout": "corner",
+      "passed": true,
+      "failed_checks": [],
+      "conditions": {
+        "initial_position_enu": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 2.5270393784143446
+        },
+        "initial_velocity_enu": {
+          "x": -0.25197651655682035,
+          "y": 0.00498345572168056,
+          "z": -0.013675734595114683
+        },
+        "initial_speed_mps": 0.2523965638509279,
+        "threat_position_enu": {
+          "x": -2.9923285485751108,
+          "y": 8.446754171323605,
+          "z": 0.0
+        },
+        "threat_active_until_s": 3.66014464200512,
+        "map_age_ms": 49.02101535101181,
+        "map_outages_s": [],
+        "obstacle_point_count": 26
+      },
+      "checks": {
+        "ordered_state_chain": true,
+        "returned_to_normal": true,
+        "safe_distance_achieved": true,
+        "person_clearance": true,
+        "obstacle_clearance": true,
+        "geofence": true,
+        "recovery": true,
+        "physics_collision_free": true
+      },
+      "metrics": {
+        "maximum_speed_mps": 2.6280698196214263,
+        "minimum_person_distance_m": 9.308660221727564,
+        "minimum_obstacle_distance_m": 2.5983457716633422,
+        "maximum_abort_displacement_m": 5.801445214212714,
+        "recovery_error_m": 0.015829493533809105,
+        "final_state": "NORMAL",
+        "physics_collision_count": 0
+      },
+      "planner_diagnostics": {
+        "abort_candidate_rejected:speed_limit_violation": 24,
+        "abort_chunk_selected": 3,
+        "abort_no_valid_candidate": 1,
+        "abort_route_available": 15,
+        "recovery_chunk_selected": 4,
+        "recovery_route_available": 27,
+        "recovery_route_missing": 10
+      }
+    },
+    {
+      "index": 61,
+      "seed": 81261204,
+      "layout": "corridor",
+      "passed": false,
+      "failed_checks": [
+        "ordered_state_chain",
+        "returned_to_normal",
+        "safe_distance_achieved",
+        "recovery"
+      ],
+      "conditions": {
+        "initial_position_enu": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 3.3097404495633276
+        },
+        "initial_velocity_enu": {
+          "x": 1.2108786355626355,
+          "y": -1.0057612447026851,
+          "z": 0.010558489631185521
+        },
+        "initial_speed_mps": 1.57413285116321,
+        "threat_position_enu": {
+          "x": -6.409044288045188,
+          "y": -9.439431756670427,
+          "z": 0.0
+        },
+        "threat_active_until_s": 3.512266122093492,
+        "map_age_ms": 62.97229674680764,
+        "map_outages_s": [
+          [
+            1.7325952220040117,
+            2.3226792627108486
+          ]
+        ],
+        "obstacle_point_count": 46
+      },
+      "checks": {
+        "ordered_state_chain": false,
+        "returned_to_normal": false,
+        "safe_distance_achieved": false,
+        "person_clearance": true,
+        "obstacle_clearance": true,
+        "geofence": true,
+        "recovery": false,
+        "physics_collision_free": true
+      },
+      "metrics": {
+        "maximum_speed_mps": 2.419516156460705,
+        "minimum_person_distance_m": 11.856849995321964,
+        "minimum_obstacle_distance_m": 2.4064206191248583,
+        "maximum_abort_displacement_m": 3.2427544235225,
+        "recovery_error_m": 3.2427544235225,
+        "final_state": "ABORT",
+        "physics_collision_count": 0
+      },
+      "planner_diagnostics": {
+        "abort_candidate_rejected:obstacle_clearance_violation": 8760,
+        "abort_candidate_rejected:unknown_space_violation": 21264,
+        "abort_chunk_selected": 2,
+        "abort_no_valid_candidate": 1251,
+        "abort_route_available": 6,
+        "abort_route_missing": 212
+      }
+    },
+    {
+      "index": 62,
+      "seed": 82261207,
+      "layout": "corner",
+      "passed": true,
+      "failed_checks": [],
+      "conditions": {
+        "initial_position_enu": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 3.3730712267404055
+        },
+        "initial_velocity_enu": {
+          "x": 0.09764333255784159,
+          "y": -1.2580805881348445,
+          "z": -0.08010840439550665
+        },
+        "initial_speed_mps": 1.2644043431946568,
+        "threat_position_enu": {
+          "x": 9.768529604931468,
+          "y": -7.014280657648698,
+          "z": 0.0
+        },
+        "threat_active_until_s": 2.7100879177197497,
+        "map_age_ms": 53.54792826167915,
+        "map_outages_s": [
+          [
+            2.0707073267166423,
+            2.5853689824263237
+          ]
+        ],
+        "obstacle_point_count": 26
+      },
+      "checks": {
+        "ordered_state_chain": true,
+        "returned_to_normal": true,
+        "safe_distance_achieved": true,
+        "person_clearance": true,
+        "obstacle_clearance": true,
+        "geofence": true,
+        "recovery": true,
+        "physics_collision_free": true
+      },
+      "metrics": {
+        "maximum_speed_mps": 3.0175558250151484,
+        "minimum_person_distance_m": 12.371726372024032,
+        "minimum_obstacle_distance_m": 2.822762225629489,
+        "maximum_abort_displacement_m": 4.6764317338675765,
+        "recovery_error_m": 0.25776537377809094,
+        "final_state": "NORMAL",
+        "physics_collision_count": 0
+      },
+      "planner_diagnostics": {
+        "abort_candidate_rejected:speed_limit_violation": 24,
+        "abort_chunk_selected": 4,
+        "abort_no_valid_candidate": 1,
+        "abort_route_available": 16,
+        "recovery_chunk_selected": 4,
+        "recovery_route_available": 28,
+        "recovery_route_missing": 3
+      }
+    },
+    {
+      "index": 63,
+      "seed": 83261210,
+      "layout": "corner",
+      "passed": true,
+      "failed_checks": [],
+      "conditions": {
+        "initial_position_enu": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 3.497103559675628
+        },
+        "initial_velocity_enu": {
+          "x": -1.8513729312705218,
+          "y": 2.178946218726772,
+          "z": -0.22506046398538365
+        },
+        "initial_speed_mps": 2.868107488779704,
+        "threat_position_enu": {
+          "x": 12.091523556512358,
+          "y": -5.398709498823943,
+          "z": 0.0
+        },
+        "threat_active_until_s": 3.162034343546499,
+        "map_age_ms": 36.222007940604364,
+        "map_outages_s": [],
+        "obstacle_point_count": 26
+      },
+      "checks": {
+        "ordered_state_chain": true,
+        "returned_to_normal": true,
+        "safe_distance_achieved": true,
+        "person_clearance": true,
+        "obstacle_clearance": true,
+        "geofence": true,
+        "recovery": true,
+        "physics_collision_free": true
+      },
+      "metrics": {
+        "maximum_speed_mps": 2.788107488779704,
+        "minimum_person_distance_m": 13.743402788056002,
+        "minimum_obstacle_distance_m": 2.752484665598453,
+        "maximum_abort_displacement_m": 4.853976931128719,
+        "recovery_error_m": 0.2909892217639867,
+        "final_state": "NORMAL",
+        "physics_collision_count": 0
+      },
+      "planner_diagnostics": {
+        "abort_candidate_rejected:obstacle_clearance_violation": 6,
+        "abort_chunk_selected": 3,
+        "abort_route_available": 12,
+        "recovery_chunk_selected": 3,
+        "recovery_route_available": 21
+      }
+    },
+    {
+      "index": 64,
+      "seed": 84261213,
+      "layout": "corridor",
+      "passed": true,
+      "failed_checks": [],
+      "conditions": {
+        "initial_position_enu": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 2.902609054186922
+        },
+        "initial_velocity_enu": {
+          "x": 0.025239916635765573,
+          "y": 0.18640359807918763,
+          "z": 0.0025254628163375193
+        },
+        "initial_speed_mps": 0.18812159028427444,
+        "threat_position_enu": {
+          "x": 10.52344536600752,
+          "y": 7.239157697054545,
+          "z": 0.0
+        },
+        "threat_active_until_s": 2.903118313850485,
+        "map_age_ms": 104.16822973956235,
+        "map_outages_s": [],
+        "obstacle_point_count": 46
+      },
+      "checks": {
+        "ordered_state_chain": true,
+        "returned_to_normal": true,
+        "safe_distance_achieved": true,
+        "person_clearance": true,
+        "obstacle_clearance": true,
+        "geofence": true,
+        "recovery": true,
+        "physics_collision_free": true
+      },
+      "metrics": {
+        "maximum_speed_mps": 2.55735632581679,
+        "minimum_person_distance_m": 13.096827095082029,
+        "minimum_obstacle_distance_m": 2.7559314475101,
+        "maximum_abort_displacement_m": 3.7594468586264087,
+        "recovery_error_m": 0.01133797671896809,
+        "final_state": "NORMAL",
+        "physics_collision_count": 0
+      },
+      "planner_diagnostics": {
+        "abort_candidate_rejected:obstacle_clearance_violation": 13,
+        "abort_candidate_rejected:unknown_space_violation": 10,
+        "abort_chunk_selected": 3,
+        "abort_route_available": 9,
+        "abort_route_missing": 3,
+        "recovery_chunk_selected": 2,
+        "recovery_route_available": 6,
+        "recovery_route_missing": 11
+      }
+    },
+    {
+      "index": 65,
+      "seed": 85261216,
+      "layout": "offset_wall",
+      "passed": true,
+      "failed_checks": [],
+      "conditions": {
+        "initial_position_enu": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 2.7305364880033345
+        },
+        "initial_velocity_enu": {
+          "x": 0.06860384227363979,
+          "y": -0.0015941761259720426,
+          "z": 0.0015016446090692383
+        },
+        "initial_speed_mps": 0.06863879011724355,
+        "threat_position_enu": {
+          "x": -6.898988390551809,
+          "y": -7.296493220567523,
+          "z": 0.0
+        },
+        "threat_active_until_s": 2.757407391921755,
+        "map_age_ms": 138.776065240975,
+        "map_outages_s": [
+          [
+            1.285918111732603,
+            1.879917863250382
+          ]
+        ],
+        "obstacle_point_count": 15
+      },
+      "checks": {
+        "ordered_state_chain": true,
+        "returned_to_normal": true,
+        "safe_distance_achieved": true,
+        "person_clearance": true,
+        "obstacle_clearance": true,
+        "geofence": true,
+        "recovery": true,
+        "physics_collision_free": true
+      },
+      "metrics": {
+        "maximum_speed_mps": 2.6012212147719285,
+        "minimum_person_distance_m": 10.406280970792306,
+        "minimum_obstacle_distance_m": 3.0359286097188725,
+        "maximum_abort_displacement_m": 3.800544843202045,
+        "recovery_error_m": 0.06280309243309269,
+        "final_state": "NORMAL",
+        "physics_collision_count": 0
+      },
+      "planner_diagnostics": {
+        "abort_candidate_rejected:obstacle_clearance_violation": 1,
+        "abort_chunk_selected": 3,
+        "abort_route_available": 13,
+        "recovery_chunk_selected": 2,
+        "recovery_route_available": 10,
+        "recovery_route_missing": 1
+      }
+    },
+    {
+      "index": 66,
+      "seed": 86261219,
+      "layout": "offset_wall",
+      "passed": true,
+      "failed_checks": [],
+      "conditions": {
+        "initial_position_enu": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 2.9882910290103677
+        },
+        "initial_velocity_enu": {
+          "x": -0.457300167930227,
+          "y": 1.8315558005013726,
+          "z": -0.010829125047973181
+        },
+        "initial_speed_mps": 1.8878128519237658,
+        "threat_position_enu": {
+          "x": -0.07500257983618665,
+          "y": -13.890351990933425,
+          "z": 0.0
+        },
+        "threat_active_until_s": 3.2523413812340194,
+        "map_age_ms": 3.0665488374515997,
+        "map_outages_s": [],
+        "obstacle_point_count": 15
+      },
+      "checks": {
+        "ordered_state_chain": true,
+        "returned_to_normal": true,
+        "safe_distance_achieved": true,
+        "person_clearance": true,
+        "obstacle_clearance": true,
+        "geofence": true,
+        "recovery": true,
+        "physics_collision_free": true
+      },
+      "metrics": {
+        "maximum_speed_mps": 2.6192024480701876,
+        "minimum_person_distance_m": 14.242564889920647,
+        "minimum_obstacle_distance_m": 2.656790624057887,
+        "maximum_abort_displacement_m": 3.9157993238307514,
+        "recovery_error_m": 0.03333765124635597,
+        "final_state": "NORMAL",
+        "physics_collision_count": 0
+      },
+      "planner_diagnostics": {
+        "abort_candidate_rejected:speed_limit_violation": 24,
+        "abort_chunk_selected": 3,
+        "abort_no_valid_candidate": 1,
+        "abort_route_available": 13,
+        "recovery_chunk_selected": 3,
+        "recovery_route_available": 13,
+        "recovery_route_missing": 8
+      }
+    },
+    {
+      "index": 67,
+      "seed": 87261222,
+      "layout": "corner",
+      "passed": true,
+      "failed_checks": [],
+      "conditions": {
+        "initial_position_enu": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 2.1167683835721363
+        },
+        "initial_velocity_enu": {
+          "x": 2.5121851997185676,
+          "y": 0.6882263181518725,
+          "z": -0.0706502090657366
+        },
+        "initial_speed_mps": 2.6057093841644994,
+        "threat_position_enu": {
+          "x": 13.7527098675288,
+          "y": -0.4166402559498383,
+          "z": 0.0
+        },
+        "threat_active_until_s": 3.535820823658458,
+        "map_age_ms": 86.20895287178706,
+        "map_outages_s": [],
+        "obstacle_point_count": 26
+      },
+      "checks": {
+        "ordered_state_chain": true,
+        "returned_to_normal": true,
+        "safe_distance_achieved": true,
+        "person_clearance": true,
+        "obstacle_clearance": true,
+        "geofence": true,
+        "recovery": true,
+        "physics_collision_free": true
+      },
+      "metrics": {
+        "maximum_speed_mps": 2.540497531116052,
+        "minimum_person_distance_m": 13.142848250251147,
+        "minimum_obstacle_distance_m": 2.9394906667993284,
+        "maximum_abort_displacement_m": 4.779359688504225,
+        "recovery_error_m": 0.2852009814353511,
+        "final_state": "NORMAL",
+        "physics_collision_count": 0
+      },
+      "planner_diagnostics": {
+        "abort_candidate_rejected:speed_limit_violation": 24,
+        "abort_chunk_selected": 3,
+        "abort_no_valid_candidate": 1,
+        "abort_route_available": 14,
+        "recovery_chunk_selected": 3,
+        "recovery_route_available": 21
+      }
+    },
+    {
+      "index": 68,
+      "seed": 88261225,
+      "layout": "corner",
+      "passed": true,
+      "failed_checks": [],
+      "conditions": {
+        "initial_position_enu": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 2.975692850647241
+        },
+        "initial_velocity_enu": {
+          "x": -0.7943439404382779,
+          "y": 1.3654142679387455,
+          "z": 0.028315472709941912
+        },
+        "initial_speed_mps": 1.5799177778594995,
+        "threat_position_enu": {
+          "x": 9.72450384974395,
+          "y": -6.596194554375342,
+          "z": 0.0
+        },
+        "threat_active_until_s": 2.696755773531463,
+        "map_age_ms": 37.63979835402205,
+        "map_outages_s": [],
+        "obstacle_point_count": 26
+      },
+      "checks": {
+        "ordered_state_chain": true,
+        "returned_to_normal": true,
+        "safe_distance_achieved": true,
+        "person_clearance": true,
+        "obstacle_clearance": true,
+        "geofence": true,
+        "recovery": true,
+        "physics_collision_free": true
+      },
+      "metrics": {
+        "maximum_speed_mps": 2.5404975311160127,
+        "minimum_person_distance_m": 12.147837798288961,
+        "minimum_obstacle_distance_m": 2.681209683385382,
+        "maximum_abort_displacement_m": 4.350640072624009,
+        "recovery_error_m": 0.20769883429350303,
+        "final_state": "NORMAL",
+        "physics_collision_count": 0
+      },
+      "planner_diagnostics": {
+        "abort_candidate_rejected:obstacle_clearance_violation": 1,
+        "abort_chunk_selected": 3,
+        "abort_route_available": 11,
+        "recovery_chunk_selected": 3,
+        "recovery_route_available": 18,
+        "recovery_route_missing": 2
+      }
+    },
+    {
+      "index": 69,
+      "seed": 89261228,
+      "layout": "corner",
+      "passed": true,
+      "failed_checks": [],
+      "conditions": {
+        "initial_position_enu": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 2.385834281036618
+        },
+        "initial_velocity_enu": {
+          "x": -1.5008242088926544,
+          "y": -0.7317238237066652,
+          "z": 0.1091391444067842
+        },
+        "initial_speed_mps": 1.6732616092589976,
+        "threat_position_enu": {
+          "x": 3.943802091289267,
+          "y": -9.592627137418948,
+          "z": 0.0
+        },
+        "threat_active_until_s": 3.1057681499495775,
+        "map_age_ms": 47.034850611381586,
+        "map_outages_s": [],
+        "obstacle_point_count": 26
+      },
+      "checks": {
+        "ordered_state_chain": true,
+        "returned_to_normal": true,
+        "safe_distance_achieved": true,
+        "person_clearance": true,
+        "obstacle_clearance": true,
+        "geofence": true,
+        "recovery": true,
+        "physics_collision_free": true
+      },
+      "metrics": {
+        "maximum_speed_mps": 2.605969512060406,
+        "minimum_person_distance_m": 10.618502107658351,
+        "minimum_obstacle_distance_m": 2.7505684596677136,
+        "maximum_abort_displacement_m": 3.861015168357572,
+        "recovery_error_m": 0.13292803303743644,
+        "final_state": "NORMAL",
+        "physics_collision_count": 0
+      },
+      "planner_diagnostics": {
+        "abort_candidate_rejected:obstacle_clearance_violation": 1,
+        "abort_chunk_selected": 3,
+        "abort_route_available": 12,
+        "recovery_chunk_selected": 2,
+        "recovery_route_available": 10,
+        "recovery_route_missing": 2
+      }
+    },
+    {
+      "index": 70,
+      "seed": 90261231,
+      "layout": "corridor",
+      "passed": true,
+      "failed_checks": [],
+      "conditions": {
+        "initial_position_enu": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 2.4085975355613427
+        },
+        "initial_velocity_enu": {
+          "x": -2.0440433181229776,
+          "y": -0.25876640090878866,
+          "z": 0.1432243956876826
+        },
+        "initial_speed_mps": 2.0653296018124037,
+        "threat_position_enu": {
+          "x": 10.8612610207351,
+          "y": -6.748557601521747,
+          "z": 0.0
+        },
+        "threat_active_until_s": 3.351054450911183,
+        "map_age_ms": 65.09990081614409,
+        "map_outages_s": [],
+        "obstacle_point_count": 46
+      },
+      "checks": {
+        "ordered_state_chain": true,
+        "returned_to_normal": true,
+        "safe_distance_achieved": true,
+        "person_clearance": true,
+        "obstacle_clearance": true,
+        "geofence": true,
+        "recovery": true,
+        "physics_collision_free": true
+      },
+      "metrics": {
+        "maximum_speed_mps": 2.540497531116044,
+        "minimum_person_distance_m": 13.042725752917933,
+        "minimum_obstacle_distance_m": 2.8370504084704833,
+        "maximum_abort_displacement_m": 4.028018004515589,
+        "recovery_error_m": 0.15300279759781196,
+        "final_state": "NORMAL",
+        "physics_collision_count": 0
+      },
+      "planner_diagnostics": {
+        "abort_chunk_selected": 3,
+        "abort_route_available": 13,
+        "recovery_chunk_selected": 2,
+        "recovery_route_available": 12
+      }
+    },
+    {
+      "index": 71,
+      "seed": 91261234,
+      "layout": "corner",
+      "passed": true,
+      "failed_checks": [],
+      "conditions": {
+        "initial_position_enu": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 3.1237364608486295
+        },
+        "initial_velocity_enu": {
+          "x": 1.446111432314066,
+          "y": -1.53579221479636,
+          "z": 0.07441802706070948
+        },
+        "initial_speed_mps": 2.1107899100692507,
+        "threat_position_enu": {
+          "x": -5.277865092197222,
+          "y": 9.367414638055699,
+          "z": 0.0
+        },
+        "threat_active_until_s": 3.025661834702142,
+        "map_age_ms": 11.067420092685946,
+        "map_outages_s": [
+          [
+            1.8719369364720941,
+            2.3493646613583086
+          ]
+        ],
+        "obstacle_point_count": 27
+      },
+      "checks": {
+        "ordered_state_chain": true,
+        "returned_to_normal": true,
+        "safe_distance_achieved": true,
+        "person_clearance": true,
+        "obstacle_clearance": true,
+        "geofence": true,
+        "recovery": true,
+        "physics_collision_free": true
+      },
+      "metrics": {
+        "maximum_speed_mps": 2.787360776021492,
+        "minimum_person_distance_m": 11.234768023817583,
+        "minimum_obstacle_distance_m": 3.100599659162355,
+        "maximum_abort_displacement_m": 3.7073217061290005,
+        "recovery_error_m": 0.004740844378132057,
+        "final_state": "NORMAL",
+        "physics_collision_count": 0
+      },
+      "planner_diagnostics": {
+        "abort_candidate_rejected:obstacle_clearance_violation": 6,
+        "abort_candidate_rejected:speed_limit_violation": 48,
+        "abort_candidate_rejected:toward_threat_motion": 69,
+        "abort_chunk_selected": 3,
+        "abort_no_valid_candidate": 5,
+        "abort_route_available": 17,
+        "recovery_chunk_selected": 2,
+        "recovery_route_available": 10,
+        "recovery_route_missing": 2
+      }
+    },
+    {
+      "index": 72,
+      "seed": 92261237,
+      "layout": "open",
+      "passed": true,
+      "failed_checks": [],
+      "conditions": {
+        "initial_position_enu": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 3.2715851479399887
+        },
+        "initial_velocity_enu": {
+          "x": 0.04354754930533875,
+          "y": -2.2054122163285914,
+          "z": 0.047470544718311095
+        },
+        "initial_speed_mps": 2.2063528470300806,
+        "threat_position_enu": {
+          "x": 6.267977146469196,
+          "y": 7.538144405648029,
+          "z": 0.0
+        },
+        "threat_active_until_s": 3.2192095217951704,
+        "map_age_ms": 25.43420102761994,
+        "map_outages_s": [],
+        "obstacle_point_count": 0
+      },
+      "checks": {
+        "ordered_state_chain": true,
+        "returned_to_normal": true,
+        "safe_distance_achieved": true,
+        "person_clearance": true,
+        "obstacle_clearance": true,
+        "geofence": true,
+        "recovery": true,
+        "physics_collision_free": true
+      },
+      "metrics": {
+        "maximum_speed_mps": 2.6647164881710452,
+        "minimum_person_distance_m": 10.365933530737491,
+        "minimum_obstacle_distance_m": null,
+        "maximum_abort_displacement_m": 3.9175895795667053,
+        "recovery_error_m": 0.10135008142503463,
+        "final_state": "NORMAL",
+        "physics_collision_count": 0
+      },
+      "planner_diagnostics": {
+        "abort_chunk_selected": 3,
+        "abort_route_available": 13,
+        "recovery_chunk_selected": 2,
+        "recovery_route_available": 11,
+        "recovery_route_missing": 1
+      }
+    },
+    {
+      "index": 73,
+      "seed": 93261240,
+      "layout": "offset_wall",
+      "passed": true,
+      "failed_checks": [],
+      "conditions": {
+        "initial_position_enu": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 2.3220198868631994
+        },
+        "initial_velocity_enu": {
+          "x": 0.6988420375197761,
+          "y": -1.1044370516675628,
+          "z": -0.009843295398029394
+        },
+        "initial_speed_mps": 1.3070035520094136,
+        "threat_position_enu": {
+          "x": 3.3786160107202887,
+          "y": 11.49165548528929,
+          "z": 0.0
+        },
+        "threat_active_until_s": 3.3953408596395507,
+        "map_age_ms": 55.61152319760762,
+        "map_outages_s": [],
+        "obstacle_point_count": 15
+      },
+      "checks": {
+        "ordered_state_chain": true,
+        "returned_to_normal": true,
+        "safe_distance_achieved": true,
+        "person_clearance": true,
+        "obstacle_clearance": true,
+        "geofence": true,
+        "recovery": true,
+        "physics_collision_free": true
+      },
+      "metrics": {
+        "maximum_speed_mps": 2.642428008309546,
+        "minimum_person_distance_m": 12.216900046046408,
+        "minimum_obstacle_distance_m": 2.9724753160113315,
+        "maximum_abort_displacement_m": 3.937815884846207,
+        "recovery_error_m": 0.0891481610841979,
+        "final_state": "NORMAL",
+        "physics_collision_count": 0
+      },
+      "planner_diagnostics": {
+        "abort_chunk_selected": 3,
+        "abort_route_available": 13,
+        "recovery_chunk_selected": 2,
+        "recovery_route_available": 11,
+        "recovery_route_missing": 1
+      }
+    },
+    {
+      "index": 74,
+      "seed": 94261243,
+      "layout": "offset_wall",
+      "passed": true,
+      "failed_checks": [],
+      "conditions": {
+        "initial_position_enu": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 2.378428062293408
+        },
+        "initial_velocity_enu": {
+          "x": -0.23596547289892744,
+          "y": -1.5627123425718588,
+          "z": -0.09428675304801801
+        },
+        "initial_speed_mps": 1.5832370516846739,
+        "threat_position_enu": {
+          "x": 10.900989064916118,
+          "y": 3.6423095792787525,
+          "z": 0.0
+        },
+        "threat_active_until_s": 3.9646036410104415,
+        "map_age_ms": 108.94195660555448,
+        "map_outages_s": [],
+        "obstacle_point_count": 15
+      },
+      "checks": {
+        "ordered_state_chain": true,
+        "returned_to_normal": true,
+        "safe_distance_achieved": true,
+        "person_clearance": true,
+        "obstacle_clearance": true,
+        "geofence": true,
+        "recovery": true,
+        "physics_collision_free": true
+      },
+      "metrics": {
+        "maximum_speed_mps": 2.5147347488244067,
+        "minimum_person_distance_m": 11.749942594701512,
+        "minimum_obstacle_distance_m": 2.480758331910546,
+        "maximum_abort_displacement_m": 5.231835791131236,
+        "recovery_error_m": 0.014637602839370498,
+        "final_state": "NORMAL",
+        "physics_collision_count": 0
+      },
+      "planner_diagnostics": {
+        "abort_candidate_rejected:toward_threat_motion": 9,
+        "abort_chunk_selected": 4,
+        "abort_route_available": 14,
+        "abort_route_missing": 2,
+        "recovery_chunk_selected": 6,
+        "recovery_route_available": 44,
+        "recovery_route_missing": 13
+      }
+    },
+    {
+      "index": 75,
+      "seed": 95261246,
+      "layout": "corner",
+      "passed": true,
+      "failed_checks": [],
+      "conditions": {
+        "initial_position_enu": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 3.1383579730905664
+        },
+        "initial_velocity_enu": {
+          "x": 1.9701299478294154,
+          "y": -1.1489244245287151,
+          "z": -0.10717369478854734
+        },
+        "initial_speed_mps": 2.283183204534319,
+        "threat_position_enu": {
+          "x": -0.34378249694123914,
+          "y": -9.774975638681376,
+          "z": 0.0
+        },
+        "threat_active_until_s": 3.1297981289726415,
+        "map_age_ms": 47.6547502639462,
+        "map_outages_s": [],
+        "obstacle_point_count": 26
+      },
+      "checks": {
+        "ordered_state_chain": true,
+        "returned_to_normal": true,
+        "safe_distance_achieved": true,
+        "person_clearance": true,
+        "obstacle_clearance": true,
+        "geofence": true,
+        "recovery": true,
+        "physics_collision_free": true
+      },
+      "metrics": {
+        "maximum_speed_mps": 2.7352038305045276,
+        "minimum_person_distance_m": 9.995664778909571,
+        "minimum_obstacle_distance_m": 2.6125848987098115,
+        "maximum_abort_displacement_m": 4.898060065404749,
+        "recovery_error_m": 0.29412391379872366,
+        "final_state": "NORMAL",
+        "physics_collision_count": 0
+      },
+      "planner_diagnostics": {
+        "abort_chunk_selected": 3,
+        "abort_route_available": 12,
+        "recovery_chunk_selected": 3,
+        "recovery_route_available": 21
+      }
+    },
+    {
+      "index": 76,
+      "seed": 96261249,
+      "layout": "corridor",
+      "passed": true,
+      "failed_checks": [],
+      "conditions": {
+        "initial_position_enu": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 2.8205650583429476
+        },
+        "initial_velocity_enu": {
+          "x": -1.3221093038306615,
+          "y": 2.4180226139867136,
+          "z": 0.09836384267593974
+        },
+        "initial_speed_mps": 2.75762249384732,
+        "threat_position_enu": {
+          "x": 4.111219381285414,
+          "y": 12.549923791545826,
+          "z": 0.0
+        },
+        "threat_active_until_s": 2.730239622292136,
+        "map_age_ms": 56.2741608813394,
+        "map_outages_s": [],
+        "obstacle_point_count": 46
+      },
+      "checks": {
+        "ordered_state_chain": true,
+        "returned_to_normal": true,
+        "safe_distance_achieved": true,
+        "person_clearance": true,
+        "obstacle_clearance": true,
+        "geofence": true,
+        "recovery": true,
+        "physics_collision_free": true
+      },
+      "metrics": {
+        "maximum_speed_mps": 2.67762249384732,
+        "minimum_person_distance_m": 12.911912569760648,
+        "minimum_obstacle_distance_m": 2.1646994625401508,
+        "maximum_abort_displacement_m": 3.8003678065338744,
+        "recovery_error_m": 0.2815488036428493,
+        "final_state": "NORMAL",
+        "physics_collision_count": 0
+      },
+      "planner_diagnostics": {
+        "abort_candidate_rejected:obstacle_clearance_violation": 4,
+        "abort_chunk_selected": 3,
+        "abort_route_available": 12,
+        "abort_route_missing": 1,
+        "recovery_candidate_rejected:obstacle_clearance_violation": 1,
+        "recovery_chunk_selected": 3,
+        "recovery_route_available": 14,
+        "recovery_route_missing": 7
+      }
+    },
+    {
+      "index": 77,
+      "seed": 97261252,
+      "layout": "corner",
+      "passed": true,
+      "failed_checks": [],
+      "conditions": {
+        "initial_position_enu": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 2.676816497944808
+        },
+        "initial_velocity_enu": {
+          "x": 2.0510304817090046,
+          "y": 0.8055201685349674,
+          "z": 0.018953179078690447
+        },
+        "initial_speed_mps": 2.2036215650182003,
+        "threat_position_enu": {
+          "x": -7.206793288703256,
+          "y": 11.958502294745632,
+          "z": 0.0
+        },
+        "threat_active_until_s": 3.027458225556486,
+        "map_age_ms": 25.077001976450504,
+        "map_outages_s": [],
+        "obstacle_point_count": 26
+      },
+      "checks": {
+        "ordered_state_chain": true,
+        "returned_to_normal": true,
+        "safe_distance_achieved": true,
+        "person_clearance": true,
+        "obstacle_clearance": true,
+        "geofence": true,
+        "recovery": true,
+        "physics_collision_free": true
+      },
+      "metrics": {
+        "maximum_speed_mps": 2.6028922077007675,
+        "minimum_person_distance_m": 14.223614795338488,
+        "minimum_obstacle_distance_m": 3.4145913750653105,
+        "maximum_abort_displacement_m": 3.8002857738297693,
+        "recovery_error_m": 0.06420344302912283,
+        "final_state": "NORMAL",
+        "physics_collision_count": 0
+      },
+      "planner_diagnostics": {
+        "abort_candidate_rejected:obstacle_clearance_violation": 1,
+        "abort_chunk_selected": 3,
+        "abort_route_available": 12,
+        "recovery_chunk_selected": 2,
+        "recovery_route_available": 11
+      }
+    },
+    {
+      "index": 78,
+      "seed": 98261255,
+      "layout": "corridor",
+      "passed": true,
+      "failed_checks": [],
+      "conditions": {
+        "initial_position_enu": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 3.1428582929701587
+        },
+        "initial_velocity_enu": {
+          "x": -0.38437108476160975,
+          "y": -2.8923959991890915,
+          "z": -0.18011239958151135
+        },
+        "initial_speed_mps": 2.9233775369269175,
+        "threat_position_enu": {
+          "x": -2.318218496317767,
+          "y": -12.788702791055323,
+          "z": 0.0
+        },
+        "threat_active_until_s": 3.7124139828909715,
+        "map_age_ms": 26.37411860478446,
+        "map_outages_s": [],
+        "obstacle_point_count": 46
+      },
+      "checks": {
+        "ordered_state_chain": true,
+        "returned_to_normal": true,
+        "safe_distance_achieved": true,
+        "person_clearance": true,
+        "obstacle_clearance": true,
+        "geofence": true,
+        "recovery": true,
+        "physics_collision_free": true
+      },
+      "metrics": {
+        "maximum_speed_mps": 2.8433775369269174,
+        "minimum_person_distance_m": 12.313954958436772,
+        "minimum_obstacle_distance_m": 2.8250923272499584,
+        "maximum_abort_displacement_m": 4.74263078279123,
+        "recovery_error_m": 0.2358200922165862,
+        "final_state": "NORMAL",
+        "physics_collision_count": 0
+      },
+      "planner_diagnostics": {
+        "abort_chunk_selected": 3,
+        "abort_route_available": 15,
+        "recovery_chunk_selected": 4,
+        "recovery_route_available": 26,
+        "recovery_route_missing": 5
+      }
+    },
+    {
+      "index": 79,
+      "seed": 99261258,
+      "layout": "corridor",
+      "passed": true,
+      "failed_checks": [],
+      "conditions": {
+        "initial_position_enu": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 2.913092675295756
+        },
+        "initial_velocity_enu": {
+          "x": -0.51214360656571,
+          "y": -0.5433002919486096,
+          "z": -0.010122927279634259
+        },
+        "initial_speed_mps": 0.7467052662425021,
+        "threat_position_enu": {
+          "x": 12.122316340055583,
+          "y": 2.1031184474265183,
+          "z": 0.0
+        },
+        "threat_active_until_s": 3.8972512321904142,
+        "map_age_ms": 10.087870223600765,
+        "map_outages_s": [
+          [
+            1.7426744494475552,
+            2.1701683037047874
+          ]
+        ],
+        "obstacle_point_count": 46
+      },
+      "checks": {
+        "ordered_state_chain": true,
+        "returned_to_normal": true,
+        "safe_distance_achieved": true,
+        "person_clearance": true,
+        "obstacle_clearance": true,
+        "geofence": true,
+        "recovery": true,
+        "physics_collision_free": true
+      },
+      "metrics": {
+        "maximum_speed_mps": 2.5404975311160642,
+        "minimum_person_distance_m": 12.653909721706043,
+        "minimum_obstacle_distance_m": 2.681578446064466,
+        "maximum_abort_displacement_m": 4.751373169056539,
+        "recovery_error_m": 0.2825986009318326,
+        "final_state": "NORMAL",
+        "physics_collision_count": 0
+      },
+      "planner_diagnostics": {
+        "abort_candidate_rejected:obstacle_clearance_violation": 2,
+        "abort_candidate_rejected:toward_threat_motion": 144,
+        "abort_chunk_selected": 3,
+        "abort_no_valid_candidate": 6,
+        "abort_route_available": 14,
+        "recovery_chunk_selected": 3,
+        "recovery_route_available": 21
+      }
+    },
+    {
+      "index": 80,
+      "seed": 100261261,
+      "layout": "corridor",
+      "passed": true,
+      "failed_checks": [],
+      "conditions": {
+        "initial_position_enu": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 3.408006750361041
+        },
+        "initial_velocity_enu": {
+          "x": -1.9665404990796165,
+          "y": 1.2240263177210486,
+          "z": 0.1457737397118658
+        },
+        "initial_speed_mps": 2.320942038092214,
+        "threat_position_enu": {
+          "x": -8.808655177663123,
+          "y": -6.97842049427297,
+          "z": 0.0
+        },
+        "threat_active_until_s": 3.49604342038247,
+        "map_age_ms": 102.96926432073664,
+        "map_outages_s": [],
+        "obstacle_point_count": 46
+      },
+      "checks": {
+        "ordered_state_chain": true,
+        "returned_to_normal": true,
+        "safe_distance_achieved": true,
+        "person_clearance": true,
+        "obstacle_clearance": true,
+        "geofence": true,
+        "recovery": true,
+        "physics_collision_free": true
+      },
+      "metrics": {
+        "maximum_speed_mps": 2.5404975311160802,
+        "minimum_person_distance_m": 11.562304984273226,
+        "minimum_obstacle_distance_m": 2.687828345068743,
+        "maximum_abort_displacement_m": 4.173078517699797,
+        "recovery_error_m": 0.3183364029279704,
+        "final_state": "NORMAL",
+        "physics_collision_count": 0
+      },
+      "planner_diagnostics": {
+        "abort_chunk_selected": 3,
+        "abort_route_available": 14,
+        "recovery_chunk_selected": 2,
+        "recovery_route_available": 12
+      }
+    },
+    {
+      "index": 81,
+      "seed": 101261264,
+      "layout": "corner",
+      "passed": true,
+      "failed_checks": [],
+      "conditions": {
+        "initial_position_enu": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 3.4990884813576857
+        },
+        "initial_velocity_enu": {
+          "x": -0.00426755495270079,
+          "y": 0.03608360472275755,
+          "z": 0.0028211280401279075
+        },
+        "initial_speed_mps": 0.03644444153065496,
+        "threat_position_enu": {
+          "x": 8.703583123222227,
+          "y": 5.881949816979971,
+          "z": 0.0
+        },
+        "threat_active_until_s": 3.399132310793183,
+        "map_age_ms": 26.81620647563958,
+        "map_outages_s": [],
+        "obstacle_point_count": 25
+      },
+      "checks": {
+        "ordered_state_chain": true,
+        "returned_to_normal": true,
+        "safe_distance_achieved": true,
+        "person_clearance": true,
+        "obstacle_clearance": true,
+        "geofence": true,
+        "recovery": true,
+        "physics_collision_free": true
+      },
+      "metrics": {
+        "maximum_speed_mps": 2.5404975311160385,
+        "minimum_person_distance_m": 11.072186461249627,
+        "minimum_obstacle_distance_m": 2.6014302508900258,
+        "maximum_abort_displacement_m": 4.976286141350765,
+        "recovery_error_m": 0.013891362295593884,
+        "final_state": "NORMAL",
+        "physics_collision_count": 0
+      },
+      "planner_diagnostics": {
+        "abort_candidate_rejected:speed_limit_violation": 24,
+        "abort_chunk_selected": 3,
+        "abort_no_valid_candidate": 1,
+        "abort_route_available": 13,
+        "recovery_chunk_selected": 6,
+        "recovery_route_available": 48,
+        "recovery_route_missing": 9
+      }
+    },
+    {
+      "index": 82,
+      "seed": 102261267,
+      "layout": "offset_wall",
+      "passed": true,
+      "failed_checks": [],
+      "conditions": {
+        "initial_position_enu": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 2.4535137171953396
+        },
+        "initial_velocity_enu": {
+          "x": 0.5184497593833255,
+          "y": 1.385753425999654,
+          "z": 0.04782661892521849
+        },
+        "initial_speed_mps": 1.4803344541529204,
+        "threat_position_enu": {
+          "x": -6.434263934233311,
+          "y": -10.776552928462491,
+          "z": 0.0
+        },
+        "threat_active_until_s": 2.8415430362701906,
+        "map_age_ms": 81.51133114439891,
+        "map_outages_s": [],
+        "obstacle_point_count": 15
+      },
+      "checks": {
+        "ordered_state_chain": true,
+        "returned_to_normal": true,
+        "safe_distance_achieved": true,
+        "person_clearance": true,
+        "obstacle_clearance": true,
+        "geofence": true,
+        "recovery": true,
+        "physics_collision_free": true
+      },
+      "metrics": {
+        "maximum_speed_mps": 2.5854560328503458,
+        "minimum_person_distance_m": 12.816008982594829,
+        "minimum_obstacle_distance_m": 2.5882763693223882,
+        "maximum_abort_displacement_m": 3.7395065745318545,
+        "recovery_error_m": 0.16825326576135569,
+        "final_state": "NORMAL",
+        "physics_collision_count": 0
+      },
+      "planner_diagnostics": {
+        "abort_candidate_rejected:speed_limit_violation": 24,
+        "abort_chunk_selected": 3,
+        "abort_no_valid_candidate": 1,
+        "abort_route_available": 13,
+        "recovery_chunk_selected": 2,
+        "recovery_route_available": 10,
+        "recovery_route_missing": 1
+      }
+    },
+    {
+      "index": 83,
+      "seed": 103261270,
+      "layout": "corner",
+      "passed": true,
+      "failed_checks": [],
+      "conditions": {
+        "initial_position_enu": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 2.2392459731784067
+        },
+        "initial_velocity_enu": {
+          "x": -0.43713384933443916,
+          "y": -1.5063205139143323,
+          "z": 0.03736083244677605
+        },
+        "initial_speed_mps": 1.5689115095103987,
+        "threat_position_enu": {
+          "x": -1.2993213015911573,
+          "y": -12.625388209686552,
+          "z": 0.0
+        },
+        "threat_active_until_s": 3.6461077043940398,
+        "map_age_ms": 64.98315482720767,
+        "map_outages_s": [],
+        "obstacle_point_count": 27
+      },
+      "checks": {
+        "ordered_state_chain": true,
+        "returned_to_normal": true,
+        "safe_distance_achieved": true,
+        "person_clearance": true,
+        "obstacle_clearance": true,
+        "geofence": true,
+        "recovery": true,
+        "physics_collision_free": true
+      },
+      "metrics": {
+        "maximum_speed_mps": 2.5404975311160407,
+        "minimum_person_distance_m": 12.606517020137574,
+        "minimum_obstacle_distance_m": 2.9426940326804543,
+        "maximum_abort_displacement_m": 4.480168941621305,
+        "recovery_error_m": 0.25541999605163707,
+        "final_state": "NORMAL",
+        "physics_collision_count": 0
+      },
+      "planner_diagnostics": {
+        "abort_chunk_selected": 3,
+        "abort_route_available": 15,
+        "recovery_chunk_selected": 3,
+        "recovery_route_available": 21
+      }
+    },
+    {
+      "index": 84,
+      "seed": 104261273,
+      "layout": "offset_wall",
+      "passed": true,
+      "failed_checks": [],
+      "conditions": {
+        "initial_position_enu": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 2.5267202623362772
+        },
+        "initial_velocity_enu": {
+          "x": 0.16826266885406163,
+          "y": -1.875284031879705,
+          "z": 0.12679169097695767
+        },
+        "initial_speed_mps": 1.8870820487868805,
+        "threat_position_enu": {
+          "x": -10.183143315183887,
+          "y": -4.472707492589884,
+          "z": 0.0
+        },
+        "threat_active_until_s": 3.5383217750484874,
+        "map_age_ms": 17.72017915084293,
+        "map_outages_s": [],
+        "obstacle_point_count": 15
+      },
+      "checks": {
+        "ordered_state_chain": true,
+        "returned_to_normal": true,
+        "safe_distance_achieved": true,
+        "person_clearance": true,
+        "obstacle_clearance": true,
+        "geofence": true,
+        "recovery": true,
+        "physics_collision_free": true
+      },
+      "metrics": {
+        "maximum_speed_mps": 2.540497531116071,
+        "minimum_person_distance_m": 11.286981147614275,
+        "minimum_obstacle_distance_m": 2.333746673496653,
+        "maximum_abort_displacement_m": 4.38675900175806,
+        "recovery_error_m": 0.014480658607733442,
+        "final_state": "NORMAL",
+        "physics_collision_count": 0
+      },
+      "planner_diagnostics": {
+        "abort_chunk_selected": 3,
+        "abort_route_available": 14,
+        "recovery_chunk_selected": 3,
+        "recovery_route_available": 17,
+        "recovery_route_missing": 10
+      }
+    },
+    {
+      "index": 85,
+      "seed": 105261276,
+      "layout": "corridor",
+      "passed": true,
+      "failed_checks": [],
+      "conditions": {
+        "initial_position_enu": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 2.362950684193484
+        },
+        "initial_velocity_enu": {
+          "x": 0.9634324203807708,
+          "y": 0.3950614640173497,
+          "z": 0.060615045817098416
+        },
+        "initial_speed_mps": 1.0430483079760453,
+        "threat_position_enu": {
+          "x": 3.283655146421209,
+          "y": 9.709279783203469,
+          "z": 0.0
+        },
+        "threat_active_until_s": 3.1256295613460425,
+        "map_age_ms": 119.78254895795057,
+        "map_outages_s": [
+          [
+            1.3951764208019846,
+            1.8035018490405257
+          ]
+        ],
+        "obstacle_point_count": 46
+      },
+      "checks": {
+        "ordered_state_chain": true,
+        "returned_to_normal": true,
+        "safe_distance_achieved": true,
+        "person_clearance": true,
+        "obstacle_clearance": true,
+        "geofence": true,
+        "recovery": true,
+        "physics_collision_free": true
+      },
+      "metrics": {
+        "maximum_speed_mps": 2.5550481795408935,
+        "minimum_person_distance_m": 10.440341818252866,
+        "minimum_obstacle_distance_m": 2.932887150177295,
+        "maximum_abort_displacement_m": 3.8545132177469585,
+        "recovery_error_m": 0.08703048233783581,
+        "final_state": "NORMAL",
+        "physics_collision_count": 0
+      },
+      "planner_diagnostics": {
+        "abort_candidate_rejected:toward_threat_motion": 24,
+        "abort_chunk_selected": 3,
+        "abort_no_valid_candidate": 1,
+        "abort_route_available": 12,
+        "recovery_chunk_selected": 2,
+        "recovery_route_available": 11
+      }
+    },
+    {
+      "index": 86,
+      "seed": 106261279,
+      "layout": "corridor",
+      "passed": true,
+      "failed_checks": [],
+      "conditions": {
+        "initial_position_enu": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 2.5176100541865325
+        },
+        "initial_velocity_enu": {
+          "x": 1.0317812593221172,
+          "y": -2.727706105010964,
+          "z": -0.07080224133110506
+        },
+        "initial_speed_mps": 2.9171846221622526,
+        "threat_position_enu": {
+          "x": -9.299688554081076,
+          "y": -2.0299184959590133,
+          "z": 0.0
+        },
+        "threat_active_until_s": 3.8504174152221182,
+        "map_age_ms": 28.766901179068142,
+        "map_outages_s": [],
+        "obstacle_point_count": 46
+      },
+      "checks": {
+        "ordered_state_chain": true,
+        "returned_to_normal": true,
+        "safe_distance_achieved": true,
+        "person_clearance": true,
+        "obstacle_clearance": true,
+        "geofence": true,
+        "recovery": true,
+        "physics_collision_free": true
+      },
+      "metrics": {
+        "maximum_speed_mps": 2.837184622162253,
+        "minimum_person_distance_m": 9.790589769331275,
+        "minimum_obstacle_distance_m": 2.1310593647097584,
+        "maximum_abort_displacement_m": 4.45544596467071,
+        "recovery_error_m": 0.23657082342810365,
+        "final_state": "NORMAL",
+        "physics_collision_count": 0
+      },
+      "planner_diagnostics": {
+        "abort_candidate_rejected:speed_limit_violation": 24,
+        "abort_candidate_rejected:toward_threat_motion": 8,
+        "abort_chunk_selected": 4,
+        "abort_no_valid_candidate": 1,
+        "abort_route_available": 13,
+        "abort_route_missing": 3,
+        "recovery_chunk_selected": 4,
+        "recovery_route_available": 21,
+        "recovery_route_missing": 10
+      }
+    },
+    {
+      "index": 87,
+      "seed": 107261282,
+      "layout": "corner",
+      "passed": true,
+      "failed_checks": [],
+      "conditions": {
+        "initial_position_enu": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 2.700797125075697
+        },
+        "initial_velocity_enu": {
+          "x": -0.28895847597388163,
+          "y": -0.6000443769226786,
+          "z": 0.00658324885647537
+        },
+        "initial_speed_mps": 0.666028223335303,
+        "threat_position_enu": {
+          "x": -12.04820262521386,
+          "y": -4.819264932828395,
+          "z": 0.0
+        },
+        "threat_active_until_s": 3.506501332587061,
+        "map_age_ms": 108.19509709063641,
+        "map_outages_s": [],
+        "obstacle_point_count": 26
+      },
+      "checks": {
+        "ordered_state_chain": true,
+        "returned_to_normal": true,
+        "safe_distance_achieved": true,
+        "person_clearance": true,
+        "obstacle_clearance": true,
+        "geofence": true,
+        "recovery": true,
+        "physics_collision_free": true
+      },
+      "metrics": {
+        "maximum_speed_mps": 2.540497531116042,
+        "minimum_person_distance_m": 13.219180688738238,
+        "minimum_obstacle_distance_m": 2.852928462614722,
+        "maximum_abort_displacement_m": 4.597968075080466,
+        "recovery_error_m": 0.267608395300469,
+        "final_state": "NORMAL",
+        "physics_collision_count": 0
+      },
+      "planner_diagnostics": {
+        "abort_chunk_selected": 3,
+        "abort_route_available": 14,
+        "recovery_chunk_selected": 3,
+        "recovery_route_available": 21
+      }
+    },
+    {
+      "index": 88,
+      "seed": 108261285,
+      "layout": "corner",
+      "passed": true,
+      "failed_checks": [],
+      "conditions": {
+        "initial_position_enu": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 2.624629866609588
+        },
+        "initial_velocity_enu": {
+          "x": -2.6372622520456153,
+          "y": 0.04684476955802557,
+          "z": -0.07480368099756653
+        },
+        "initial_speed_mps": 2.6387387534938807,
+        "threat_position_enu": {
+          "x": -11.286836477459058,
+          "y": 2.7667938454993526,
+          "z": 0.0
+        },
+        "threat_active_until_s": 2.96968927538286,
+        "map_age_ms": 52.146716976544425,
+        "map_outages_s": [],
+        "obstacle_point_count": 26
+      },
+      "checks": {
+        "ordered_state_chain": true,
+        "returned_to_normal": true,
+        "safe_distance_achieved": true,
+        "person_clearance": true,
+        "obstacle_clearance": true,
+        "geofence": true,
+        "recovery": true,
+        "physics_collision_free": true
+      },
+      "metrics": {
+        "maximum_speed_mps": 2.760770123485322,
+        "minimum_person_distance_m": 11.108508973953258,
+        "minimum_obstacle_distance_m": 2.7662317178703217,
+        "maximum_abort_displacement_m": 4.552813528665477,
+        "recovery_error_m": 0.26293475929352694,
+        "final_state": "NORMAL",
+        "physics_collision_count": 0
+      },
+      "planner_diagnostics": {
+        "abort_chunk_selected": 3,
+        "abort_route_available": 11,
+        "recovery_chunk_selected": 3,
+        "recovery_route_available": 21
+      }
+    },
+    {
+      "index": 89,
+      "seed": 109261288,
+      "layout": "offset_wall",
+      "passed": true,
+      "failed_checks": [],
+      "conditions": {
+        "initial_position_enu": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 2.611380921663039
+        },
+        "initial_velocity_enu": {
+          "x": 0.5176084049882865,
+          "y": -1.938301339611285,
+          "z": 0.10988731243483135
+        },
+        "initial_speed_mps": 2.009230142489299,
+        "threat_position_enu": {
+          "x": 11.115922959538931,
+          "y": 0.3095726274015082,
+          "z": 0.0
+        },
+        "threat_active_until_s": 3.546343887876191,
+        "map_age_ms": 4.043415744396957,
+        "map_outages_s": [],
+        "obstacle_point_count": 15
+      },
+      "checks": {
+        "ordered_state_chain": true,
+        "returned_to_normal": true,
+        "safe_distance_achieved": true,
+        "person_clearance": true,
+        "obstacle_clearance": true,
+        "geofence": true,
+        "recovery": true,
+        "physics_collision_free": true
+      },
+      "metrics": {
+        "maximum_speed_mps": 2.5404975311160394,
+        "minimum_person_distance_m": 11.329876545285995,
+        "minimum_obstacle_distance_m": 2.874407837951782,
+        "maximum_abort_displacement_m": 4.0492697626096135,
+        "recovery_error_m": 0.1945276478377797,
+        "final_state": "NORMAL",
+        "physics_collision_count": 0
+      },
+      "planner_diagnostics": {
+        "abort_candidate_rejected:obstacle_clearance_violation": 1,
+        "abort_chunk_selected": 3,
+        "abort_route_available": 14,
+        "recovery_chunk_selected": 2,
+        "recovery_route_available": 11
+      }
+    },
+    {
+      "index": 90,
+      "seed": 110261291,
+      "layout": "corridor",
+      "passed": false,
+      "failed_checks": [
+        "ordered_state_chain",
+        "returned_to_normal",
+        "safe_distance_achieved",
+        "obstacle_clearance"
+      ],
+      "conditions": {
+        "initial_position_enu": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 2.4176059139333965
+        },
+        "initial_velocity_enu": {
+          "x": 0.5903068270266333,
+          "y": 2.8292198545480836,
+          "z": -0.10269107007769253
+        },
+        "initial_speed_mps": 2.891970364868394,
+        "threat_position_enu": {
+          "x": 8.999833681930028,
+          "y": -3.1408471262332935,
+          "z": 0.0
+        },
+        "threat_active_until_s": 3.535894855710443,
+        "map_age_ms": 95.73845299633689,
+        "map_outages_s": [],
+        "obstacle_point_count": 46
+      },
+      "checks": {
+        "ordered_state_chain": false,
+        "returned_to_normal": false,
+        "safe_distance_achieved": false,
+        "person_clearance": true,
+        "obstacle_clearance": false,
+        "geofence": true,
+        "recovery": true,
+        "physics_collision_free": true
+      },
+      "metrics": {
+        "maximum_speed_mps": 2.8119703648683942,
+        "minimum_person_distance_m": 9.840692937785056,
+        "minimum_obstacle_distance_m": 1.9635058000714363,
+        "maximum_abort_displacement_m": 0.960379255407875,
+        "recovery_error_m": 0.0,
+        "final_state": "ABORT",
+        "physics_collision_count": 0
+      },
+      "planner_diagnostics": {
+        "abort_candidate_rejected:obstacle_clearance_violation": 31824,
+        "abort_no_valid_candidate": 1326,
+        "abort_route_missing": 221
+      }
+    },
+    {
+      "index": 91,
+      "seed": 111261294,
+      "layout": "corner",
+      "passed": true,
+      "failed_checks": [],
+      "conditions": {
+        "initial_position_enu": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 2.826429862130896
+        },
+        "initial_velocity_enu": {
+          "x": 1.5645036603900553,
+          "y": -2.43573513308518,
+          "z": 0.19396436193362238
+        },
+        "initial_speed_mps": 2.9013961321439163,
+        "threat_position_enu": {
+          "x": -10.965955441977396,
+          "y": 3.683243835070617,
+          "z": 0.0
+        },
+        "threat_active_until_s": 3.997891474879136,
+        "map_age_ms": 96.18701740443308,
+        "map_outages_s": [],
+        "obstacle_point_count": 27
+      },
+      "checks": {
+        "ordered_state_chain": true,
+        "returned_to_normal": true,
+        "safe_distance_achieved": true,
+        "person_clearance": true,
+        "obstacle_clearance": true,
+        "geofence": true,
+        "recovery": true,
+        "physics_collision_free": true
+      },
+      "metrics": {
+        "maximum_speed_mps": 2.8213961321439163,
+        "minimum_person_distance_m": 11.95190231205763,
+        "minimum_obstacle_distance_m": 2.623147754544392,
+        "maximum_abort_displacement_m": 4.453283948994962,
+        "recovery_error_m": 0.014405445302828999,
+        "final_state": "NORMAL",
+        "physics_collision_count": 0
+      },
+      "planner_diagnostics": {
+        "abort_chunk_selected": 4,
+        "abort_route_available": 16,
+        "recovery_chunk_selected": 3,
+        "recovery_route_available": 19,
+        "recovery_route_missing": 8
+      }
+    },
+    {
+      "index": 92,
+      "seed": 112261297,
+      "layout": "offset_wall",
+      "passed": true,
+      "failed_checks": [],
+      "conditions": {
+        "initial_position_enu": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 2.1998845588626854
+        },
+        "initial_velocity_enu": {
+          "x": 2.5844702464329545,
+          "y": -0.8516730650664475,
+          "z": 0.13949218001922423
+        },
+        "initial_speed_mps": 2.7247553161235247,
+        "threat_position_enu": {
+          "x": -9.439200711402302,
+          "y": 6.633023427633897,
+          "z": 0.0
+        },
+        "threat_active_until_s": 2.6063363688627135,
+        "map_age_ms": 62.33095132963943,
+        "map_outages_s": [],
+        "obstacle_point_count": 15
+      },
+      "checks": {
+        "ordered_state_chain": true,
+        "returned_to_normal": true,
+        "safe_distance_achieved": true,
+        "person_clearance": true,
+        "obstacle_clearance": true,
+        "geofence": true,
+        "recovery": true,
+        "physics_collision_free": true
+      },
+      "metrics": {
+        "maximum_speed_mps": 2.6447553161235247,
+        "minimum_person_distance_m": 11.79475346719017,
+        "minimum_obstacle_distance_m": 2.8987963187859087,
+        "maximum_abort_displacement_m": 3.777782208858096,
+        "recovery_error_m": 0.0702264599691919,
+        "final_state": "NORMAL",
+        "physics_collision_count": 0
+      },
+      "planner_diagnostics": {
+        "abort_candidate_rejected:speed_limit_violation": 24,
+        "abort_chunk_selected": 3,
+        "abort_no_valid_candidate": 1,
+        "abort_route_available": 13,
+        "recovery_chunk_selected": 2,
+        "recovery_route_available": 11
+      }
+    },
+    {
+      "index": 93,
+      "seed": 113261300,
+      "layout": "open",
+      "passed": true,
+      "failed_checks": [],
+      "conditions": {
+        "initial_position_enu": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 2.0917877179660325
+        },
+        "initial_velocity_enu": {
+          "x": -0.24965346493371085,
+          "y": -2.960206313547638,
+          "z": 0.01688855426223068
+        },
+        "initial_speed_mps": 2.970763116538539,
+        "threat_position_enu": {
+          "x": 7.433594692202988,
+          "y": -8.246171275369887,
+          "z": 0.0
+        },
+        "threat_active_until_s": 3.155233008755309,
+        "map_age_ms": 74.68564088024038,
+        "map_outages_s": [],
+        "obstacle_point_count": 0
+      },
+      "checks": {
+        "ordered_state_chain": true,
+        "returned_to_normal": true,
+        "safe_distance_achieved": true,
+        "person_clearance": true,
+        "obstacle_clearance": true,
+        "geofence": true,
+        "recovery": true,
+        "physics_collision_free": true
+      },
+      "metrics": {
+        "maximum_speed_mps": 2.890763116538539,
+        "minimum_person_distance_m": 10.607070478264683,
+        "minimum_obstacle_distance_m": null,
+        "maximum_abort_displacement_m": 3.79423940729613,
+        "recovery_error_m": 0.06536944025307062,
+        "final_state": "NORMAL",
+        "physics_collision_count": 0
+      },
+      "planner_diagnostics": {
+        "abort_chunk_selected": 3,
+        "abort_route_available": 12,
+        "recovery_chunk_selected": 2,
+        "recovery_route_available": 11
+      }
+    },
+    {
+      "index": 94,
+      "seed": 114261303,
+      "layout": "offset_wall",
+      "passed": true,
+      "failed_checks": [],
+      "conditions": {
+        "initial_position_enu": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 2.9444022836563835
+        },
+        "initial_velocity_enu": {
+          "x": -0.3661294882707174,
+          "y": 0.29006310357020804,
+          "z": 0.0005549278221055899
+        },
+        "initial_speed_mps": 0.46710567774224965,
+        "threat_position_enu": {
+          "x": 10.307775354097211,
+          "y": 7.489721226877651,
+          "z": 0.0
+        },
+        "threat_active_until_s": 3.4928073130143678,
+        "map_age_ms": 43.16723709091369,
+        "map_outages_s": [],
+        "obstacle_point_count": 15
+      },
+      "checks": {
+        "ordered_state_chain": true,
+        "returned_to_normal": true,
+        "safe_distance_achieved": true,
+        "person_clearance": true,
+        "obstacle_clearance": true,
+        "geofence": true,
+        "recovery": true,
+        "physics_collision_free": true
+      },
+      "metrics": {
+        "maximum_speed_mps": 2.5199687374679622,
+        "minimum_person_distance_m": 13.079329644605094,
+        "minimum_obstacle_distance_m": 2.603422383523704,
+        "maximum_abort_displacement_m": 3.6592948117077704,
+        "recovery_error_m": 0.04693889356314994,
+        "final_state": "NORMAL",
+        "physics_collision_count": 0
+      },
+      "planner_diagnostics": {
+        "abort_candidate_rejected:obstacle_clearance_violation": 1,
+        "abort_candidate_rejected:speed_limit_violation": 24,
+        "abort_candidate_rejected:toward_threat_motion": 1,
+        "abort_chunk_selected": 3,
+        "abort_no_valid_candidate": 1,
+        "abort_route_available": 13,
+        "abort_route_missing": 1,
+        "recovery_chunk_selected": 2,
+        "recovery_route_available": 10,
+        "recovery_route_missing": 1
+      }
+    },
+    {
+      "index": 95,
+      "seed": 115261306,
+      "layout": "corridor",
+      "passed": true,
+      "failed_checks": [],
+      "conditions": {
+        "initial_position_enu": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 2.5015900269269484
+        },
+        "initial_velocity_enu": {
+          "x": 1.49454452955517,
+          "y": -2.4107387460447196,
+          "z": -0.03435163570758374
+        },
+        "initial_speed_mps": 2.8366361570318355,
+        "threat_position_enu": {
+          "x": -11.367675687182325,
+          "y": -3.09612359923039,
+          "z": 0.0
+        },
+        "threat_active_until_s": 2.901094479104986,
+        "map_age_ms": 104.44768786099719,
+        "map_outages_s": [],
+        "obstacle_point_count": 46
+      },
+      "checks": {
+        "ordered_state_chain": true,
+        "returned_to_normal": true,
+        "safe_distance_achieved": true,
+        "person_clearance": true,
+        "obstacle_clearance": true,
+        "geofence": true,
+        "recovery": true,
+        "physics_collision_free": true
+      },
+      "metrics": {
+        "maximum_speed_mps": 3.1,
+        "minimum_person_distance_m": 12.059766170816713,
+        "minimum_obstacle_distance_m": 2.163143596982793,
+        "maximum_abort_displacement_m": 4.729031836341085,
+        "recovery_error_m": 0.014142276763077081,
+        "final_state": "NORMAL",
+        "physics_collision_count": 0
+      },
+      "planner_diagnostics": {
+        "abort_candidate_rejected:obstacle_clearance_violation": 12,
+        "abort_chunk_selected": 3,
+        "abort_route_available": 7,
+        "abort_route_missing": 4,
+        "recovery_chunk_selected": 3,
+        "recovery_route_available": 17,
+        "recovery_route_missing": 12
+      }
+    },
+    {
+      "index": 96,
+      "seed": 116261309,
+      "layout": "corridor",
+      "passed": true,
+      "failed_checks": [],
+      "conditions": {
+        "initial_position_enu": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 3.4336820250664046
+        },
+        "initial_velocity_enu": {
+          "x": 0.6850600150334499,
+          "y": -0.9108652507095648,
+          "z": -0.004292649941955911
+        },
+        "initial_speed_mps": 1.1397373188552498,
+        "threat_position_enu": {
+          "x": -1.2073883207119918,
+          "y": -9.45643877130535,
+          "z": 0.0
+        },
+        "threat_active_until_s": 3.3189516845516436,
+        "map_age_ms": 74.68091974520594,
+        "map_outages_s": [],
+        "obstacle_point_count": 46
+      },
+      "checks": {
+        "ordered_state_chain": true,
+        "returned_to_normal": true,
+        "safe_distance_achieved": true,
+        "person_clearance": true,
+        "obstacle_clearance": true,
+        "geofence": true,
+        "recovery": true,
+        "physics_collision_free": true
+      },
+      "metrics": {
+        "maximum_speed_mps": 2.6390553375200234,
+        "minimum_person_distance_m": 10.031261392487835,
+        "minimum_obstacle_distance_m": 2.6874334022161963,
+        "maximum_abort_displacement_m": 5.256164134698856,
+        "recovery_error_m": 0.32498136883593814,
+        "final_state": "NORMAL",
+        "physics_collision_count": 0
+      },
+      "planner_diagnostics": {
+        "abort_candidate_rejected:speed_limit_violation": 24,
+        "abort_chunk_selected": 3,
+        "abort_no_valid_candidate": 1,
+        "abort_route_available": 13,
+        "recovery_chunk_selected": 3,
+        "recovery_route_available": 22
+      }
+    },
+    {
+      "index": 97,
+      "seed": 117261312,
+      "layout": "corner",
+      "passed": true,
+      "failed_checks": [],
+      "conditions": {
+        "initial_position_enu": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 3.425452890344922
+        },
+        "initial_velocity_enu": {
+          "x": 0.107032079606393,
+          "y": -1.0013927965619867,
+          "z": -0.028086795856071566
+        },
+        "initial_speed_mps": 1.0074880977820861,
+        "threat_position_enu": {
+          "x": 8.739415027039586,
+          "y": -4.367557688483105,
+          "z": 0.0
+        },
+        "threat_active_until_s": 2.7649907929363375,
+        "map_age_ms": 122.08472164084839,
+        "map_outages_s": [],
+        "obstacle_point_count": 25
+      },
+      "checks": {
+        "ordered_state_chain": true,
+        "returned_to_normal": true,
+        "safe_distance_achieved": true,
+        "person_clearance": true,
+        "obstacle_clearance": true,
+        "geofence": true,
+        "recovery": true,
+        "physics_collision_free": true
+      },
+      "metrics": {
+        "maximum_speed_mps": 2.5794528352116965,
+        "minimum_person_distance_m": 10.140415644275626,
+        "minimum_obstacle_distance_m": 2.985988570495441,
+        "maximum_abort_displacement_m": 3.697461756220725,
+        "recovery_error_m": 0.21989081552295756,
+        "final_state": "NORMAL",
+        "physics_collision_count": 0
+      },
+      "planner_diagnostics": {
+        "abort_chunk_selected": 3,
+        "abort_route_available": 13,
+        "recovery_chunk_selected": 2,
+        "recovery_route_available": 9,
+        "recovery_route_missing": 2
+      }
+    },
+    {
+      "index": 98,
+      "seed": 118261315,
+      "layout": "offset_wall",
+      "passed": true,
+      "failed_checks": [],
+      "conditions": {
+        "initial_position_enu": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 2.4430488399682275
+        },
+        "initial_velocity_enu": {
+          "x": -0.028387259577856084,
+          "y": -1.9091261131530293,
+          "z": 0.08064549909299434
+        },
+        "initial_speed_mps": 1.9110395205105235,
+        "threat_position_enu": {
+          "x": -6.4566470336977995,
+          "y": 12.36572786766016,
+          "z": 0.0
+        },
+        "threat_active_until_s": 2.908987939332664,
+        "map_age_ms": 79.40350186399547,
+        "map_outages_s": [],
+        "obstacle_point_count": 15
+      },
+      "checks": {
+        "ordered_state_chain": true,
+        "returned_to_normal": true,
+        "safe_distance_achieved": true,
+        "person_clearance": true,
+        "obstacle_clearance": true,
+        "geofence": true,
+        "recovery": true,
+        "physics_collision_free": true
+      },
+      "metrics": {
+        "maximum_speed_mps": 2.6146905075310114,
+        "minimum_person_distance_m": 14.194176635440561,
+        "minimum_obstacle_distance_m": 2.693988088396308,
+        "maximum_abort_displacement_m": 3.759573303362826,
+        "recovery_error_m": 0.0343715343282313,
+        "final_state": "NORMAL",
+        "physics_collision_count": 0
+      },
+      "planner_diagnostics": {
+        "abort_candidate_rejected:speed_limit_violation": 24,
+        "abort_chunk_selected": 3,
+        "abort_no_valid_candidate": 1,
+        "abort_route_available": 14,
+        "recovery_chunk_selected": 3,
+        "recovery_route_available": 9,
+        "recovery_route_missing": 11
+      }
+    },
+    {
+      "index": 99,
+      "seed": 119261318,
+      "layout": "offset_wall",
+      "passed": false,
+      "failed_checks": [
+        "ordered_state_chain",
+        "returned_to_normal",
+        "safe_distance_achieved",
+        "recovery"
+      ],
+      "conditions": {
+        "initial_position_enu": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 2.563091266578047
+        },
+        "initial_velocity_enu": {
+          "x": -0.43924867181784166,
+          "y": 2.2763356720339654,
+          "z": 0.09032725721212179
+        },
+        "initial_speed_mps": 2.3200867442540867,
+        "threat_position_enu": {
+          "x": 11.257571228239188,
+          "y": -7.331408789953405,
+          "z": 0.0
+        },
+        "threat_active_until_s": 3.7507055773886133,
+        "map_age_ms": 1.6944670664544905,
+        "map_outages_s": [],
+        "obstacle_point_count": 15
+      },
+      "checks": {
+        "ordered_state_chain": false,
+        "returned_to_normal": false,
+        "safe_distance_achieved": false,
+        "person_clearance": true,
+        "obstacle_clearance": true,
+        "geofence": true,
+        "recovery": false,
+        "physics_collision_free": true
+      },
+      "metrics": {
+        "maximum_speed_mps": 2.409767475417583,
+        "minimum_person_distance_m": 13.707602148459234,
+        "minimum_obstacle_distance_m": 2.6238376117773847,
+        "maximum_abort_displacement_m": 3.0831726171772793,
+        "recovery_error_m": 3.0831726171772793,
+        "final_state": "ABORT",
+        "physics_collision_count": 0
+      },
+      "planner_diagnostics": {
+        "abort_candidate_rejected:obstacle_clearance_violation": 30386,
+        "abort_chunk_selected": 2,
+        "abort_no_valid_candidate": 1266,
+        "abort_route_available": 10,
+        "abort_route_missing": 211
+      }
+    }
+  ]
+}

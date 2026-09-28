@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-09-22T04:53:47.879908+00:00",
+  "status": "completed_rejected",
+  "method": "full-frame plus two overlapping horizontal tiles with class-wise NMS",
+  "stable_full_frame": {
+    "bbox_mAP_50_95": 0.44120919830277383,
+    "bbox_mAP_50": 0.6884469025653763,
+    "bbox_AR_max100": 0.6312681653042689,
+    "bbox_mAP_small": 0.0,
+    "gun_ap_50_95": 0.3425016480728233,
+    "gun_ar_50_95_max100": 0.5358333333333334
+  },
+  "thresholds": {
+    "0.05": {
+      "bbox_mAP_50_95": 0.2762039105280444,
+      "bbox_mAP_50": 0.45314143863109463,
+      "bbox_AR_max100": 0.6200660762942779,
+      "bbox_mAP_small": 0.0,
+      "gun_ap_50_95": 0.19691857978916935,
+      "gun_ar_50_95_max100": 0.5355000000000001
+    },
+    "0.10": {
+      "bbox_mAP_50_95": 0.2762741989969757,
+      "bbox_mAP_50": 0.4531274112930386,
+      "bbox_AR_max100": 0.6215131698455949,
+      "bbox_mAP_small": 0.0,
+      "gun_ap_50_95": 0.19698255062464104,
+      "gun_ar_50_95_max100": 0.5386666666666666
+    },
+    "0.25": {
+      "bbox_mAP_50_95": 0.2779968156239965,
+      "bbox_mAP_50": 0.45422778740135694,
+      "bbox_AR_max100": 0.6209575386012716,
+      "bbox_mAP_small": 0.0,
+      "gun_ap_50_95": 0.1971404296663227,
+      "gun_ar_50_95_max100": 0.5318333333333334
+    }
+  },
+  "decision": {
+    "promoted": false,
+    "reason": "No threshold improves small-object AP; the slight gun-recall gain at 0.10 is accompanied by a severe AP and overall mAP collapse."
+  }
+}

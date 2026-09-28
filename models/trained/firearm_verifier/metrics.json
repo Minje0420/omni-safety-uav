@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "status": "completed",
+  "architecture": "torchvision.resnet18",
+  "classes": [
+    "lookalike",
+    "firearm"
+  ],
+  "best_epoch": 16,
+  "epochs": 20,
+  "elapsed_s": 280.6616698773578,
+  "split_sizes": {
+    "train": 11436,
+    "validation": 1271,
+    "test": 1184
+  },
+  "training_class_counts": {
+    "lookalike": 3591,
+    "firearm": 7845
+  },
+  "validation_metrics": {
+    "threshold": 0.5807908177375793,
+    "accuracy": 0.97639653815893,
+    "precision": 0.9989047097480832,
+    "recall": 0.9691817215727949,
+    "specificity": 0.996969696969697,
+    "f1": 0.9838187702265372,
+    "true_positive": 912,
+    "false_positive": 1,
+    "true_negative": 329,
+    "false_negative": 29
+  },
+  "test_loss": 0.10931181719501477,
+  "test_metrics": {
+    "threshold": 0.5807908177375793,
+    "accuracy": 0.9721283783783784,
+    "precision": 0.9972489683631361,
+    "recall": 0.958994708994709,
+    "specificity": 0.9953271028037384,
+    "f1": 0.9777478084962912,
+    "true_positive": 725,
+    "false_positive": 2,
+    "true_negative": 426,
+    "false_negative": 31
+  },
+  "deployment_note": "Hard-negative proposal verifier only; real underbody-fisheye validation remains required."
+}

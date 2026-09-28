@@ -1,0 +1,330 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-09-22T04:47:50.386681+00:00",
+  "status": "passed",
+  "scope": "2D detector/pose/ByteTrack/action adapter; no metric depth or 3D backend",
+  "device": {
+    "configured": "cuda:0",
+    "name": "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition",
+    "compute_capability": [
+      12,
+      0
+    ]
+  },
+  "image": "data/derived/youtube_gdd_fisheye_360/images/test/000001.jpg",
+  "frames": 20,
+  "initialization_seconds": 2.5081451311707497,
+  "latency_seconds": {
+    "first_frame": 0.6338967895135283,
+    "steady_p50": 0.03327236510813236,
+    "steady_p95": 0.042501829657703535,
+    "steady_p99": 0.07724082248285415
+  },
+  "checks": {
+    "all_frames_have_person_and_object": true,
+    "temporal_action_executed": true,
+    "checkpoint_compatibility_environment_restored": true
+  },
+  "frame_results": [
+    {
+      "sequence": 1,
+      "latency_seconds": 0.6338967895135283,
+      "track_count": 1,
+      "object_count": 1,
+      "actions": [
+        {
+          "neutral": 0.0,
+          "carrying": 0.0,
+          "pointing_like": 0.0,
+          "aiming_like": 0.0,
+          "unknown": 1.0
+        }
+      ]
+    },
+    {
+      "sequence": 2,
+      "latency_seconds": 0.03540720883756876,
+      "track_count": 1,
+      "object_count": 1,
+      "actions": [
+        {
+          "neutral": 0.0,
+          "carrying": 0.0,
+          "pointing_like": 0.0,
+          "aiming_like": 0.0,
+          "unknown": 1.0
+        }
+      ]
+    },
+    {
+      "sequence": 3,
+      "latency_seconds": 0.0325477309525013,
+      "track_count": 1,
+      "object_count": 1,
+      "actions": [
+        {
+          "neutral": 0.0,
+          "carrying": 0.0,
+          "pointing_like": 0.0,
+          "aiming_like": 0.0,
+          "unknown": 1.0
+        }
+      ]
+    },
+    {
+      "sequence": 4,
+      "latency_seconds": 0.030266824178397655,
+      "track_count": 1,
+      "object_count": 1,
+      "actions": [
+        {
+          "neutral": 0.0,
+          "carrying": 0.0,
+          "pointing_like": 0.0,
+          "aiming_like": 0.0,
+          "unknown": 1.0
+        }
+      ]
+    },
+    {
+      "sequence": 5,
+      "latency_seconds": 0.030886639840900898,
+      "track_count": 1,
+      "object_count": 1,
+      "actions": [
+        {
+          "neutral": 0.0,
+          "carrying": 0.0,
+          "pointing_like": 0.0,
+          "aiming_like": 0.0,
+          "unknown": 1.0
+        }
+      ]
+    },
+    {
+      "sequence": 6,
+      "latency_seconds": 0.030074261128902435,
+      "track_count": 1,
+      "object_count": 1,
+      "actions": [
+        {
+          "neutral": 0.0,
+          "carrying": 0.0,
+          "pointing_like": 0.0,
+          "aiming_like": 0.0,
+          "unknown": 1.0
+        }
+      ]
+    },
+    {
+      "sequence": 7,
+      "latency_seconds": 0.029195350594818592,
+      "track_count": 1,
+      "object_count": 1,
+      "actions": [
+        {
+          "neutral": 0.0,
+          "carrying": 0.0,
+          "pointing_like": 0.0,
+          "aiming_like": 0.0,
+          "unknown": 1.0
+        }
+      ]
+    },
+    {
+      "sequence": 8,
+      "latency_seconds": 0.08592557068914175,
+      "track_count": 1,
+      "object_count": 1,
+      "actions": [
+        {
+          "neutral": 0.12189648073359428,
+          "carrying": 0.5799711238598242,
+          "pointing_like": 0.16527793993655704,
+          "aiming_like": 0.07831835600885831,
+          "unknown": 0.0545360994611662
+        }
+      ]
+    },
+    {
+      "sequence": 9,
+      "latency_seconds": 0.03625068534165621,
+      "track_count": 1,
+      "object_count": 1,
+      "actions": [
+        {
+          "neutral": 0.12189648073359428,
+          "carrying": 0.5799711238598242,
+          "pointing_like": 0.16527793993655704,
+          "aiming_like": 0.07831835600885831,
+          "unknown": 0.0545360994611662
+        }
+      ]
+    },
+    {
+      "sequence": 10,
+      "latency_seconds": 0.030875050462782383,
+      "track_count": 1,
+      "object_count": 1,
+      "actions": [
+        {
+          "neutral": 0.12189648073359428,
+          "carrying": 0.5799711238598242,
+          "pointing_like": 0.16527793993655704,
+          "aiming_like": 0.07831835600885831,
+          "unknown": 0.0545360994611662
+        }
+      ]
+    },
+    {
+      "sequence": 11,
+      "latency_seconds": 0.036669001914560795,
+      "track_count": 1,
+      "object_count": 1,
+      "actions": [
+        {
+          "neutral": 0.12189648073359428,
+          "carrying": 0.5799711238598242,
+          "pointing_like": 0.16527793993655704,
+          "aiming_like": 0.07831835600885831,
+          "unknown": 0.0545360994611662
+        }
+      ]
+    },
+    {
+      "sequence": 12,
+      "latency_seconds": 0.03331579267978668,
+      "track_count": 1,
+      "object_count": 1,
+      "actions": [
+        {
+          "neutral": 0.12189648073359428,
+          "carrying": 0.5799711238598242,
+          "pointing_like": 0.16527793993655704,
+          "aiming_like": 0.07831835600885831,
+          "unknown": 0.0545360994611662
+        }
+      ]
+    },
+    {
+      "sequence": 13,
+      "latency_seconds": 0.03244288172572851,
+      "track_count": 1,
+      "object_count": 1,
+      "actions": [
+        {
+          "neutral": 0.12189648073359428,
+          "carrying": 0.5799711238598242,
+          "pointing_like": 0.16527793993655704,
+          "aiming_like": 0.07831835600885831,
+          "unknown": 0.0545360994611662
+        }
+      ]
+    },
+    {
+      "sequence": 14,
+      "latency_seconds": 0.0376769695430994,
+      "track_count": 1,
+      "object_count": 1,
+      "actions": [
+        {
+          "neutral": 0.12189648073359428,
+          "carrying": 0.5799711238598242,
+          "pointing_like": 0.16527793993655704,
+          "aiming_like": 0.07831835600885831,
+          "unknown": 0.0545360994611662
+        }
+      ]
+    },
+    {
+      "sequence": 15,
+      "latency_seconds": 0.034337688237428665,
+      "track_count": 1,
+      "object_count": 1,
+      "actions": [
+        {
+          "neutral": 0.12189648073359428,
+          "carrying": 0.5799711238598242,
+          "pointing_like": 0.16527793993655704,
+          "aiming_like": 0.07831835600885831,
+          "unknown": 0.0545360994611662
+        }
+      ]
+    },
+    {
+      "sequence": 16,
+      "latency_seconds": 0.03327236510813236,
+      "track_count": 1,
+      "object_count": 1,
+      "actions": [
+        {
+          "neutral": 0.12189648073359428,
+          "carrying": 0.5799711238598242,
+          "pointing_like": 0.16527793993655704,
+          "aiming_like": 0.07831835600885831,
+          "unknown": 0.0545360994611662
+        }
+      ]
+    },
+    {
+      "sequence": 17,
+      "latency_seconds": 0.03701174445450306,
+      "track_count": 1,
+      "object_count": 1,
+      "actions": [
+        {
+          "neutral": 0.12189648073359428,
+          "carrying": 0.5799711238598242,
+          "pointing_like": 0.16527793993655704,
+          "aiming_like": 0.07831835600885831,
+          "unknown": 0.0545360994611662
+        }
+      ]
+    },
+    {
+      "sequence": 18,
+      "latency_seconds": 0.030607333406805992,
+      "track_count": 1,
+      "object_count": 1,
+      "actions": [
+        {
+          "neutral": 0.12189648073359428,
+          "carrying": 0.5799711238598242,
+          "pointing_like": 0.16527793993655704,
+          "aiming_like": 0.07831835600885831,
+          "unknown": 0.0545360994611662
+        }
+      ]
+    },
+    {
+      "sequence": 19,
+      "latency_seconds": 0.03101327270269394,
+      "track_count": 1,
+      "object_count": 1,
+      "actions": [
+        {
+          "neutral": 0.12189648073359428,
+          "carrying": 0.5799711238598242,
+          "pointing_like": 0.16527793993655704,
+          "aiming_like": 0.07831835600885831,
+          "unknown": 0.0545360994611662
+        }
+      ]
+    },
+    {
+      "sequence": 20,
+      "latency_seconds": 0.036287049762904644,
+      "track_count": 1,
+      "object_count": 1,
+      "actions": [
+        {
+          "neutral": 0.12189648073359428,
+          "carrying": 0.5799711238598242,
+          "pointing_like": 0.16527793993655704,
+          "aiming_like": 0.07831835600885831,
+          "unknown": 0.0545360994611662
+        }
+      ]
+    }
+  ]
+}

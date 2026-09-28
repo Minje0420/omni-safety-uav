@@ -1,0 +1,10 @@
+std_msgs/Header header
+string candidate_id
+geometry_msgs/Point[] points_enu
+float32 minimum_obstacle_distance_m
+float32 minimum_person_distance_m
+float32 dynamic_collision_probability
+bool reaches_goal
+bool moves_toward_threat
+uint64 valid_until_monotonic_ns
+

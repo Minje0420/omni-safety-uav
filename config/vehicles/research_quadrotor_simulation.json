@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "profile_id": "research-quadrotor-simulation-v1",
+  "flight_test_calibrated": false,
+  "maximum_speed_mps": 3.1,
+  "maximum_acceleration_mps2": 6.0,
+  "maximum_braking_deceleration_mps2": 4.0,
+  "maximum_jerk_mps3": 10.0,
+  "control_response_latency_ms": 80.0,
+  "collision_radius_m": 0.35,
+  "position_uncertainty_sigma_m": 0.1,
+  "tracking_error_p99_m": 0.2
+}

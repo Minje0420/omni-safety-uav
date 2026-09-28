@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.omni-safety/schemas/capture-envelope.schema.json",
+  "title": "Header embedded in the OMNICAP1 binary capture envelope",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version", "capture_id", "sequence", "capture_monotonic_ns",
+    "calibration_id", "pose", "odometry_quality", "images"
+  ],
+  "properties": {
+    "schema_version": {"const": 1},
+    "capture_id": {"type": "string", "minLength": 1},
+    "sequence": {"type": "integer", "minimum": 0},
+    "capture_monotonic_ns": {"type": "integer", "minimum": 0},
+    "calibration_id": {"type": "string", "minLength": 1},
+    "odometry_quality": {"type": "integer"},
+    "pose": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["position_enu", "orientation_xyzw"],
+      "properties": {
+        "position_enu": {"type": "array", "items": {"type": "number"}, "minItems": 3, "maxItems": 3},
+        "orientation_xyzw": {"type": "array", "items": {"type": "number"}, "minItems": 4, "maxItems": 4}
+      }
+    },
+    "images": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 8,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["camera_id", "width", "height", "encoding", "capture_offset_ns", "length", "crc32"],
+        "properties": {
+          "camera_id": {"type": "string", "minLength": 1},
+          "width": {"type": "integer", "minimum": 1},
+          "height": {"type": "integer", "minimum": 1},
+          "encoding": {"enum": ["jpeg", "png", "webp"]},
+          "capture_offset_ns": {"type": "integer"},
+          "length": {"type": "integer", "minimum": 1, "maximum": 8388608},
+          "crc32": {"type": "integer", "minimum": 0}
+        }
+      }
+    },
+    "depths": {
+      "type": "array",
+      "maxItems": 8,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["camera_id", "width", "height", "encoding", "capture_offset_ns", "meters_per_unit", "length", "crc32"],
+        "properties": {
+          "camera_id": {"type": "string", "minLength": 1},
+          "width": {"type": "integer", "minimum": 1},
+          "height": {"type": "integer", "minimum": 1},
+          "encoding": {"const": "png16"},
+          "capture_offset_ns": {"type": "integer"},
+          "meters_per_unit": {"type": "number", "exclusiveMinimum": 0},
+          "length": {"type": "integer", "minimum": 1, "maximum": 8388608},
+          "crc32": {"type": "integer", "minimum": 0}
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,196 @@
+{
+  "schema_version": 1,
+  "nominal": {
+    "states_seen": [
+      "NORMAL",
+      "CAUTION",
+      "ABORT",
+      "RECOVERY"
+    ],
+    "final_state": "NORMAL",
+    "transitions": [
+      {
+        "time_s": 0.2,
+        "previous": "NORMAL",
+        "current": "CAUTION",
+        "reason": "sustained_caution_or_stale_perception"
+      },
+      {
+        "time_s": 0.8200000000000001,
+        "previous": "CAUTION",
+        "current": "ABORT",
+        "reason": "fresh_sustained_uav_directed_threat"
+      },
+      {
+        "time_s": 6.2,
+        "previous": "ABORT",
+        "current": "RECOVERY",
+        "reason": "risk_cleared_and_recovery_authorized"
+      },
+      {
+        "time_s": 11.02,
+        "previous": "RECOVERY",
+        "current": "NORMAL",
+        "reason": "reference_recovered_and_settled"
+      }
+    ],
+    "final_position_enu": {
+      "x": -0.013327380816388061,
+      "y": 0.0074714111955656,
+      "z": 1.996010673827618
+    },
+    "metrics": {
+      "maximum_speed_mps": 2.655675514360733,
+      "minimum_person_distance_m": 10.0,
+      "minimum_obstacle_distance_m": null,
+      "person_clearance_violations": 0,
+      "obstacle_clearance_violations": 0,
+      "geofence_violations": 0,
+      "movement_while_map_unhealthy_m": 0,
+      "maximum_abort_displacement_m": 3.7756662266110372,
+      "safe_distance_step_achieved": true,
+      "recovery_reference_error_m": 0.015791003387622446,
+      "recovery_success": true
+    }
+  },
+  "map_outage": {
+    "states_seen": [
+      "NORMAL",
+      "CAUTION",
+      "ABORT",
+      "RECOVERY"
+    ],
+    "final_state": "NORMAL",
+    "transitions": [
+      {
+        "time_s": 0.2,
+        "previous": "NORMAL",
+        "current": "CAUTION",
+        "reason": "sustained_caution_or_stale_perception"
+      },
+      {
+        "time_s": 0.8200000000000001,
+        "previous": "CAUTION",
+        "current": "ABORT",
+        "reason": "fresh_sustained_uav_directed_threat"
+      },
+      {
+        "time_s": 6.96,
+        "previous": "ABORT",
+        "current": "RECOVERY",
+        "reason": "risk_cleared_and_recovery_authorized"
+      },
+      {
+        "time_s": 12.14,
+        "previous": "RECOVERY",
+        "current": "NORMAL",
+        "reason": "reference_recovered_and_settled"
+      }
+    ],
+    "final_position_enu": {
+      "x": -0.014370460811802686,
+      "y": 0.006695883173007019,
+      "z": 1.995522335805451
+    },
+    "metrics": {
+      "maximum_speed_mps": 2.7228386333296344,
+      "minimum_person_distance_m": 10.0,
+      "minimum_obstacle_distance_m": null,
+      "person_clearance_violations": 0,
+      "obstacle_clearance_violations": 0,
+      "geofence_violations": 0,
+      "movement_while_map_unhealthy_m": 0.2026919975017377,
+      "maximum_abort_displacement_m": 3.795750565499178,
+      "safe_distance_step_achieved": true,
+      "recovery_reference_error_m": 0.01647405451154212,
+      "recovery_success": true
+    }
+  },
+  "remote_dropout": {
+    "states_seen": [
+      "NORMAL",
+      "CAUTION"
+    ],
+    "final_state": "CAUTION",
+    "transitions": [
+      {
+        "time_s": 0.2,
+        "previous": "NORMAL",
+        "current": "CAUTION",
+        "reason": "sustained_caution_or_stale_perception"
+      }
+    ],
+    "final_position_enu": {
+      "x": 0.0,
+      "y": 0.0,
+      "z": 2.0
+    },
+    "metrics": {
+      "maximum_speed_mps": 0.0,
+      "minimum_person_distance_m": 10.0,
+      "minimum_obstacle_distance_m": null,
+      "person_clearance_violations": 0,
+      "obstacle_clearance_violations": 0,
+      "geofence_violations": 0,
+      "movement_while_map_unhealthy_m": 0,
+      "maximum_abort_displacement_m": null,
+      "safe_distance_step_achieved": null,
+      "recovery_reference_error_m": null,
+      "recovery_success": null
+    }
+  },
+  "static_obstacle": {
+    "states_seen": [
+      "NORMAL",
+      "CAUTION",
+      "ABORT",
+      "RECOVERY"
+    ],
+    "final_state": "NORMAL",
+    "transitions": [
+      {
+        "time_s": 0.2,
+        "previous": "NORMAL",
+        "current": "CAUTION",
+        "reason": "sustained_caution_or_stale_perception"
+      },
+      {
+        "time_s": 0.8200000000000001,
+        "previous": "CAUTION",
+        "current": "ABORT",
+        "reason": "fresh_sustained_uav_directed_threat"
+      },
+      {
+        "time_s": 6.48,
+        "previous": "ABORT",
+        "current": "RECOVERY",
+        "reason": "risk_cleared_and_recovery_authorized"
+      },
+      {
+        "time_s": 17.28,
+        "previous": "RECOVERY",
+        "current": "NORMAL",
+        "reason": "reference_recovered_and_settled"
+      }
+    ],
+    "final_position_enu": {
+      "x": -0.011032195333500396,
+      "y": -0.0068193708461642515,
+      "z": 1.9939215006418025
+    },
+    "metrics": {
+      "maximum_speed_mps": 2.6555947606494232,
+      "minimum_person_distance_m": 10.0,
+      "minimum_obstacle_distance_m": 2.2894892163214773,
+      "person_clearance_violations": 0,
+      "obstacle_clearance_violations": 0,
+      "geofence_violations": 0,
+      "movement_while_map_unhealthy_m": 0,
+      "maximum_abort_displacement_m": 3.9614991586161823,
+      "safe_distance_step_achieved": true,
+      "recovery_reference_error_m": 0.01432345304253238,
+      "recovery_success": true
+    }
+  },
+  "passed": true
+}

@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/omni-safety/fisheye-annotation.schema.json",
+  "title": "Fisheye clip action annotation",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "clip_id", "duration_ms", "tracks", "objects", "action_segments"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "clip_id": {"type": "string"},
+    "duration_ms": {"type": "integer", "minimum": 1},
+    "tracks": {"type": "array"},
+    "objects": {"type": "array"},
+    "action_segments": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["track_id", "start_ms", "end_ms", "label", "uav_directed"],
+        "properties": {
+          "track_id": {"type": "string"},
+          "start_ms": {"type": "integer", "minimum": 0},
+          "end_ms": {"type": "integer", "minimum": 1},
+          "label": {"enum": ["neutral", "carrying", "pointing_like", "aiming_like", "unknown"]},
+          "uav_directed": {"type": ["boolean", "null"]},
+          "direction_enu": {
+            "type": ["array", "null"],
+            "minItems": 3,
+            "maxItems": 3,
+            "items": {"type": "number"}
+          }
+        }
+      }
+    }
+  }
+}

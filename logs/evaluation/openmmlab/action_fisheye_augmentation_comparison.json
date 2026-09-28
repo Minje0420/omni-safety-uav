@@ -1,0 +1,458 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-09-22T06:06:10.903079+00:00",
+  "status": "passed",
+  "scope": "Eight deterministic 45-degree azimuth-center transforms at a 76-degree equidistant half-FOV, plus the unchanged runtime-equivalent perspective test.",
+  "baseline_checkpoint": {
+    "path": "models/trained/tsm_r50_firearm_actions/best.pth",
+    "size_bytes": 94473215,
+    "sha256": "8beb28c5c54b78809fef2f887f411004a6333a968678b4885a7843d8527a2a23"
+  },
+  "candidate_checkpoint": {
+    "path": "models/experiments/tsm_r50_firearm_actions_fisheye_360/best_acc_top1_epoch_1.pth",
+    "size_bytes": 94425471,
+    "sha256": "cc845a08b2e7ae2a3e053939274ce5e833a6c32541cb5197a97f66bdb99c78e2"
+  },
+  "fisheye_by_azimuth": {
+    "22.5": {
+      "center_degrees": 22.5,
+      "baseline": {
+        "top1_accuracy": 0.6336633663366337,
+        "macro_f1": 0.2660439560439561,
+        "aiming_like_precision": 0.9444444444444444,
+        "aiming_like_recall": 0.4473684210526316,
+        "aiming_like_f1": 0.6071428571428572,
+        "non_aiming_predicted_as_aiming_count": 1,
+        "non_aiming_support": 63,
+        "non_aiming_to_aiming_false_trigger_rate": 0.015873015873015872,
+        "carrying_predicted_as_aiming_count": 0,
+        "carrying_support": 47,
+        "carrying_to_aiming_false_trigger_rate": 0.0
+      },
+      "candidate": {
+        "top1_accuracy": 0.7623762376237624,
+        "macro_f1": 0.42229326066450057,
+        "aiming_like_precision": 0.7551020408163265,
+        "aiming_like_recall": 0.9736842105263158,
+        "aiming_like_f1": 0.8505747126436782,
+        "non_aiming_predicted_as_aiming_count": 12,
+        "non_aiming_support": 63,
+        "non_aiming_to_aiming_false_trigger_rate": 0.19047619047619047,
+        "carrying_predicted_as_aiming_count": 7,
+        "carrying_support": 47,
+        "carrying_to_aiming_false_trigger_rate": 0.14893617021276595
+      },
+      "candidate_minus_baseline": {
+        "top1_accuracy": 0.12871287128712872,
+        "macro_f1": 0.15624930462054448,
+        "aiming_like_precision": -0.18934240362811794,
+        "aiming_like_recall": 0.5263157894736843,
+        "aiming_like_f1": 0.24343185550082103,
+        "non_aiming_to_aiming_false_trigger_rate": 0.1746031746031746,
+        "carrying_to_aiming_false_trigger_rate": 0.14893617021276595
+      }
+    },
+    "67.5": {
+      "center_degrees": 67.5,
+      "baseline": {
+        "top1_accuracy": 0.40594059405940597,
+        "macro_f1": 0.1581107239643825,
+        "aiming_like_precision": 0.32,
+        "aiming_like_recall": 0.21052631578947367,
+        "aiming_like_f1": 0.25396825396825395,
+        "non_aiming_predicted_as_aiming_count": 17,
+        "non_aiming_support": 63,
+        "non_aiming_to_aiming_false_trigger_rate": 0.2698412698412698,
+        "carrying_predicted_as_aiming_count": 14,
+        "carrying_support": 47,
+        "carrying_to_aiming_false_trigger_rate": 0.2978723404255319
+      },
+      "candidate": {
+        "top1_accuracy": 0.37623762376237624,
+        "macro_f1": 0.11619246238641442,
+        "aiming_like_precision": 0.37373737373737376,
+        "aiming_like_recall": 0.9736842105263158,
+        "aiming_like_f1": 0.5401459854014599,
+        "non_aiming_predicted_as_aiming_count": 62,
+        "non_aiming_support": 63,
+        "non_aiming_to_aiming_false_trigger_rate": 0.9841269841269841,
+        "carrying_predicted_as_aiming_count": 46,
+        "carrying_support": 47,
+        "carrying_to_aiming_false_trigger_rate": 0.9787234042553191
+      },
+      "candidate_minus_baseline": {
+        "top1_accuracy": -0.02970297029702973,
+        "macro_f1": -0.041918261577968075,
+        "aiming_like_precision": 0.05373737373737375,
+        "aiming_like_recall": 0.7631578947368421,
+        "aiming_like_f1": 0.2861777314332059,
+        "non_aiming_to_aiming_false_trigger_rate": 0.7142857142857142,
+        "carrying_to_aiming_false_trigger_rate": 0.6808510638297872
+      }
+    },
+    "112.5": {
+      "center_degrees": 112.5,
+      "baseline": {
+        "top1_accuracy": 0.26732673267326734,
+        "macro_f1": 0.11609022556390977,
+        "aiming_like_precision": 0.24561403508771928,
+        "aiming_like_recall": 0.3684210526315789,
+        "aiming_like_f1": 0.2947368421052632,
+        "non_aiming_predicted_as_aiming_count": 43,
+        "non_aiming_support": 63,
+        "non_aiming_to_aiming_false_trigger_rate": 0.6825396825396826,
+        "carrying_predicted_as_aiming_count": 34,
+        "carrying_support": 47,
+        "carrying_to_aiming_false_trigger_rate": 0.723404255319149
+      },
+      "candidate": {
+        "top1_accuracy": 0.36633663366336633,
+        "macro_f1": 0.10802919708029197,
+        "aiming_like_precision": 0.37373737373737376,
+        "aiming_like_recall": 0.9736842105263158,
+        "aiming_like_f1": 0.5401459854014599,
+        "non_aiming_predicted_as_aiming_count": 62,
+        "non_aiming_support": 63,
+        "non_aiming_to_aiming_false_trigger_rate": 0.9841269841269841,
+        "carrying_predicted_as_aiming_count": 47,
+        "carrying_support": 47,
+        "carrying_to_aiming_false_trigger_rate": 1.0
+      },
+      "candidate_minus_baseline": {
+        "top1_accuracy": 0.09900990099009899,
+        "macro_f1": -0.008061028483617796,
+        "aiming_like_precision": 0.12812333864965447,
+        "aiming_like_recall": 0.605263157894737,
+        "aiming_like_f1": 0.24540914329619667,
+        "non_aiming_to_aiming_false_trigger_rate": 0.3015873015873015,
+        "carrying_to_aiming_false_trigger_rate": 0.276595744680851
+      }
+    },
+    "157.5": {
+      "center_degrees": 157.5,
+      "baseline": {
+        "top1_accuracy": 0.46534653465346537,
+        "macro_f1": 0.12702702702702703,
+        "aiming_like_precision": 0.0,
+        "aiming_like_recall": 0.0,
+        "aiming_like_f1": 0.0,
+        "non_aiming_predicted_as_aiming_count": 0,
+        "non_aiming_support": 63,
+        "non_aiming_to_aiming_false_trigger_rate": 0.0,
+        "carrying_predicted_as_aiming_count": 0,
+        "carrying_support": 47,
+        "carrying_to_aiming_false_trigger_rate": 0.0
+      },
+      "candidate": {
+        "top1_accuracy": 0.43564356435643564,
+        "macro_f1": 0.18383838383838386,
+        "aiming_like_precision": 0.358974358974359,
+        "aiming_like_recall": 0.3684210526315789,
+        "aiming_like_f1": 0.36363636363636365,
+        "non_aiming_predicted_as_aiming_count": 25,
+        "non_aiming_support": 63,
+        "non_aiming_to_aiming_false_trigger_rate": 0.3968253968253968,
+        "carrying_predicted_as_aiming_count": 17,
+        "carrying_support": 47,
+        "carrying_to_aiming_false_trigger_rate": 0.3617021276595745
+      },
+      "candidate_minus_baseline": {
+        "top1_accuracy": -0.02970297029702973,
+        "macro_f1": 0.05681135681135682,
+        "aiming_like_precision": 0.358974358974359,
+        "aiming_like_recall": 0.3684210526315789,
+        "aiming_like_f1": 0.36363636363636365,
+        "non_aiming_to_aiming_false_trigger_rate": 0.3968253968253968,
+        "carrying_to_aiming_false_trigger_rate": 0.3617021276595745
+      }
+    },
+    "202.5": {
+      "center_degrees": 202.5,
+      "baseline": {
+        "top1_accuracy": 0.49504950495049505,
+        "macro_f1": 0.15892346509671992,
+        "aiming_like_precision": 1.0,
+        "aiming_like_recall": 0.07894736842105263,
+        "aiming_like_f1": 0.14634146341463414,
+        "non_aiming_predicted_as_aiming_count": 0,
+        "non_aiming_support": 63,
+        "non_aiming_to_aiming_false_trigger_rate": 0.0,
+        "carrying_predicted_as_aiming_count": 0,
+        "carrying_support": 47,
+        "carrying_to_aiming_false_trigger_rate": 0.0
+      },
+      "candidate": {
+        "top1_accuracy": 0.5841584158415841,
+        "macro_f1": 0.2506566604127579,
+        "aiming_like_precision": 0.5454545454545454,
+        "aiming_like_recall": 0.9473684210526315,
+        "aiming_like_f1": 0.6923076923076923,
+        "non_aiming_predicted_as_aiming_count": 30,
+        "non_aiming_support": 63,
+        "non_aiming_to_aiming_false_trigger_rate": 0.47619047619047616,
+        "carrying_predicted_as_aiming_count": 24,
+        "carrying_support": 47,
+        "carrying_to_aiming_false_trigger_rate": 0.5106382978723404
+      },
+      "candidate_minus_baseline": {
+        "top1_accuracy": 0.08910891089108908,
+        "macro_f1": 0.09173319531603799,
+        "aiming_like_precision": -0.4545454545454546,
+        "aiming_like_recall": 0.8684210526315789,
+        "aiming_like_f1": 0.5459662288930581,
+        "non_aiming_to_aiming_false_trigger_rate": 0.47619047619047616,
+        "carrying_to_aiming_false_trigger_rate": 0.5106382978723404
+      }
+    },
+    "247.5": {
+      "center_degrees": 247.5,
+      "baseline": {
+        "top1_accuracy": 0.44554455445544555,
+        "macro_f1": 0.13237924865831843,
+        "aiming_like_precision": 0.2,
+        "aiming_like_recall": 0.02631578947368421,
+        "aiming_like_f1": 0.046511627906976744,
+        "non_aiming_predicted_as_aiming_count": 4,
+        "non_aiming_support": 63,
+        "non_aiming_to_aiming_false_trigger_rate": 0.06349206349206349,
+        "carrying_predicted_as_aiming_count": 3,
+        "carrying_support": 47,
+        "carrying_to_aiming_false_trigger_rate": 0.06382978723404255
+      },
+      "candidate": {
+        "top1_accuracy": 0.36633663366336633,
+        "macro_f1": 0.15861111111111112,
+        "aiming_like_precision": 0.3076923076923077,
+        "aiming_like_recall": 0.42105263157894735,
+        "aiming_like_f1": 0.35555555555555557,
+        "non_aiming_predicted_as_aiming_count": 36,
+        "non_aiming_support": 63,
+        "non_aiming_to_aiming_false_trigger_rate": 0.5714285714285714,
+        "carrying_predicted_as_aiming_count": 26,
+        "carrying_support": 47,
+        "carrying_to_aiming_false_trigger_rate": 0.5531914893617021
+      },
+      "candidate_minus_baseline": {
+        "top1_accuracy": -0.07920792079207922,
+        "macro_f1": 0.026231862452792687,
+        "aiming_like_precision": 0.1076923076923077,
+        "aiming_like_recall": 0.39473684210526316,
+        "aiming_like_f1": 0.3090439276485788,
+        "non_aiming_to_aiming_false_trigger_rate": 0.5079365079365079,
+        "carrying_to_aiming_false_trigger_rate": 0.4893617021276596
+      }
+    },
+    "292.5": {
+      "center_degrees": 292.5,
+      "baseline": {
+        "top1_accuracy": 0.40594059405940597,
+        "macro_f1": 0.14121699196326062,
+        "aiming_like_precision": 0.2857142857142857,
+        "aiming_like_recall": 0.10526315789473684,
+        "aiming_like_f1": 0.15384615384615385,
+        "non_aiming_predicted_as_aiming_count": 10,
+        "non_aiming_support": 63,
+        "non_aiming_to_aiming_false_trigger_rate": 0.15873015873015872,
+        "carrying_predicted_as_aiming_count": 10,
+        "carrying_support": 47,
+        "carrying_to_aiming_false_trigger_rate": 0.2127659574468085
+      },
+      "candidate": {
+        "top1_accuracy": 0.3564356435643564,
+        "macro_f1": 0.12476190476190477,
+        "aiming_like_precision": 0.375,
+        "aiming_like_recall": 0.868421052631579,
+        "aiming_like_f1": 0.5238095238095238,
+        "non_aiming_predicted_as_aiming_count": 55,
+        "non_aiming_support": 63,
+        "non_aiming_to_aiming_false_trigger_rate": 0.873015873015873,
+        "carrying_predicted_as_aiming_count": 44,
+        "carrying_support": 47,
+        "carrying_to_aiming_false_trigger_rate": 0.9361702127659575
+      },
+      "candidate_minus_baseline": {
+        "top1_accuracy": -0.04950495049504955,
+        "macro_f1": -0.016455087201355856,
+        "aiming_like_precision": 0.0892857142857143,
+        "aiming_like_recall": 0.7631578947368421,
+        "aiming_like_f1": 0.36996336996337,
+        "non_aiming_to_aiming_false_trigger_rate": 0.7142857142857143,
+        "carrying_to_aiming_false_trigger_rate": 0.723404255319149
+      }
+    },
+    "337.5": {
+      "center_degrees": 337.5,
+      "baseline": {
+        "top1_accuracy": 0.4752475247524752,
+        "macro_f1": 0.13876712328767124,
+        "aiming_like_precision": 0.5,
+        "aiming_like_recall": 0.02631578947368421,
+        "aiming_like_f1": 0.05,
+        "non_aiming_predicted_as_aiming_count": 1,
+        "non_aiming_support": 63,
+        "non_aiming_to_aiming_false_trigger_rate": 0.015873015873015872,
+        "carrying_predicted_as_aiming_count": 0,
+        "carrying_support": 47,
+        "carrying_to_aiming_false_trigger_rate": 0.0
+      },
+      "candidate": {
+        "top1_accuracy": 0.7227722772277227,
+        "macro_f1": 0.4102589807852965,
+        "aiming_like_precision": 0.84375,
+        "aiming_like_recall": 0.7105263157894737,
+        "aiming_like_f1": 0.7714285714285714,
+        "non_aiming_predicted_as_aiming_count": 5,
+        "non_aiming_support": 63,
+        "non_aiming_to_aiming_false_trigger_rate": 0.07936507936507936,
+        "carrying_predicted_as_aiming_count": 3,
+        "carrying_support": 47,
+        "carrying_to_aiming_false_trigger_rate": 0.06382978723404255
+      },
+      "candidate_minus_baseline": {
+        "top1_accuracy": 0.24752475247524752,
+        "macro_f1": 0.2714918574976253,
+        "aiming_like_precision": 0.34375,
+        "aiming_like_recall": 0.6842105263157895,
+        "aiming_like_f1": 0.7214285714285713,
+        "non_aiming_to_aiming_false_trigger_rate": 0.06349206349206349,
+        "carrying_to_aiming_false_trigger_rate": 0.06382978723404255
+      }
+    }
+  },
+  "fisheye_aggregate": {
+    "baseline": {
+      "top1_accuracy": {
+        "mean": 0.44925742574257427,
+        "minimum": 0.26732673267326734,
+        "maximum": 0.6336633663366337
+      },
+      "macro_f1": {
+        "mean": 0.1548198452006557,
+        "minimum": 0.11609022556390977,
+        "maximum": 0.2660439560439561
+      },
+      "aiming_like_precision": {
+        "mean": 0.4369715956558062,
+        "minimum": 0.0,
+        "maximum": 1.0
+      },
+      "aiming_like_recall": {
+        "mean": 0.15789473684210525,
+        "minimum": 0.0,
+        "maximum": 0.4473684210526316
+      },
+      "aiming_like_f1": {
+        "mean": 0.19406839979801738,
+        "minimum": 0.0,
+        "maximum": 0.6071428571428572
+      },
+      "non_aiming_to_aiming": {
+        "count": 76,
+        "support": 504,
+        "rate": 0.15079365079365079
+      },
+      "carrying_to_aiming": {
+        "count": 61,
+        "support": 376,
+        "rate": 0.1622340425531915
+      }
+    },
+    "candidate": {
+      "top1_accuracy": {
+        "mean": 0.4962871287128713,
+        "minimum": 0.3564356435643564,
+        "maximum": 0.7623762376237624
+      },
+      "macro_f1": {
+        "mean": 0.22183024513008265,
+        "minimum": 0.10802919708029197,
+        "maximum": 0.42229326066450057
+      },
+      "aiming_like_precision": {
+        "mean": 0.49168100005153575,
+        "minimum": 0.3076923076923077,
+        "maximum": 0.84375
+      },
+      "aiming_like_recall": {
+        "mean": 0.7796052631578947,
+        "minimum": 0.3684210526315789,
+        "maximum": 0.9736842105263158
+      },
+      "aiming_like_f1": {
+        "mean": 0.5797005487730381,
+        "minimum": 0.35555555555555557,
+        "maximum": 0.8505747126436782
+      },
+      "non_aiming_to_aiming": {
+        "count": 287,
+        "support": 504,
+        "rate": 0.5694444444444444
+      },
+      "carrying_to_aiming": {
+        "count": 214,
+        "support": 376,
+        "rate": 0.5691489361702128
+      }
+    }
+  },
+  "perspective": {
+    "baseline": {
+      "top1_accuracy": 0.8316831683168316,
+      "macro_f1": 0.5825342225342225,
+      "aiming_like_precision": 0.9166666666666666,
+      "aiming_like_recall": 0.868421052631579,
+      "aiming_like_f1": 0.8918918918918918,
+      "non_aiming_predicted_as_aiming_count": 3,
+      "non_aiming_support": 63,
+      "non_aiming_to_aiming_false_trigger_rate": 0.047619047619047616,
+      "carrying_predicted_as_aiming_count": 1,
+      "carrying_support": 47,
+      "carrying_to_aiming_false_trigger_rate": 0.02127659574468085
+    },
+    "candidate": {
+      "top1_accuracy": 0.7920792079207921,
+      "macro_f1": 0.5202730294396961,
+      "aiming_like_precision": 0.7906976744186046,
+      "aiming_like_recall": 0.8947368421052632,
+      "aiming_like_f1": 0.8395061728395061,
+      "non_aiming_predicted_as_aiming_count": 9,
+      "non_aiming_support": 63,
+      "non_aiming_to_aiming_false_trigger_rate": 0.14285714285714285,
+      "carrying_predicted_as_aiming_count": 3,
+      "carrying_support": 47,
+      "carrying_to_aiming_false_trigger_rate": 0.06382978723404255
+    },
+    "candidate_minus_baseline": {
+      "top1_accuracy": -0.03960396039603953,
+      "macro_f1": -0.06226119309452638,
+      "aiming_like_precision": -0.12596899224806202,
+      "aiming_like_recall": 0.02631578947368418,
+      "aiming_like_f1": -0.05238571905238565,
+      "non_aiming_to_aiming_false_trigger_rate": 0.09523809523809523,
+      "carrying_to_aiming_false_trigger_rate": 0.042553191489361694
+    }
+  },
+  "promotion_gate": {
+    "fisheye_checks": {
+      "mean_top1_not_lower": true,
+      "mean_macro_f1_not_lower": true,
+      "mean_aiming_f1_not_lower": true,
+      "non_aiming_false_trigger_not_higher": false
+    },
+    "perspective_checks": {
+      "top1_not_lower": false,
+      "macro_f1_not_lower": false,
+      "aiming_f1_not_lower": false,
+      "non_aiming_false_trigger_not_higher": false
+    },
+    "promote_candidate": false,
+    "runtime_checkpoint_changed": false,
+    "reason": "Candidate rejected: augmentation increases mean synthetic-fisheye recall but sharply increases safe-action false triggers and regresses the runtime-equivalent perspective test."
+  },
+  "limitations": [
+    "The warp is generated from perspective public videos and is not real underbody-fisheye footage.",
+    "Square resize followed by a global equidistant warp approximates distortion but not aerial viewpoint, range, blur, or occlusion.",
+    "The same 101 held-out clips are reused at eight rotations, so rotated samples are not independent observations.",
+    "The action classifier remains only one gate; verified firearm association, UAV direction, persistence, freshness, and uncertainty remain mandatory."
+  ]
+}

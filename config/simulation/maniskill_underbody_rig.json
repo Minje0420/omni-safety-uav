@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "rig_id": "maniskill-underbody-single-fisheye-v1",
+  "mount_type": "underside",
+  "base_frame": "base_link_flu",
+  "optical_frame_convention": "ros_optical_x_right_y_down_z_forward",
+  "cameras": [
+    {
+      "camera_id": "fisheye_down",
+      "translation_in_base_m": [0.0, 0.0, -0.14],
+      "boresight_in_base_unit": [0.0, 0.0, -1.0],
+      "nominal_fov_deg": 200.0
+    }
+  ]
+}

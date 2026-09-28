@@ -1,0 +1,226 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-09-22T05:13:14.595125+00:00",
+  "status": "completed",
+  "comparison_scope": "Identical Firearm Actions v2 held-out clips and class map; the TSN baseline sees one deterministic center frame while TSM sees eight sampled frames.",
+  "single_frame_checkpoint": {
+    "path": "models/experiments/tsn_r50_firearm_actions_single_frame/best_acc_top1_epoch_25.pth",
+    "size_bytes": 94539263,
+    "sha256": "811e4f21fd82af560e672f56de2a9e36153155e207185cbce2d98df8762dafae"
+  },
+  "single_frame_tsn": {
+    "annotation_file": "data/processed/firearm_actions_v2/mmaction/test.txt",
+    "prediction_file": "logs/evaluation/openmmlab/action_single_frame_predictions.pkl",
+    "class_map_file": "data/processed/firearm_actions_v2/mmaction/class_map.json",
+    "clip_count": 101,
+    "prediction_count": 101,
+    "count_matches": true,
+    "labels": [
+      "neutral",
+      "carrying",
+      "pointing_like",
+      "aiming_like",
+      "unknown"
+    ],
+    "metrics": {
+      "top1_accuracy": 0.38613861386138615,
+      "macro_f1": 0.1191121704156115,
+      "expected_calibration_error_10_bins": 0.20828346450730126,
+      "multiclass_brier_score": 0.700459117880082
+    },
+    "per_class": {
+      "neutral": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 8
+      },
+      "carrying": {
+        "precision": 0.5,
+        "recall": 0.02127659574468085,
+        "f1": 0.04081632653061224,
+        "support": 47
+      },
+      "pointing_like": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 6
+      },
+      "aiming_like": {
+        "precision": 0.3838383838383838,
+        "recall": 1.0,
+        "f1": 0.5547445255474452,
+        "support": 38
+      },
+      "unknown": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 2
+      }
+    },
+    "confusion_matrix_truth_rows": [
+      [
+        0,
+        0,
+        0,
+        8,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        46,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        5,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        38,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        2,
+        0
+      ]
+    ],
+    "safety_metrics": {
+      "non_aiming_predicted_as_aiming_count": 61,
+      "non_aiming_support": 63,
+      "non_aiming_to_aiming_false_trigger_rate": 0.9682539682539683,
+      "carrying_predicted_as_aiming_count": 46,
+      "carrying_support": 47,
+      "carrying_to_aiming_false_trigger_rate": 0.9787234042553191
+    }
+  },
+  "temporal_tsm": {
+    "annotation_file": "data/processed/firearm_actions_v2/mmaction/test.txt",
+    "prediction_file": "logs/evaluation/openmmlab/action_predictions.pkl",
+    "class_map_file": "data/processed/firearm_actions_v2/mmaction/class_map.json",
+    "clip_count": 101,
+    "prediction_count": 101,
+    "count_matches": true,
+    "labels": [
+      "neutral",
+      "carrying",
+      "pointing_like",
+      "aiming_like",
+      "unknown"
+    ],
+    "metrics": {
+      "top1_accuracy": 0.8118811881188119,
+      "macro_f1": 0.5191446540880503,
+      "expected_calibration_error_10_bins": 0.0707441559522459,
+      "multiclass_brier_score": 0.2623999756098291
+    },
+    "per_class": {
+      "neutral": {
+        "precision": 0.5,
+        "recall": 0.125,
+        "f1": 0.2,
+        "support": 8
+      },
+      "carrying": {
+        "precision": 0.7627118644067796,
+        "recall": 0.9574468085106383,
+        "f1": 0.8490566037735849,
+        "support": 47
+      },
+      "pointing_like": {
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1": 0.6666666666666666,
+        "support": 6
+      },
+      "aiming_like": {
+        "precision": 0.8918918918918919,
+        "recall": 0.868421052631579,
+        "f1": 0.88,
+        "support": 38
+      },
+      "unknown": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 2
+      }
+    },
+    "confusion_matrix_truth_rows": [
+      [
+        1,
+        7,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        45,
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        2,
+        3,
+        1,
+        0
+      ],
+      [
+        0,
+        5,
+        0,
+        33,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        2,
+        0
+      ]
+    ],
+    "safety_metrics": {
+      "non_aiming_predicted_as_aiming_count": 4,
+      "non_aiming_support": 63,
+      "non_aiming_to_aiming_false_trigger_rate": 0.06349206349206349,
+      "carrying_predicted_as_aiming_count": 1,
+      "carrying_support": 47,
+      "carrying_to_aiming_false_trigger_rate": 0.02127659574468085
+    }
+  },
+  "temporal_minus_single_frame": {
+    "top1_accuracy": 0.4257425742574258,
+    "macro_f1": 0.4000324836724388,
+    "aiming_like_precision": 0.508053508053508,
+    "aiming_like_recall": -0.13157894736842102,
+    "aiming_like_f1": 0.32525547445255476,
+    "non_aiming_to_aiming_false_trigger_rate": -0.9047619047619048,
+    "carrying_to_aiming_false_trigger_rate": -0.9574468085106382
+  },
+  "decision": {
+    "promote_single_frame": false,
+    "keep_temporal_runtime": true,
+    "reason": "The single-frame model collapses toward aiming_like and produces an unacceptable non-aiming-to-aiming false-trigger rate."
+  },
+  "limitations": [
+    "This is a public-dataset ablation, not a real underbody-fisheye validation.",
+    "The split is small and class-imbalanced; subject-separated rig data remains required.",
+    "The classifier output alone never triggers flight; weapon association, UAV direction, persistence, freshness, and uncertainty gates remain mandatory."
+  ]
+}

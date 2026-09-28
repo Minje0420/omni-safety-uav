@@ -1,0 +1,494 @@
+{
+  "status": "passed",
+  "scope": "trained RGB research classifier artifacts and CLI; not field deployment certification",
+  "checkpoint": "models/security_rgb/resnet18_regions_v1/model.pt",
+  "checkpoint_digest": {
+    "sha256": "3d58c00625999e1aa4673e9e7b69e313d2ca79cf796c222b16678436311d09af",
+    "size_bytes": 44789899
+  },
+  "verified_image_files": 13648,
+  "leakage_checks": {
+    "split_counts": {
+      "train": {
+        "images": 4733,
+        "classes": {
+          "aiming_like": 1164,
+          "firearm_carrying": 1092,
+          "ordinary": 2477
+        },
+        "sources": {
+          "firearm_actions_v2": 3084,
+          "sohas_everyday": 1649
+        },
+        "action_videos": 257
+      },
+      "validation": {
+        "images": 511,
+        "classes": {
+          "aiming_like": 84,
+          "firearm_carrying": 84,
+          "ordinary": 343
+        },
+        "sources": {
+          "firearm_actions_v2": 300,
+          "sohas_everyday": 211
+        },
+        "action_videos": 25
+      },
+      "test": {
+        "images": 1508,
+        "classes": {
+          "aiming_like": 456,
+          "firearm_carrying": 385,
+          "ordinary": 667
+        },
+        "sources": {
+          "firearm_actions_v2": 1297,
+          "sohas_everyday": 211
+        },
+        "action_videos": 109
+      }
+    },
+    "subject_splits": {
+      "V1": [
+        "train"
+      ],
+      "V2": [
+        "test"
+      ],
+      "V3": [
+        "validation"
+      ],
+      "V4": [
+        "test"
+      ]
+    },
+    "leakage_checks_passed": true
+  },
+  "training_ordinary_images": 2477,
+  "training_ordinary_sources": {
+    "firearm_actions_v2": 828,
+    "sohas_everyday": 1649
+  },
+  "training_ordinary_actions_and_objects": {
+    "N10": 60,
+    "N11": 60,
+    "N12": 72,
+    "N1": 60,
+    "N2": 60,
+    "N3": 48,
+    "N4": 60,
+    "N5": 72,
+    "N6": 120,
+    "N7": 48,
+    "N8": 108,
+    "N9": 60,
+    "bill": 386,
+    "smartphone": 572,
+    "card": 223,
+    "wallet": 468
+  },
+  "calibration_recomputed_validation_only": true,
+  "saved_metrics_recomputed": true,
+  "original_RGB_pipeline_metrics_recomputed": true,
+  "original_RGB_test_count": 1508,
+  "original_RGB_test_accuracy": 0.8494694960212201,
+  "selected_by_validation_score": 13,
+  "test_by_subject": {
+    "V2": {
+      "sample_count": 997,
+      "top1_accuracy": 0.8375125376128385,
+      "macro_f1": 0.8352980283662758,
+      "per_class": {
+        "ordinary": {
+          "precision": 0.803076923076923,
+          "recall": 0.8055555555555556,
+          "f1": 0.8043143297380586,
+          "support": 324
+        },
+        "firearm_carrying": {
+          "precision": 0.8581560283687943,
+          "recall": 0.8039867109634552,
+          "f1": 0.8301886792452831,
+          "support": 301
+        },
+        "aiming_like": {
+          "precision": 0.8512820512820513,
+          "recall": 0.8924731182795699,
+          "f1": 0.8713910761154856,
+          "support": 372
+        }
+      },
+      "confusion_matrix_truth_rows": [
+        [
+          261,
+          18,
+          45
+        ],
+        [
+          46,
+          242,
+          13
+        ],
+        [
+          18,
+          22,
+          332
+        ]
+      ],
+      "ece_10_bins": 0.037337041640168066,
+      "negative_log_likelihood": 0.3915667457862507,
+      "multiclass_brier_score": 0.2255731966129448,
+      "ordinary_argmax_as_aiming_count": 45,
+      "ordinary_argmax_as_armed_count": 63,
+      "aiming_review_threshold": 0.6159240997248652,
+      "aiming_review_by_truth": {
+        "ordinary": {
+          "count": 31,
+          "support": 324,
+          "rate": 0.09567901234567901
+        },
+        "firearm_carrying": {
+          "count": 7,
+          "support": 301,
+          "rate": 0.023255813953488372
+        },
+        "aiming_like": {
+          "count": 320,
+          "support": 372,
+          "rate": 0.8602150537634409
+        }
+      },
+      "confidence_filtered_output": {
+        "minimum_confidence": 0.65,
+        "classified": 866,
+        "uncertain": 131,
+        "coverage": 0.8686058174523571,
+        "accuracy_among_classified": 0.894919168591224,
+        "ordinary_as_aiming": 27,
+        "by_class": {
+          "ordinary": {
+            "support": 324,
+            "classified": 271,
+            "uncertain": 53,
+            "misclassified": 39
+          },
+          "firearm_carrying": {
+            "support": 301,
+            "classified": 262,
+            "uncertain": 39,
+            "misclassified": 35
+          },
+          "aiming_like": {
+            "support": 372,
+            "classified": 333,
+            "uncertain": 39,
+            "misclassified": 17
+          }
+        }
+      }
+    },
+    "V4": {
+      "sample_count": 300,
+      "top1_accuracy": 0.7566666666666667,
+      "macro_f1": 0.747426007276284,
+      "per_class": {
+        "ordinary": {
+          "precision": 0.71875,
+          "recall": 0.8712121212121212,
+          "f1": 0.7876712328767125,
+          "support": 132
+        },
+        "firearm_carrying": {
+          "precision": 0.7887323943661971,
+          "recall": 0.6666666666666666,
+          "f1": 0.7225806451612903,
+          "support": 84
+        },
+        "aiming_like": {
+          "precision": 0.8115942028985508,
+          "recall": 0.6666666666666666,
+          "f1": 0.7320261437908496,
+          "support": 84
+        }
+      },
+      "confusion_matrix_truth_rows": [
+        [
+          115,
+          7,
+          10
+        ],
+        [
+          25,
+          56,
+          3
+        ],
+        [
+          20,
+          8,
+          56
+        ]
+      ],
+      "ece_10_bins": 0.03753985759916786,
+      "negative_log_likelihood": 0.6409091077933091,
+      "multiclass_brier_score": 0.35592759404350793,
+      "ordinary_argmax_as_aiming_count": 10,
+      "ordinary_argmax_as_armed_count": 17,
+      "aiming_review_threshold": 0.6159240997248652,
+      "aiming_review_by_truth": {
+        "ordinary": {
+          "count": 5,
+          "support": 132,
+          "rate": 0.03787878787878788
+        },
+        "firearm_carrying": {
+          "count": 0,
+          "support": 84,
+          "rate": 0.0
+        },
+        "aiming_like": {
+          "count": 41,
+          "support": 84,
+          "rate": 0.4880952380952381
+        }
+      },
+      "confidence_filtered_output": {
+        "minimum_confidence": 0.65,
+        "classified": 214,
+        "uncertain": 86,
+        "coverage": 0.7133333333333334,
+        "accuracy_among_classified": 0.8271028037383178,
+        "ordinary_as_aiming": 4,
+        "by_class": {
+          "ordinary": {
+            "support": 132,
+            "classified": 106,
+            "uncertain": 26,
+            "misclassified": 6
+          },
+          "firearm_carrying": {
+            "support": 84,
+            "classified": 55,
+            "uncertain": 29,
+            "misclassified": 15
+          },
+          "aiming_like": {
+            "support": 84,
+            "classified": 53,
+            "uncertain": 31,
+            "misclassified": 16
+          }
+        }
+      }
+    }
+  },
+  "test_argmax_accuracy": 0.8441644562334217,
+  "test_aiming_review_by_truth": {
+    "ordinary": {
+      "count": 36,
+      "support": 667,
+      "rate": 0.053973013493253376
+    },
+    "firearm_carrying": {
+      "count": 7,
+      "support": 385,
+      "rate": 0.01818181818181818
+    },
+    "aiming_like": {
+      "count": 361,
+      "support": 456,
+      "rate": 0.7916666666666666
+    }
+  },
+  "smoke_inference": {
+    "ordinary": {
+      "truth": "ordinary",
+      "prediction": {
+        "schema_version": 2,
+        "image": "/mnt/4TB_1/kimminje/Drone/data/processed/security_rgb_v1/images/N10_C2_P3_V2_HB_2/000041.jpg",
+        "checkpoint": "/mnt/4TB_1/kimminje/Drone/models/security_rgb/resnet18_regions_v1/model.pt",
+        "device": "cuda:0",
+        "image_size": {
+          "width": 640,
+          "height": 360
+        },
+        "person_region": {
+          "person_found": true,
+          "crop_xyxy": [
+            0,
+            56,
+            113,
+            272
+          ],
+          "person_confidence": 0.6803005933761597,
+          "person_count": 1
+        },
+        "prediction_scope": "selected_person_region",
+        "label": "ordinary",
+        "top_class": "ordinary",
+        "confidence": 0.9632818828406978,
+        "probabilities": {
+          "ordinary": 0.9632818828406978,
+          "firearm_carrying": 0.021842809316084108,
+          "aiming_like": 0.014875307843218034
+        },
+        "normalized_entropy": 0.16580557123018547,
+        "aiming_review_requested": false,
+        "human_review_required": false,
+        "review_reasons": [],
+        "aiming_review_threshold": 0.6159240997248652,
+        "useful_validation_alert_operating_point": true,
+        "scene_cleared": false,
+        "model_forward_ms": 241.79979227483273,
+        "image_pipeline_ms": 841.0365749150515,
+        "interpretation": "Visible-image class probabilities; not intent, civilian/military identity, probability of violence, or a safety guarantee. Low-confidence images remain uncertain.",
+        "cold_start_total_ms": 2945.8069065585732
+      }
+    },
+    "firearm_carrying": {
+      "truth": "firearm_carrying",
+      "prediction": {
+        "schema_version": 2,
+        "image": "/mnt/4TB_1/kimminje/Drone/data/processed/security_rgb_v1/images/PCH1_C2_P3_V2_HB_2/000057.jpg",
+        "checkpoint": "/mnt/4TB_1/kimminje/Drone/models/security_rgb/resnet18_regions_v1/model.pt",
+        "device": "cuda:0",
+        "image_size": {
+          "width": 640,
+          "height": 360
+        },
+        "person_region": {
+          "person_found": true,
+          "crop_xyxy": [
+            10,
+            61,
+            131,
+            279
+          ],
+          "person_confidence": 0.6660473346710205,
+          "person_count": 1
+        },
+        "prediction_scope": "selected_person_region",
+        "label": "firearm_carrying",
+        "top_class": "firearm_carrying",
+        "confidence": 0.8445032129829306,
+        "probabilities": {
+          "ordinary": 0.12980987718371528,
+          "firearm_carrying": 0.8445032129829306,
+          "aiming_like": 0.025686909833354116
+        },
+        "normalized_entropy": 0.45677368613686337,
+        "aiming_review_requested": false,
+        "human_review_required": true,
+        "review_reasons": [
+          "possible_firearm_carrying"
+        ],
+        "aiming_review_threshold": 0.6159240997248652,
+        "useful_validation_alert_operating_point": true,
+        "scene_cleared": false,
+        "model_forward_ms": 222.7633772417903,
+        "image_pipeline_ms": 842.3207299783826,
+        "interpretation": "Visible-image class probabilities; not intent, civilian/military identity, probability of violence, or a safety guarantee. Low-confidence images remain uncertain.",
+        "cold_start_total_ms": 2901.103051379323
+      }
+    },
+    "aiming_like": {
+      "truth": "aiming_like",
+      "prediction": {
+        "schema_version": 2,
+        "image": "/mnt/4TB_1/kimminje/Drone/data/processed/security_rgb_v1/images/PAH1_C2_P3_V2_HB_2/000099.jpg",
+        "checkpoint": "/mnt/4TB_1/kimminje/Drone/models/security_rgb/resnet18_regions_v1/model.pt",
+        "device": "cuda:0",
+        "image_size": {
+          "width": 640,
+          "height": 360
+        },
+        "person_region": {
+          "person_found": true,
+          "crop_xyxy": [
+            0,
+            68,
+            292,
+            360
+          ],
+          "person_confidence": 0.3793376088142395,
+          "person_count": 2
+        },
+        "prediction_scope": "selected_person_region",
+        "label": "aiming_like",
+        "top_class": "aiming_like",
+        "confidence": 0.8723478541726246,
+        "probabilities": {
+          "ordinary": 0.08129084506325665,
+          "firearm_carrying": 0.04636130076411865,
+          "aiming_like": 0.8723478541726246
+        },
+        "normalized_entropy": 0.4237531038042002,
+        "aiming_review_requested": true,
+        "human_review_required": true,
+        "review_reasons": [
+          "possible_aiming_like",
+          "aiming_review_threshold_reached",
+          "multiple_people_only_one_region_classified"
+        ],
+        "aiming_review_threshold": 0.6159240997248652,
+        "useful_validation_alert_operating_point": true,
+        "scene_cleared": false,
+        "model_forward_ms": 205.24049922823906,
+        "image_pipeline_ms": 842.2833699733019,
+        "interpretation": "Visible-image class probabilities; not intent, civilian/military identity, probability of violence, or a safety guarantee. Low-confidence images remain uncertain.",
+        "cold_start_total_ms": 3564.899956807494
+      }
+    }
+  },
+  "python": "3.10.21 (main, Aug 27 2026, 14:42:07) [GCC 14.3.0]",
+  "package_versions": {
+    "torch": "2.7.1+cu128",
+    "torchvision": "0.22.1+cu128",
+    "numpy": "1.26.4",
+    "pillow": "12.3.0",
+    "mmengine": "0.10.7",
+    "mmcv": "2.1.0",
+    "mmdet": "3.3.0",
+    "opencv-contrib-python-headless": "4.10.0.84"
+  },
+  "inference_physical_gpu_visible": "0",
+  "source_digests": {
+    "src/security_rgb/__init__.py": {
+      "sha256": "30f7b2128df77dcede9fc80bdbce9b0532a9956ece1f8aeaa6d97786fd00d086",
+      "size_bytes": 840
+    },
+    "src/security_rgb/model.py": {
+      "sha256": "36479e3f7c0b182e5b146faf2743d33c0291c8193c79c4422203a13953c3376d",
+      "size_bytes": 11237
+    },
+    "src/security_rgb/regions.py": {
+      "sha256": "d0fe96d4a9bb815f5007e75713e983df195b6e2823fe872d640540771659ff1c",
+      "size_bytes": 3450
+    },
+    "scripts/predict_security_rgb.py": {
+      "sha256": "58e728d2533023211cc3551c18cf141fdc456e0991502262f829e714abf2a8b6",
+      "size_bytes": 6732
+    },
+    "scripts/train_security_rgb.py": {
+      "sha256": "e201d25286cf13baa7ac2388299cb72c97d9ecc10498b1e8609075585055085d",
+      "size_bytes": 14163
+    },
+    "scripts/prepare_security_rgb.py": {
+      "sha256": "847455722c60a11a8641e70a6115a17a6d6068db20d434e97ab41133811ed780",
+      "size_bytes": 10595
+    },
+    "scripts/prepare_security_rgb_regions.py": {
+      "sha256": "37782b442b0f36510b14ab1730412e6592ead73fcc1e09fd04d96c44950aefc9",
+      "size_bytes": 3483
+    },
+    "scripts/evaluate_security_rgb.py": {
+      "sha256": "f82165af9b6cb91ce112fe3a7e93c4516f8996e010fc877f7834093f63e9ea13",
+      "size_bytes": 4249
+    },
+    "scripts/audit_security_rgb.py": {
+      "sha256": "fdbc55eaeda31372c5752a51cf9dca1f9d934be83a762fe1e83add18e4ad3686",
+      "size_bytes": 12055
+    }
+  },
+  "elapsed_seconds": 22.660680463537574
+}

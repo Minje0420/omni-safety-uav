@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/omni-safety/prediction-record.schema.json",
+  "title": "One held-out perception prediction JSONL record",
+  "type": "object",
+  "required": ["sample_id", "subject_id", "scene_id", "split", "truth_action", "predicted_action", "action_probabilities", "truth_uav_directed", "uav_directed_probability", "latency_ms", "recognition_delay_ms", "conditions"],
+  "properties": {
+    "sample_id": {"type": "string", "minLength": 1},
+    "subject_id": {"type": "string", "minLength": 1},
+    "scene_id": {"type": "string", "minLength": 1},
+    "split": {"enum": ["train", "validation", "test"]},
+    "truth_action": {"enum": ["neutral", "carrying", "pointing_like", "aiming_like", "unknown"]},
+    "predicted_action": {"enum": ["neutral", "carrying", "pointing_like", "aiming_like", "unknown"]},
+    "action_probabilities": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["neutral", "carrying", "pointing_like", "aiming_like", "unknown"],
+      "properties": {
+        "neutral": {"type": "number", "minimum": 0, "maximum": 1},
+        "carrying": {"type": "number", "minimum": 0, "maximum": 1},
+        "pointing_like": {"type": "number", "minimum": 0, "maximum": 1},
+        "aiming_like": {"type": "number", "minimum": 0, "maximum": 1},
+        "unknown": {"type": "number", "minimum": 0, "maximum": 1}
+      }
+    },
+    "truth_uav_directed": {"type": ["boolean", "null"]},
+    "uav_directed_probability": {"type": "number", "minimum": 0, "maximum": 1},
+    "predicted_direction_enu": {"type": ["array", "null"], "minItems": 3, "maxItems": 3, "items": {"type": "number"}},
+    "truth_direction_enu": {"type": ["array", "null"], "minItems": 3, "maxItems": 3, "items": {"type": "number"}},
+    "latency_ms": {"type": "number", "minimum": 0},
+    "recognition_delay_ms": {"type": ["number", "null"], "minimum": 0},
+    "conditions": {"type": "object"}
+  }
+}

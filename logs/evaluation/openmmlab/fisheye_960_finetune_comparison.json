@@ -1,0 +1,99 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-09-22T02:42:45+00:00",
+  "status": "completed",
+  "dataset": "data/derived/youtube_gdd_fisheye_360/coco/test.json",
+  "image_count": 381,
+  "selection": {
+    "decision": "retain_stable_640",
+    "candidate_promoted": false,
+    "reason": "The candidate slightly improves mAP and medium-object localization, but does not improve small-object AP and reduces firearm recall and large-firearm IoU>=0.5 matches. The safety runtime prioritizes avoiding firearm false negatives over this small precision gain."
+  },
+  "stable_640": {
+    "checkpoint": "models/trained/rtmdet_tiny_youtube_gdd_fisheye_360/best.pth",
+    "sha256": "7bf89970c5b8e9639c6006710bb93ebbb60838c89a05a1eb7f3fb20cf0cee1c5",
+    "input_size": 640,
+    "bbox_mAP_50_95": 0.44120919830277383,
+    "bbox_mAP_50": 0.6884469025653763,
+    "bbox_mAP_small": 0.0,
+    "bbox_mAP_medium": 0.002735603659828811,
+    "bbox_AR_max100": 0.6312681653042689,
+    "gun_ap_50_95": 0.3425016480728233,
+    "gun_ap_50": 0.5715932537031878,
+    "gun_ar_50_95_max100": 0.5358333333333334,
+    "azimuth_mAP_min": 0.41365196064102017,
+    "azimuth_mAP_max": 0.5601197129131441,
+    "iou50_matches": {
+      "gun_small": "1/23",
+      "gun_medium": "32/60",
+      "gun_large": "510/517",
+      "person_small": "0/4",
+      "person_medium": "2/4",
+      "person_large": "354/359"
+    },
+    "runtime_smoke_20_frames": {
+      "report": "logs/evaluation/openmmlab/runtime_smoke_640_stable_comparison.json",
+      "steady_p50_seconds": 0.03121386095881462,
+      "steady_p95_seconds": 0.03969658389687533,
+      "steady_p99_seconds": 0.0566539478302002
+    }
+  },
+  "candidate_640": {
+    "checkpoint": "models/experiments/rtmdet_tiny_youtube_gdd_fisheye_960_finetune/best_coco_bbox_mAP_epoch_29.pth",
+    "sha256": "5135d1ef3f62d2b3c102613563a3f53bf99a0c64cfea7371d832c169238a1d44",
+    "input_size": 640,
+    "bbox_mAP_50_95": 0.4456089111578845,
+    "bbox_mAP_50": 0.6870254852784474,
+    "bbox_mAP_small": 0.0,
+    "bbox_mAP_medium": 0.01838508167526315,
+    "bbox_AR_max100": 0.6188819255222524,
+    "gun_ap_50_95": 0.3513378688072201,
+    "gun_ap_50": 0.5824213180617152,
+    "gun_ar_50_95_max100": 0.5113333333333332,
+    "azimuth_mAP_min": 0.4122588760313476,
+    "azimuth_mAP_max": 0.571345756150131,
+    "iou50_matches": {
+      "gun_small": "1/23",
+      "gun_medium": "37/60",
+      "gun_large": "503/517",
+      "person_small": "0/4",
+      "person_medium": "3/4",
+      "person_large": "357/359"
+    },
+    "prediction_file": "logs/evaluation/openmmlab/fisheye_960_candidate_at_640_predictions.pkl"
+  },
+  "candidate_960": {
+    "checkpoint": "models/experiments/rtmdet_tiny_youtube_gdd_fisheye_960_finetune/best_coco_bbox_mAP_epoch_29.pth",
+    "sha256": "5135d1ef3f62d2b3c102613563a3f53bf99a0c64cfea7371d832c169238a1d44",
+    "input_size": 960,
+    "bbox_mAP_50_95": 0.4457908886528412,
+    "bbox_mAP_50": 0.6839429541781457,
+    "bbox_mAP_small": 0.0,
+    "bbox_mAP_medium": 0.002183567873365538,
+    "bbox_AR_max100": 0.6398816984559492,
+    "gun_ap_50_95": 0.3439867670924957,
+    "gun_ap_50": 0.5703561820803096,
+    "gun_ar_50_95_max100": 0.5361666666666667,
+    "azimuth_mAP_min": 0.42384983810016974,
+    "azimuth_mAP_max": 0.5936510697385853,
+    "iou50_matches": {
+      "gun_small": "1/23",
+      "gun_medium": "38/60",
+      "gun_large": "498/517",
+      "person_small": "0/4",
+      "person_medium": "1/4",
+      "person_large": "354/359"
+    },
+    "prediction_file": "logs/evaluation/openmmlab/fisheye_960_candidate_predictions.pkl",
+    "runtime_smoke_20_frames": {
+      "report": "logs/evaluation/openmmlab/runtime_smoke_960_candidate.json",
+      "steady_p50_seconds": 0.03433217667043209,
+      "steady_p95_seconds": 0.04239741796627636,
+      "steady_p99_seconds": 0.059763057697564376
+    }
+  },
+  "limitations": [
+    "The test set is a deterministic synthetic fisheye transform, not footage from the physical underbody camera.",
+    "Only 23 small firearm annotations and four small person annotations are present, so real underbody-camera collection remains required."
+  ]
+}

@@ -1,0 +1,11 @@
+std_msgs/Header header
+string candidate_id
+geometry_msgs/Point position_enu
+geometry_msgs/Vector3 velocity_enu
+float32 minimum_obstacle_distance_m
+float32 minimum_person_distance_m
+float32 dynamic_collision_probability
+bool moves_toward_threat
+uint64 generated_monotonic_ns
+uint64 valid_until_monotonic_ns
+

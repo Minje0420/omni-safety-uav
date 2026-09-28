@@ -1,0 +1,335 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-09-22T05:31:28.136705+00:00",
+  "status": "passed",
+  "calibration_policy": {
+    "positive_label": "aiming_like",
+    "known_safe_labels": [
+      "neutral",
+      "carrying",
+      "pointing_like"
+    ],
+    "excluded_label": "unknown",
+    "minimum_validation_recall": 0.95,
+    "minimum_recall_feasible_after_state_constraints": false,
+    "state_constraint": "abort_enter must be strictly greater than caution_enter",
+    "directed_context": {
+      "alignment": 0.95,
+      "verified_firearm_association": 0.95,
+      "distance_m": 5.0,
+      "track_confidence": 0.95,
+      "pose_confidence": 0.95,
+      "uncertainty": "normalized action entropy"
+    }
+  },
+  "inputs": {
+    "validation_predictions": "logs/evaluation/openmmlab/action_validation_runtime_equivalent_predictions.pkl",
+    "test_predictions": "logs/evaluation/openmmlab/action_test_runtime_equivalent_predictions.pkl",
+    "runtime_equivalent_config": "models/configs/mmaction2/tsm_r50_firearm_actions_runtime_eval.py"
+  },
+  "calibrated_thresholds": {
+    "abort_action_floor": 0.6262061663922693,
+    "abort_enter": 0.46830950140908206,
+    "pure_pointing_threat_probability_ceiling": 0.6,
+    "pure_pointing_is_below_action_floor": true
+  },
+  "checked_in_config": {
+    "abort_action_floor": 0.6262061663922693,
+    "abort_enter": 0.46830950140908206,
+    "matches_calibration": true
+  },
+  "validation": {
+    "action_at_calibrated_floor": {
+      "threshold": 0.6262061663922693,
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "specificity": 1.0,
+      "f1": 1.0,
+      "true_positive": 17,
+      "false_positive": 0,
+      "true_negative": 32,
+      "false_negative": 0
+    },
+    "danger_at_calibrated_floor": {
+      "threshold": 0.46830950140908206,
+      "accuracy": 0.9795918367346939,
+      "precision": 1.0,
+      "recall": 0.9411764705882353,
+      "specificity": 1.0,
+      "f1": 0.9696969696969697,
+      "true_positive": 16,
+      "false_positive": 0,
+      "true_negative": 32,
+      "false_negative": 1
+    },
+    "action_at_previous_floor": {
+      "threshold": 0.65,
+      "accuracy": 0.9795918367346939,
+      "precision": 1.0,
+      "recall": 0.9411764705882353,
+      "specificity": 1.0,
+      "f1": 0.9696969696969697,
+      "true_positive": 16,
+      "false_positive": 0,
+      "true_negative": 32,
+      "false_negative": 1
+    },
+    "danger_at_previous_floor": {
+      "threshold": 0.75,
+      "accuracy": 0.8571428571428571,
+      "precision": 1.0,
+      "recall": 0.5882352941176471,
+      "specificity": 1.0,
+      "f1": 0.7407407407407407,
+      "true_positive": 10,
+      "false_positive": 0,
+      "true_negative": 32,
+      "false_negative": 7
+    }
+  },
+  "held_out_test": {
+    "action_at_calibrated_floor": {
+      "threshold": 0.6262061663922693,
+      "accuracy": 0.9292929292929293,
+      "precision": 1.0,
+      "recall": 0.8157894736842105,
+      "specificity": 1.0,
+      "f1": 0.898550724637681,
+      "true_positive": 31,
+      "false_positive": 0,
+      "true_negative": 61,
+      "false_negative": 7
+    },
+    "danger_at_calibrated_floor": {
+      "threshold": 0.46830950140908206,
+      "accuracy": 0.9191919191919192,
+      "precision": 1.0,
+      "recall": 0.7894736842105263,
+      "specificity": 1.0,
+      "f1": 0.8823529411764706,
+      "true_positive": 30,
+      "false_positive": 0,
+      "true_negative": 61,
+      "false_negative": 8
+    },
+    "action_at_previous_floor": {
+      "threshold": 0.65,
+      "accuracy": 0.9292929292929293,
+      "precision": 1.0,
+      "recall": 0.8157894736842105,
+      "specificity": 1.0,
+      "f1": 0.898550724637681,
+      "true_positive": 31,
+      "false_positive": 0,
+      "true_negative": 61,
+      "false_negative": 7
+    },
+    "danger_at_previous_floor": {
+      "threshold": 0.75,
+      "accuracy": 0.8585858585858586,
+      "precision": 1.0,
+      "recall": 0.631578947368421,
+      "specificity": 1.0,
+      "f1": 0.7741935483870968,
+      "true_positive": 24,
+      "false_positive": 0,
+      "true_negative": 61,
+      "false_negative": 14
+    },
+    "previous_directed_replay": {
+      "clip_count": 101,
+      "abort_count": 26,
+      "known_safe_abort_count": 0,
+      "by_label": {
+        "neutral": {
+          "clips": 8,
+          "abort_count": 0
+        },
+        "carrying": {
+          "clips": 47,
+          "abort_count": 0
+        },
+        "pointing_like": {
+          "clips": 6,
+          "abort_count": 0
+        },
+        "aiming_like": {
+          "clips": 38,
+          "abort_count": 24
+        },
+        "unknown": {
+          "clips": 2,
+          "abort_count": 2
+        }
+      },
+      "abort_paths": [
+        "data/raw/firearm_actions_v2/extracted/Gun_Action_Recognition_Dataset/Handgun/PAH1_C2_P3_V1_HB_1/video.mp4",
+        "data/raw/firearm_actions_v2/extracted/Gun_Action_Recognition_Dataset/Handgun/PAH1_C2_P3_V1_HB_3/video.mp4",
+        "data/raw/firearm_actions_v2/extracted/Gun_Action_Recognition_Dataset/Handgun/PAH1_C2_P3_V2_HB_2/video.mp4",
+        "data/raw/firearm_actions_v2/extracted/Gun_Action_Recognition_Dataset/Handgun/PAH2_C2_P3_V1_HB_4/video.mp4",
+        "data/raw/firearm_actions_v2/extracted/Gun_Action_Recognition_Dataset/Handgun/PAH2_C2_P3_V2_HB_2/video.mp4",
+        "data/raw/firearm_actions_v2/extracted/Gun_Action_Recognition_Dataset/Handgun/PAH3_C2_P3_V2_HB_3/video.mp4",
+        "data/raw/firearm_actions_v2/extracted/Gun_Action_Recognition_Dataset/Handgun/PAH5_C2_P3_V1_HB_2/video.mp4",
+        "data/raw/firearm_actions_v2/extracted/Gun_Action_Recognition_Dataset/Handgun/PAH5_C2_P3_V2_HB_1/video.mp4",
+        "data/raw/firearm_actions_v2/extracted/Gun_Action_Recognition_Dataset/Handgun/PAH6_C2_P3_V1_HB_1/video.mp4",
+        "data/raw/firearm_actions_v2/extracted/Gun_Action_Recognition_Dataset/Handgun/PAH7_C2_P3_V1_HB_2/video.mp4",
+        "data/raw/firearm_actions_v2/extracted/Gun_Action_Recognition_Dataset/Handgun/PAH7_C2_P3_V2_HB_1/video.mp4",
+        "data/raw/firearm_actions_v2/extracted/Gun_Action_Recognition_Dataset/Handgun/PAH8_C2_P3_V1_HB_1/video.mp4",
+        "data/raw/firearm_actions_v2/extracted/Gun_Action_Recognition_Dataset/Handgun/PAH9_C2_P3_V1_HB_2/video.mp4",
+        "data/raw/firearm_actions_v2/extracted/Gun_Action_Recognition_Dataset/Handgun/PAH9_C2_P3_V2_HB_2/video.mp4",
+        "data/raw/firearm_actions_v2/extracted/Gun_Action_Recognition_Dataset/Machine_Gun/PAW1_C2_P3_V1_HB_2/video.mp4",
+        "data/raw/firearm_actions_v2/extracted/Gun_Action_Recognition_Dataset/Machine_Gun/PAW1_C2_P3_V2_HB_2/video.mp4",
+        "data/raw/firearm_actions_v2/extracted/Gun_Action_Recognition_Dataset/Machine_Gun/PAW2_C2_P3_V1_HB_2/video.mp4",
+        "data/raw/firearm_actions_v2/extracted/Gun_Action_Recognition_Dataset/Machine_Gun/PAW2_C2_P3_V2_HB_1/video.mp4",
+        "data/raw/firearm_actions_v2/extracted/Gun_Action_Recognition_Dataset/Machine_Gun/PAW4_C2_P3_V2_HB_1/video.mp4",
+        "data/raw/firearm_actions_v2/extracted/Gun_Action_Recognition_Dataset/Machine_Gun/PAW5_C2_P3_V1_HB_2/video.mp4",
+        "data/raw/firearm_actions_v2/extracted/Gun_Action_Recognition_Dataset/Machine_Gun/PAW5_C2_P3_V2_HB_1/video.mp4",
+        "data/raw/firearm_actions_v2/extracted/Gun_Action_Recognition_Dataset/Machine_Gun/PAW6_C2_P3_V1_HB_1/video.mp4",
+        "data/raw/firearm_actions_v2/extracted/Gun_Action_Recognition_Dataset/Machine_Gun/PAW6_C2_P3_V2_HB_2/video.mp4",
+        "data/raw/firearm_actions_v2/extracted/Gun_Action_Recognition_Dataset/Machine_Gun/PAW8_C2_P3_V1_HB_1/video.mp4",
+        "data/raw/firearm_actions_v2/extracted/Gun_Action_Recognition_Dataset/Machine_Gun/PAW8_C2_P3_V1_HB_3/video.mp4",
+        "data/raw/firearm_actions_v2/extracted/Gun_Action_Recognition_Dataset/Machine_Gun/PAW8_C2_P3_V2_HB_3/video.mp4"
+      ]
+    },
+    "calibrated_replays": {
+      "directed_firearm": {
+        "clip_count": 101,
+        "abort_count": 32,
+        "known_safe_abort_count": 0,
+        "by_label": {
+          "neutral": {
+            "clips": 8,
+            "abort_count": 0
+          },
+          "carrying": {
+            "clips": 47,
+            "abort_count": 0
+          },
+          "pointing_like": {
+            "clips": 6,
+            "abort_count": 0
+          },
+          "aiming_like": {
+            "clips": 38,
+            "abort_count": 30
+          },
+          "unknown": {
+            "clips": 2,
+            "abort_count": 2
+          }
+        },
+        "abort_paths": [
+          "data/raw/firearm_actions_v2/extracted/Gun_Action_Recognition_Dataset/Handgun/PAH1_C2_P3_V1_HB_1/video.mp4",
+          "data/raw/firearm_actions_v2/extracted/Gun_Action_Recognition_Dataset/Handgun/PAH1_C2_P3_V1_HB_3/video.mp4",
+          "data/raw/firearm_actions_v2/extracted/Gun_Action_Recognition_Dataset/Handgun/PAH1_C2_P3_V2_HB_2/video.mp4",
+          "data/raw/firearm_actions_v2/extracted/Gun_Action_Recognition_Dataset/Handgun/PAH1_C2_P3_V2_HB_3/video.mp4",
+          "data/raw/firearm_actions_v2/extracted/Gun_Action_Recognition_Dataset/Handgun/PAH2_C2_P3_V1_HB_1/video.mp4",
+          "data/raw/firearm_actions_v2/extracted/Gun_Action_Recognition_Dataset/Handgun/PAH2_C2_P3_V1_HB_4/video.mp4",
+          "data/raw/firearm_actions_v2/extracted/Gun_Action_Recognition_Dataset/Handgun/PAH2_C2_P3_V2_HB_2/video.mp4",
+          "data/raw/firearm_actions_v2/extracted/Gun_Action_Recognition_Dataset/Handgun/PAH2_C2_P3_V2_HB_4/video.mp4",
+          "data/raw/firearm_actions_v2/extracted/Gun_Action_Recognition_Dataset/Handgun/PAH3_C2_P3_V2_HB_1/video.mp4",
+          "data/raw/firearm_actions_v2/extracted/Gun_Action_Recognition_Dataset/Handgun/PAH3_C2_P3_V2_HB_3/video.mp4",
+          "data/raw/firearm_actions_v2/extracted/Gun_Action_Recognition_Dataset/Handgun/PAH5_C2_P3_V1_HB_2/video.mp4",
+          "data/raw/firearm_actions_v2/extracted/Gun_Action_Recognition_Dataset/Handgun/PAH5_C2_P3_V2_HB_1/video.mp4",
+          "data/raw/firearm_actions_v2/extracted/Gun_Action_Recognition_Dataset/Handgun/PAH6_C2_P3_V1_HB_1/video.mp4",
+          "data/raw/firearm_actions_v2/extracted/Gun_Action_Recognition_Dataset/Handgun/PAH6_C2_P3_V2_HB_1/video.mp4",
+          "data/raw/firearm_actions_v2/extracted/Gun_Action_Recognition_Dataset/Handgun/PAH7_C2_P3_V1_HB_2/video.mp4",
+          "data/raw/firearm_actions_v2/extracted/Gun_Action_Recognition_Dataset/Handgun/PAH7_C2_P3_V2_HB_1/video.mp4",
+          "data/raw/firearm_actions_v2/extracted/Gun_Action_Recognition_Dataset/Handgun/PAH8_C2_P3_V1_HB_1/video.mp4",
+          "data/raw/firearm_actions_v2/extracted/Gun_Action_Recognition_Dataset/Handgun/PAH9_C2_P3_V1_HB_2/video.mp4",
+          "data/raw/firearm_actions_v2/extracted/Gun_Action_Recognition_Dataset/Handgun/PAH9_C2_P3_V2_HB_2/video.mp4",
+          "data/raw/firearm_actions_v2/extracted/Gun_Action_Recognition_Dataset/Machine_Gun/PAW1_C2_P3_V1_HB_2/video.mp4",
+          "data/raw/firearm_actions_v2/extracted/Gun_Action_Recognition_Dataset/Machine_Gun/PAW1_C2_P3_V2_HB_2/video.mp4",
+          "data/raw/firearm_actions_v2/extracted/Gun_Action_Recognition_Dataset/Machine_Gun/PAW2_C2_P3_V1_HB_2/video.mp4",
+          "data/raw/firearm_actions_v2/extracted/Gun_Action_Recognition_Dataset/Machine_Gun/PAW2_C2_P3_V2_HB_1/video.mp4",
+          "data/raw/firearm_actions_v2/extracted/Gun_Action_Recognition_Dataset/Machine_Gun/PAW4_C2_P3_V2_HB_1/video.mp4",
+          "data/raw/firearm_actions_v2/extracted/Gun_Action_Recognition_Dataset/Machine_Gun/PAW5_C2_P3_V1_HB_2/video.mp4",
+          "data/raw/firearm_actions_v2/extracted/Gun_Action_Recognition_Dataset/Machine_Gun/PAW5_C2_P3_V2_HB_1/video.mp4",
+          "data/raw/firearm_actions_v2/extracted/Gun_Action_Recognition_Dataset/Machine_Gun/PAW6_C2_P3_V1_HB_1/video.mp4",
+          "data/raw/firearm_actions_v2/extracted/Gun_Action_Recognition_Dataset/Machine_Gun/PAW6_C2_P3_V2_HB_2/video.mp4",
+          "data/raw/firearm_actions_v2/extracted/Gun_Action_Recognition_Dataset/Machine_Gun/PAW8_C2_P3_V1_HB_1/video.mp4",
+          "data/raw/firearm_actions_v2/extracted/Gun_Action_Recognition_Dataset/Machine_Gun/PAW8_C2_P3_V1_HB_3/video.mp4",
+          "data/raw/firearm_actions_v2/extracted/Gun_Action_Recognition_Dataset/Machine_Gun/PAW8_C2_P3_V2_HB_1/video.mp4",
+          "data/raw/firearm_actions_v2/extracted/Gun_Action_Recognition_Dataset/Machine_Gun/PAW8_C2_P3_V2_HB_3/video.mp4"
+        ]
+      },
+      "aiming_away": {
+        "clip_count": 101,
+        "abort_count": 0,
+        "known_safe_abort_count": 0,
+        "by_label": {
+          "neutral": {
+            "clips": 8,
+            "abort_count": 0
+          },
+          "carrying": {
+            "clips": 47,
+            "abort_count": 0
+          },
+          "pointing_like": {
+            "clips": 6,
+            "abort_count": 0
+          },
+          "aiming_like": {
+            "clips": 38,
+            "abort_count": 0
+          },
+          "unknown": {
+            "clips": 2,
+            "abort_count": 0
+          }
+        },
+        "abort_paths": []
+      },
+      "no_verified_firearm": {
+        "clip_count": 101,
+        "abort_count": 0,
+        "known_safe_abort_count": 0,
+        "by_label": {
+          "neutral": {
+            "clips": 8,
+            "abort_count": 0
+          },
+          "carrying": {
+            "clips": 47,
+            "abort_count": 0
+          },
+          "pointing_like": {
+            "clips": 6,
+            "abort_count": 0
+          },
+          "aiming_like": {
+            "clips": 38,
+            "abort_count": 0
+          },
+          "unknown": {
+            "clips": 2,
+            "abort_count": 0
+          }
+        },
+        "abort_paths": []
+      }
+    },
+    "unknown_review": [
+      {
+        "path": "data/raw/firearm_actions_v2/extracted/Gun_Action_Recognition_Dataset/Handgun/PAH9_C2_P3_V1_HB_2/video.mp4",
+        "action_evidence": 0.918851894380698,
+        "danger_score": 0.7650622310501768,
+        "treatment": "reported separately; not counted as known-safe"
+      },
+      {
+        "path": "data/raw/firearm_actions_v2/extracted/Gun_Action_Recognition_Dataset/Handgun/PAH9_C2_P3_V2_HB_2/video.mp4",
+        "action_evidence": 0.9689763852918842,
+        "danger_score": 0.8397153958995468,
+        "treatment": "reported separately; not counted as known-safe"
+      }
+    ]
+  },
+  "limitations": [
+    "Thresholds are a public-dataset baseline, not real underbody-fisheye calibration.",
+    "The validation split contains only 17 aiming clips; rig-data recalibration is required.",
+    "The directed context is standardized because this dataset has no UAV-relative 3D aim labels.",
+    "ABORT still requires sustained fresh evidence plus independent alignment and verified-firearm gates."
+  ]
+}

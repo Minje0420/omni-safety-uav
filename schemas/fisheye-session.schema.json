@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/omni-safety/fisheye-session.schema.json",
+  "title": "Controlled fisheye collection session",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "session_id", "recorded_utc", "calibration_id", "cameras", "consent_records", "safety", "clips"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "session_id": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,63}$"},
+    "recorded_utc": {"type": "string", "format": "date-time"},
+    "calibration_id": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,63}$"},
+    "cameras": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string"}},
+    "consent_records": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["participant_id", "consent_id", "valid"],
+        "properties": {
+          "participant_id": {"type": "string"},
+          "consent_id": {"type": "string"},
+          "valid": {"type": "boolean"}
+        }
+      }
+    },
+    "safety": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["nonfunctional_props_only", "actual_weapons_present", "geofence_verified", "manual_override_verified", "safety_officer", "manual_override_operator"],
+      "properties": {
+        "nonfunctional_props_only": {"const": true},
+        "actual_weapons_present": {"const": false},
+        "geofence_verified": {"type": "boolean"},
+        "manual_override_verified": {"type": "boolean"},
+        "safety_officer": {"type": "string", "minLength": 1},
+        "manual_override_operator": {"type": "string", "minLength": 1}
+      }
+    },
+    "clips": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["clip_id", "media_path", "annotation_path", "split", "subject_ids", "scene_id", "conditions", "sha256", "size_bytes"],
+        "properties": {
+          "clip_id": {"type": "string"},
+          "media_path": {"type": "string"},
+          "annotation_path": {"type": "string"},
+          "split": {"enum": ["train", "validation", "test"]},
+          "subject_ids": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string"}},
+          "scene_id": {"type": "string", "minLength": 1},
+          "conditions": {
+            "type": "object",
+            "required": ["distance_band", "azimuth_deg", "elevation_deg", "fisheye_radius_band", "lighting", "occlusion"]
+          },
+          "sha256": {"type": "string", "pattern": "^[a-fA-F0-9]{64}$"},
+          "size_bytes": {"type": "integer", "minimum": 1}
+        }
+      }
+    }
+  }
+}

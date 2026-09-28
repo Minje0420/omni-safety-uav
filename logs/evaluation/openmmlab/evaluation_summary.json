@@ -1,0 +1,361 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-09-22T01:38:41.455534+00:00",
+  "status": "completed",
+  "checkpoints": {
+    "detector": {
+      "checkpoint": "models/trained/rtmdet_tiny_youtube_gdd/best.pth",
+      "metadata": "models/trained/rtmdet_tiny_youtube_gdd/best.pth.json",
+      "source_checkpoint": "best_coco_bbox_mAP_epoch_100.pth",
+      "size_bytes": 49104669,
+      "sha256": "26d622161e14ee53ce5997532a074f074a8eecdf462e469358f40fa8c4539164",
+      "verified": true
+    },
+    "action": {
+      "checkpoint": "models/trained/tsm_r50_firearm_actions/best.pth",
+      "metadata": "models/trained/tsm_r50_firearm_actions/best.pth.json",
+      "source_checkpoint": "best_acc_top1_epoch_10.pth",
+      "size_bytes": 94473215,
+      "sha256": "8beb28c5c54b78809fef2f887f411004a6333a968678b4885a7843d8527a2a23",
+      "verified": true
+    },
+    "fisheye_detector": {
+      "checkpoint": "models/trained/rtmdet_tiny_youtube_gdd_fisheye_360/best.pth",
+      "metadata": "models/trained/rtmdet_tiny_youtube_gdd_fisheye_360/best.pth.json",
+      "source_checkpoint": "best_coco_bbox_mAP_epoch_100.pth",
+      "size_bytes": 49101661,
+      "sha256": "7bf89970c5b8e9639c6006710bb93ebbb60838c89a05a1eb7f3fb20cf0cee1c5",
+      "verified": true
+    }
+  },
+  "detector_perspective": {
+    "annotation_file": "data/processed/youtube_gdd/coco/test.json",
+    "prediction_file": "logs/evaluation/openmmlab/detector_perspective_predictions.pkl",
+    "image_count": 381,
+    "prediction_count": 381,
+    "count_matches": true,
+    "metrics": {
+      "bbox_mAP_50_95": 0.6393037218474662,
+      "bbox_mAP_50": 0.8326569553307073,
+      "bbox_mAP_75": 0.6846701418581751,
+      "bbox_mAP_small": 0.0,
+      "bbox_mAP_medium": 0.08146012206630149,
+      "bbox_mAP_large": 0.6921215213532117,
+      "bbox_AR_max1": 0.5644052069848914,
+      "bbox_AR_max10": 0.6940991427304083,
+      "bbox_AR_max100": 0.7399184824427205
+    },
+    "per_class": {
+      "person": {
+        "category_id": 1,
+        "annotation_count": 367,
+        "ap_50_95": 0.7750625840470627,
+        "ap_50": 0.9093330891123871,
+        "ar_50_95_max100": 0.848773841961853
+      },
+      "gun": {
+        "category_id": 2,
+        "annotation_count": 602,
+        "ap_50_95": 0.5035448596478697,
+        "ap_50": 0.7559808215490275,
+        "ar_50_95_max100": 0.631063122923588
+      }
+    },
+    "stratified_azimuth_45deg": {}
+  },
+  "perspective_detector_on_fisheye": {
+    "annotation_file": "data/derived/youtube_gdd_fisheye_360/coco/test.json",
+    "prediction_file": "logs/evaluation/openmmlab/perspective_detector_on_fisheye_predictions.pkl",
+    "image_count": 381,
+    "prediction_count": 381,
+    "count_matches": true,
+    "metrics": {
+      "bbox_mAP_50_95": 0.17006898592588285,
+      "bbox_mAP_50": 0.39603794359983396,
+      "bbox_mAP_75": 0.12302278786696519,
+      "bbox_mAP_small": 0.0,
+      "bbox_mAP_medium": 6.002158642329153e-06,
+      "bbox_mAP_large": 0.18220234144949546,
+      "bbox_AR_max1": 0.2363796548592189,
+      "bbox_AR_max10": 0.30961807447774753,
+      "bbox_AR_max100": 0.34086898274296096
+    },
+    "per_class": {
+      "person": {
+        "category_id": 1,
+        "annotation_count": 367,
+        "ap_50_95": 0.21375177421906555,
+        "ap_50": 0.4897696655112749,
+        "ar_50_95_max100": 0.40490463215258854
+      },
+      "gun": {
+        "category_id": 2,
+        "annotation_count": 600,
+        "ap_50_95": 0.12638619763270018,
+        "ap_50": 0.30230622168839305,
+        "ar_50_95_max100": 0.2768333333333334
+      }
+    },
+    "stratified_azimuth_45deg": {
+      "0": {
+        "start_deg": 0,
+        "end_deg": 45,
+        "image_count": 53,
+        "bbox_mAP_50_95": 0.1883882874904922,
+        "bbox_mAP_50": 0.45271970737661044,
+        "bbox_AR_max100": 0.37355237475601827
+      },
+      "1": {
+        "start_deg": 45,
+        "end_deg": 90,
+        "image_count": 46,
+        "bbox_mAP_50_95": 0.1823121612950108,
+        "bbox_mAP_50": 0.3743637941098204,
+        "bbox_AR_max100": 0.32967479674796746
+      },
+      "2": {
+        "start_deg": 90,
+        "end_deg": 135,
+        "image_count": 48,
+        "bbox_mAP_50_95": 0.15404559119862526,
+        "bbox_mAP_50": 0.3368953284771274,
+        "bbox_AR_max100": 0.3182875264270613
+      },
+      "3": {
+        "start_deg": 135,
+        "end_deg": 180,
+        "image_count": 52,
+        "bbox_mAP_50_95": 0.1606036285895086,
+        "bbox_mAP_50": 0.377912762322742,
+        "bbox_AR_max100": 0.3168235294117647
+      },
+      "4": {
+        "start_deg": 180,
+        "end_deg": 225,
+        "image_count": 29,
+        "bbox_mAP_50_95": 0.19835395913138604,
+        "bbox_mAP_50": 0.46122131963524116,
+        "bbox_AR_max100": 0.3823076923076923
+      },
+      "5": {
+        "start_deg": 225,
+        "end_deg": 270,
+        "image_count": 52,
+        "bbox_mAP_50_95": 0.17164017224930653,
+        "bbox_mAP_50": 0.4138697236439799,
+        "bbox_AR_max100": 0.3211986681465039
+      },
+      "6": {
+        "start_deg": 270,
+        "end_deg": 315,
+        "image_count": 53,
+        "bbox_mAP_50_95": 0.18638572966294192,
+        "bbox_mAP_50": 0.4372905463069249,
+        "bbox_AR_max100": 0.37794981916817355
+      },
+      "7": {
+        "start_deg": 315,
+        "end_deg": 360,
+        "image_count": 48,
+        "bbox_mAP_50_95": 0.21818839947765134,
+        "bbox_mAP_50": 0.4417775972380172,
+        "bbox_AR_max100": 0.3357533064979873
+      }
+    }
+  },
+  "action": {
+    "annotation_file": "data/processed/firearm_actions_v2/mmaction/test.txt",
+    "prediction_file": "logs/evaluation/openmmlab/action_predictions.pkl",
+    "class_map_file": "data/processed/firearm_actions_v2/mmaction/class_map.json",
+    "clip_count": 101,
+    "prediction_count": 101,
+    "count_matches": true,
+    "labels": [
+      "neutral",
+      "carrying",
+      "pointing_like",
+      "aiming_like",
+      "unknown"
+    ],
+    "metrics": {
+      "top1_accuracy": 0.8118811881188119,
+      "macro_f1": 0.5191446540880503,
+      "expected_calibration_error_10_bins": 0.0707441559522459,
+      "multiclass_brier_score": 0.2623999756098291
+    },
+    "per_class": {
+      "neutral": {
+        "precision": 0.5,
+        "recall": 0.125,
+        "f1": 0.2,
+        "support": 8
+      },
+      "carrying": {
+        "precision": 0.7627118644067796,
+        "recall": 0.9574468085106383,
+        "f1": 0.8490566037735849,
+        "support": 47
+      },
+      "pointing_like": {
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1": 0.6666666666666666,
+        "support": 6
+      },
+      "aiming_like": {
+        "precision": 0.8918918918918919,
+        "recall": 0.868421052631579,
+        "f1": 0.88,
+        "support": 38
+      },
+      "unknown": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 2
+      }
+    },
+    "confusion_matrix_truth_rows": [
+      [
+        1,
+        7,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        45,
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        2,
+        3,
+        1,
+        0
+      ],
+      [
+        0,
+        5,
+        0,
+        33,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        2,
+        0
+      ]
+    ]
+  },
+  "interpretation": {
+    "fisheye_domain_gap": "The perspective-trained detector loses substantial accuracy on the deterministic fisheye transform. A direct synthetic-fisheye training comparison is included, but real underbody-camera data remain required.",
+    "deployment_status": "Research baseline only; this report does not establish real-flight readiness.",
+    "fisheye_training_map_delta": 0.271140212376891
+  },
+  "fisheye_detector_on_fisheye": {
+    "annotation_file": "data/derived/youtube_gdd_fisheye_360/coco/test.json",
+    "prediction_file": "logs/evaluation/openmmlab/fisheye_detector_on_fisheye_predictions.pkl",
+    "image_count": 381,
+    "prediction_count": 381,
+    "count_matches": true,
+    "metrics": {
+      "bbox_mAP_50_95": 0.44120919830277383,
+      "bbox_mAP_50": 0.6884469025653763,
+      "bbox_mAP_75": 0.45816318120725863,
+      "bbox_mAP_small": 0.0,
+      "bbox_mAP_medium": 0.002735603659828811,
+      "bbox_mAP_large": 0.4737488698030862,
+      "bbox_AR_max1": 0.44236058128973654,
+      "bbox_AR_max10": 0.5744961398728428,
+      "bbox_AR_max100": 0.6312681653042689
+    },
+    "per_class": {
+      "person": {
+        "category_id": 1,
+        "annotation_count": 367,
+        "ap_50_95": 0.5399167485327243,
+        "ap_50": 0.8053005514275648,
+        "ar_50_95_max100": 0.7267029972752044
+      },
+      "gun": {
+        "category_id": 2,
+        "annotation_count": 600,
+        "ap_50_95": 0.3425016480728233,
+        "ap_50": 0.5715932537031878,
+        "ar_50_95_max100": 0.5358333333333334
+      }
+    },
+    "stratified_azimuth_45deg": {
+      "0": {
+        "start_deg": 0,
+        "end_deg": 45,
+        "image_count": 53,
+        "bbox_mAP_50_95": 0.44882339026246776,
+        "bbox_mAP_50": 0.7066080930418439,
+        "bbox_AR_max100": 0.6483842984168293
+      },
+      "1": {
+        "start_deg": 45,
+        "end_deg": 90,
+        "image_count": 46,
+        "bbox_mAP_50_95": 0.5041808392265098,
+        "bbox_mAP_50": 0.7720101872426945,
+        "bbox_AR_max100": 0.6815575524176294
+      },
+      "2": {
+        "start_deg": 90,
+        "end_deg": 135,
+        "image_count": 48,
+        "bbox_mAP_50_95": 0.4389157592446176,
+        "bbox_mAP_50": 0.7139830489469176,
+        "bbox_AR_max100": 0.6317577771066143
+      },
+      "3": {
+        "start_deg": 135,
+        "end_deg": 180,
+        "image_count": 52,
+        "bbox_mAP_50_95": 0.4224021235792739,
+        "bbox_mAP_50": 0.6899804873612416,
+        "bbox_AR_max100": 0.6045294117647059
+      },
+      "4": {
+        "start_deg": 180,
+        "end_deg": 225,
+        "image_count": 29,
+        "bbox_mAP_50_95": 0.5601197129131441,
+        "bbox_mAP_50": 0.786601137663556,
+        "bbox_AR_max100": 0.7217032967032966
+      },
+      "5": {
+        "start_deg": 225,
+        "end_deg": 270,
+        "image_count": 52,
+        "bbox_mAP_50_95": 0.41365196064102017,
+        "bbox_mAP_50": 0.6149855378853963,
+        "bbox_AR_max100": 0.5923973362930078
+      },
+      "6": {
+        "start_deg": 270,
+        "end_deg": 315,
+        "image_count": 53,
+        "bbox_mAP_50_95": 0.44311028437753835,
+        "bbox_mAP_50": 0.6975880703745845,
+        "bbox_AR_max100": 0.6196993670886075
+      },
+      "7": {
+        "start_deg": 315,
+        "end_deg": 360,
+        "image_count": 48,
+        "bbox_mAP_50_95": 0.4565066496169038,
+        "bbox_mAP_50": 0.6704126850095227,
+        "bbox_AR_max100": 0.6308941920644048
+      }
+    }
+  }
+}

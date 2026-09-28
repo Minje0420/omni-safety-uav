@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.omni-safety/schemas/rig-calibration.schema.json",
+  "title": "Omni fisheye rig calibration",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "calibration_id", "cameras"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "calibration_id": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,127}$"},
+    "cameras": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["model", "intrinsics", "rotation_camera_to_base", "translation_camera_in_base_m"],
+        "properties": {
+          "model": {"const": "mei"},
+          "intrinsics": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["xi", "fx", "fy", "cx", "cy"],
+            "properties": {
+              "xi": {"type": "number"}, "fx": {"type": "number", "exclusiveMinimum": 0},
+              "fy": {"type": "number", "exclusiveMinimum": 0}, "cx": {"type": "number"}, "cy": {"type": "number"}
+            }
+          },
+          "distortion": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {"k1": {"type": "number"}, "k2": {"type": "number"}, "p1": {"type": "number"}, "p2": {"type": "number"}}
+          },
+          "rotation_camera_to_base": {"type": "array", "items": {"type": "number"}, "minItems": 9, "maxItems": 9},
+          "translation_camera_in_base_m": {"type": "array", "items": {"type": "number"}, "minItems": 3, "maxItems": 3}
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-09-22T04:53:47.879908+00:00",
+  "status": "completed",
+  "device": "cuda:0",
+  "image_count": 381,
+  "tile_overlap": 0.25,
+  "tile_score_threshold": 0.05,
+  "nms_iou": 0.65,
+  "window_count": {
+    "minimum": 3,
+    "maximum": 3
+  },
+  "latency_seconds": {
+    "p50": 0.05775996204465628,
+    "p95": 0.07557759433984756,
+    "p99": 0.08692372869700193
+  },
+  "output": "logs/evaluation/openmmlab/fisheye_detector_tiled_thr005_predictions.pkl"
+}

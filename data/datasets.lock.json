@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "datasets": [
+    {
+      "id": "firearm_actions_v2",
+      "name": "Action recognition and object detection dataset for firearm-related actions",
+      "version": "2",
+      "purpose": "temporal_action_pretraining_and_offline_evaluation",
+      "license": "CC BY-NC 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-nc/3.0/",
+      "source_page": "https://data.mendeley.com/datasets/bbzpxhd22j/2",
+      "metadata_url": "https://data.mendeley.com/public-api/datasets/bbzpxhd22j/files?folder_id=root&version=2",
+      "remote_filename": "Gun_Action_Recognition_Dataset.zip",
+      "archive": "data/raw/firearm_actions_v2/Gun_Action_Recognition_Dataset.zip",
+      "extract_to": "data/raw/firearm_actions_v2/extracted",
+      "size_bytes": 2248654752,
+      "sha256": "b52fa773c20a22d7e93ccf776f22eb8c73184e346d3c62303d8c78cbc3cf3a6a",
+      "non_commercial_only": true
+    },
+    {
+      "id": "youtube_gdd",
+      "name": "YouTube Gun Detection Dataset",
+      "version": "99038bb635db5a4a44a3326b8584bc0da08a2ba9",
+      "purpose": "person_and_object_detector_pretraining_only",
+      "license": "Apache-2.0 for the repository; original media rights remain with their owners",
+      "license_url": "https://github.com/UCAS-GYX/YouTube-GDD/blob/main/LICENSE",
+      "source_page": "https://github.com/UCAS-GYX/YouTube-GDD",
+      "download_url": "https://drive.usercontent.google.com/download?id=1TH6kSx7WoFRrUPbxcDGYBrFrYUI1ReWa&export=download&confirm=t",
+      "archive": "data/raw/youtube_gdd/YouTube-GDD.zip",
+      "extract_to": "data/raw/youtube_gdd/extracted",
+      "size_bytes": 1130516090,
+      "sha256": "e776a5abe4bfc0d5ba2c30574c7de6552b7e503f2b9c3163a581cb280d4491be",
+      "repository_url": "https://github.com/UCAS-GYX/YouTube-GDD.git",
+      "repository_commit": "99038bb635db5a4a44a3326b8584bc0da08a2ba9",
+      "repository_path": "data/raw/youtube_gdd/repository",
+      "non_commercial_only": false
+    },
+    {
+      "id": "sohas_weapon_lookalikes",
+      "name": "SOHAS weapons and similar handled objects",
+      "version": "48860b990e4d4f57fe100248887fceb248475dc8",
+      "purpose": "firearm_verifier_hard_negative_pretraining",
+      "license": "CC BY 4.0",
+      "license_url": "https://github.com/ari-dasci/OD-WeaponDetection/blob/48860b990e4d4f57fe100248887fceb248475dc8/License.md",
+      "source_page": "https://github.com/ari-dasci/OD-WeaponDetection/tree/48860b990e4d4f57fe100248887fceb248475dc8/Weapons%20and%20similar%20handled%20objects",
+      "archive": "data/raw/sohas/repository-only",
+      "extract_to": "data/raw/sohas/repository",
+      "size_bytes": 0,
+      "sha256": null,
+      "repository_only": true,
+      "repository_url": "https://github.com/ari-dasci/OD-WeaponDetection.git",
+      "repository_commit": "48860b990e4d4f57fe100248887fceb248475dc8",
+      "repository_path": "data/raw/sohas/repository",
+      "repository_sparse_paths": [
+        "License.md",
+        "README.md",
+        "Weapons and similar handled objects/Sohas_weapon-Detection-YOLOv5"
+      ],
+      "non_commercial_only": false
+    }
+  ]
+}

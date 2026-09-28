@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "profile_id": "indoor-30mps-unvalidated-template",
+  "flight_test_calibrated": false,
+  "maximum_speed_mps": 30.0,
+  "maximum_acceleration_mps2": null,
+  "maximum_braking_deceleration_mps2": null,
+  "maximum_jerk_mps3": null,
+  "control_response_latency_ms": null,
+  "collision_radius_m": null,
+  "position_uncertainty_sigma_m": null,
+  "tracking_error_p99_m": null
+}

@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "data_root": "data",
+  "raw_data": "data/raw",
+  "processed_data": "data/processed",
+  "synthetic_data": "data/synthetic",
+  "annotations": "data/annotations",
+  "model_root": "models",
+  "pretrained_models": "models/pretrained",
+  "trained_models": "models/trained",
+  "exported_models": "models/exported",
+  "log_root": "logs",
+  "external_root": "external"
+}
+
