@@ -57,6 +57,24 @@
         "Weapons and similar handled objects/Sohas_weapon-Detection-YOLOv5"
       ],
       "non_commercial_only": false
+    },
+    {
+      "id": "dual_uav_replica_umbrella",
+      "name": "Dual-UAV Dataset for Detection and Localization of Armed Individuals — published frame samples",
+      "version": "10.5281/zenodo.18746168",
+      "purpose": "auxiliary_aerial_replica_vs_umbrella_domain_check_only_not_camera_aim_ground_truth",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_page": "https://zenodo.org/records/18746168",
+      "download_url": "https://zenodo.org/api/records/18746168/files/samples.rar/content",
+      "archive": "data/raw/dual_uav/samples.rar",
+      "extract_to": "data/raw/dual_uav/extracted",
+      "size_bytes": 2914702257,
+      "sha256": "7e1a0420633f443e69fe3f0ab4a429fede645ee327cdcc717011a3f3d761fd6f",
+      "upstream_md5": "34f577eb2308cc5f8ab5551247189605",
+      "archive_format": "rar5",
+      "non_commercial_only": false,
+      "camera_aim_ground_truth": false
     }
   ]
 }

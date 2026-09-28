@@ -13,12 +13,23 @@
 | 자료 | 확인된 제공 내용 | 이 목표에 부족한 정답 |
 |---|---|---|
 | [Dual-UAV Dataset](https://zenodo.org/records/18746168) | 정지한 두 UAV의 모형 소총·우산, 한 사람의 회전·거리·고도 | 카메라를 향한 조준 구간 라벨과 움직이는 하부 어안 시점 |
+| [UAV-Human](https://github.com/SUTDCV/UAV-Human) | UAV 어안 행동 영상과 `A131: threat someone with a gun` 행동 클래스 | 기체 카메라 지향 정답 및 소품 종류별 독립 성능; [이용 조건](https://sutdcv.github.io/uav-human-web/)은 비상업 연구용 등으로 제한됨 |
 | [HRI drone pointing](https://sites.google.com/a/unizar.es/hri-drones) | 사람의 드론 길안내용 손가락 지시 방향 | 소품 총기 조준·카메라 자기 지향 정답 |
 | [AGHRI](https://github.com/LCAS/AGHRI-dataset-tools) | 이동 지상로봇의 어안 사람 영상·위치 주석 | 공중 하부 어안과 조준 행동 정답 |
 | [HABBOF](https://vip.bu.edu/projects/vsns/cossy/datasets/habbof/) | 천장 어안영상의 사람 경계상자 | 소품 및 조준 방향 주석 |
 
 이는 확인한 공개 후보의 범위에 대한 판단이지, 전 세계에 해당 자료가 전혀
 없다는 단정은 아니다. 확보한 정답과 실제 시점이 달라지면 다시 검토한다.
+
+2026-09-28: Dual-UAV 공개 `samples.rar`(2,530장: 모형 소총 1,310장·우산
+1,220장)를
+`data/raw/dual_uav/`에 내려받아 공개 MD5 및 로컬 SHA-256을 확인했다.
+출처·라이선스·해시는 `data/datasets.lock.json`에 고정했다. 프레임은 일반 RGB
+UAV 시점의 모형 소총 대 우산 자료이며 어안도, 카메라 지향 조준 정답도 아니다.
+따라서 보조 도메인 점검에만 쓰고 목표의 양성 정답이나 98% 시험 사건으로
+합산하지 않는다. 권총 및 발사기·발사체 유사 물체의 목표별 정답도 아직 없다.
+현재 공통 데이터 도구의 `--verify`는 이 RAR 파일에 사용 가능하지만 `--extract`는
+ZIP 전용이므로, RAR은 경로·파일 종류를 확인한 뒤 `bsdtar`로 별도 추출했다.
 
 기존 [`자체 하부 어안 수집 계약`](controlled-fisheye-collection.md)의 비기능성
 소품·참가자 동의·비행 안전 절차를 따른다. `config/calibration/<id>.json`에
