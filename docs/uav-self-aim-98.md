@@ -13,13 +13,17 @@
 | 자료 | 확인된 제공 내용 | 이 목표에 부족한 정답 |
 |---|---|---|
 | [Dual-UAV Dataset](https://zenodo.org/records/18746168) | 정지한 두 UAV의 모형 소총·우산, 한 사람의 회전·거리·고도 | 카메라를 향한 조준 구간 라벨과 움직이는 하부 어안 시점 |
-| [UAV-Human](https://github.com/SUTDCV/UAV-Human) | UAV 어안 행동 영상과 `A131: threat someone with a gun` 행동 클래스 | 기체 카메라 지향 정답 및 소품 종류별 독립 성능; [이용 조건](https://sutdcv.github.io/uav-human-web/)은 비상업 연구용 등으로 제한됨 |
+| [UAV-Human](https://github.com/SUTDCV/UAV-Human) | UAV 어안 행동 영상과 `A131: threat someone with a gun` 행동 클래스 | 기체 카메라 지향 정답 및 소품 종류별 독립 성능; [공식 이용 조건](https://sutdcv.github.io/uav-human-web/)은 비상업 연구용·재배포 금지·허가 없는 파생 데이터셋 제작 금지 |
 | [HRI drone pointing](https://sites.google.com/a/unizar.es/hri-drones) | 사람의 드론 길안내용 손가락 지시 방향 | 소품 총기 조준·카메라 자기 지향 정답 |
 | [AGHRI](https://github.com/LCAS/AGHRI-dataset-tools) | 이동 지상로봇의 어안 사람 영상·위치 주석 | 공중 하부 어안과 조준 행동 정답 |
 | [HABBOF](https://vip.bu.edu/projects/vsns/cossy/datasets/habbof/) | 천장 어안영상의 사람 경계상자 | 소품 및 조준 방향 주석 |
 
 이는 확인한 공개 후보의 범위에 대한 판단이지, 전 세계에 해당 자료가 전혀
 없다는 단정은 아니다. 확보한 정답과 실제 시점이 달라지면 다시 검토한다.
+2026-09-28 재확인: 공개 검색에서 위 직접 목표에 맞는 독립 라벨 자료는
+확인되지 않았다. UAV-Human의 제3자 미러에 표시된 일반 라이선스 태그를
+공식 이용 조건보다 우선하지 않으며, 해당 미러를 목표 학습 자료로 자동 수집하지
+않는다. 외부 보조자료만으로 실제 비행 중 하부 어안 자기 지향 성능을 증명할 수 없다.
 
 2026-09-28: Dual-UAV 공개 `samples.rar`(2,530장: 모형 소총 1,310장·우산
 1,220장)를
@@ -88,8 +92,10 @@ CUDA_VISIBLE_DEVICES=0 .conda/gpu/bin/python scripts/train_security_camera_targe
 95% 신뢰구간을 함께 보고한다. 이는 수집 조건의 관측 성능이지 다른 건물이나
 기체 전체에 대한 무오류 보증이 아니다.
 하부 어안 시험은 추가로 `--required-object-type`으로 선언한 각 종류와 실제로
-관측된 모든 카메라 조준 소품 종류별로 사건 최소 100개, 분류 재현율과 검토
-경보 재현율 각각 98% 이상을 요구한다. 종류를 하나도 선언하지 않으면 목표
+관측된 모든 소품 종류별로 휴대·타방향 조준·카메라 조준 독립 사건을 각각
+최소 100개 요구한다. 종류별 카메라 조준 분류 재현율과 검토 경보 재현율은
+각각 98% 이상, 휴대·타방향 조준의 검토 경보 오탐률은 각각 5% 이하로 검사한다.
+종류를 하나도 선언하지 않으면 목표
 gate는 통과할 수 없다. 위 명령은 소총·권총의 예시이며 발사체 관련 범주가
 확정되면 그 종류도 반드시 추가해야 전체 사용자 목표를 평가할 수 있다.
 `--micro-batch-size`는 실제 GPU forward/backward에 올리는 수이며, 이 학습기는

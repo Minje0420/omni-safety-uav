@@ -126,6 +126,10 @@ class UavSelfAimExportTests(unittest.TestCase):
         self.assertEqual(audit["viewpoint_type"], "underbody_fisheye")
         self.assertEqual(audit["capture_modes_by_split"]["test"], ["flight"])
         self.assertEqual(audit["independent_events_by_object_type"]["test"]["rifle_replica"], 3)
+        self.assertEqual(audit["independent_events_by_object_type_and_label"]["test"]
+                         ["rifle_replica"], {
+            "aim_at_camera": 1, "aim_elsewhere": 1, "firearm_carrying": 1,
+        })
         rows[-1]["target_marker_id"] = None
         with self.assertRaisesRegex(ValueError, "target_marker_id"):
             validate_rows(rows, verify_images=False)

@@ -58,6 +58,7 @@ def validate_rows(rows: list[dict], *, verify_images: bool = True) -> dict:
     viewpoints = set()
     capture_modes = {split: set() for split in SPLITS}
     object_types = {split: defaultdict(set) for split in SPLITS}
+    object_type_labels = {split: defaultdict(lambda: defaultdict(set)) for split in SPLITS}
     for index, row in enumerate(rows):
         if any(not row.get(key) for key in required):
             raise ValueError(f"missing required camera-target annotation in row {index}")
@@ -140,6 +141,7 @@ def validate_rows(rows: list[dict], *, verify_images: bool = True) -> dict:
         clip_sets[split][label].add(row["clip_id"])
         if viewpoint == "underbody_fisheye" and row.get("object_type"):
             object_types[split][row["object_type"]].add(row["clip_id"])
+            object_type_labels[split][row["object_type"]][label].add(row["clip_id"])
         camera_setups[split].add(row["camera_setup_id"])
     for category, collection in (("clip", group_splits), ("person", subject_splits),
                                  ("session", session_splits), ("scene", scene_splits),
@@ -178,6 +180,10 @@ def validate_rows(rows: list[dict], *, verify_images: bool = True) -> dict:
         "capture_modes_by_split": {name: sorted(capture_modes[name]) for name in SPLITS},
         "independent_events_by_object_type": {
             name: {kind: len(events) for kind, events in sorted(object_types[name].items())}
+            for name in SPLITS},
+        "independent_events_by_object_type_and_label": {
+            name: {kind: {label: len(events) for label, events in sorted(classes.items())}
+                   for kind, classes in sorted(object_type_labels[name].items())}
             for name in SPLITS},
         "warning": "Frame totals from the same clip are correlated; camera-aim recall must be evaluated on independent clips and a held-out setting.",
     }

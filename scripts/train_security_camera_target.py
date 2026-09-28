@@ -27,7 +27,7 @@ from security_rgb.camera_target import (
 )
 from security_rgb.model import checkpoint_digest, image_transform, load_model, save_checkpoint, write_json
 from train_security_direction_proxy import infer
-from validate_camera_aim_manifest import SPLITS, validate_rows
+from validate_camera_aim_manifest import SPLITS, valid_object_type, validate_rows
 
 
 class CameraImages(Dataset):
@@ -226,8 +226,9 @@ def train(args):
             test_clip_probs, test_clip_labels, test_clip_ids, splits["test"], boundary,
             args.required_object_type, required_success_rate=args.required_success_rate,
             minimum_events_per_type=args.minimum_test_events_per_class,
+            maximum_false_positive_rate=args.maximum_false_positive_rate,
         )
-        observed_goal_gate["requirements_met"]["object_type_coverage_and_recall"] = object_type_gate["passed"]
+        observed_goal_gate["requirements_met"]["object_type_coverage_and_error_rates"] = object_type_gate["passed"]
         observed_goal_gate["passed"] = all(observed_goal_gate["requirements_met"].values())
     metadata_by_clip = {row["clip_id"]: row for row in splits["test"]}
     test_error_cases = []
@@ -301,6 +302,8 @@ def main():
         parser.error("invalid false positive rate")
     if not 0 < args.required_success_rate <= 1 or args.minimum_test_events_per_class < 1:
         parser.error("invalid target success rate or test sample requirement")
+    if any(not valid_object_type(kind) for kind in args.required_object_type):
+        parser.error("--required-object-type must be a stable lowercase object type ID")
     train(args)
 
 

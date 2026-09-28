@@ -206,12 +206,12 @@ class CameraAimManifestTests(unittest.TestCase):
         self.assertTrue(viewpoint_goal_gate(perfect, audit)["passed"])
 
     def test_object_type_gate_does_not_hide_missing_pistol_events(self):
-        clip_ids = [f"event-{index}" for index in range(4)]
-        labels = np.array([3, 3, 3, 3])
+        clip_ids = [f"event-{index}" for index in range(12)]
+        labels = np.array([1, 1, 2, 2, 3, 3] * 2)
         perfect = np.eye(4)[labels].copy()
         rows = [{"clip_id": clip_ids[index],
-                 "object_type": "rifle_replica" if index < 2 else "pistol_replica"}
-                for index in range(4)]
+                 "object_type": "rifle_replica" if index < 6 else "pistol_replica"}
+                for index in range(12)]
         decision = object_type_goal_gate(
             perfect, labels, clip_ids, rows, 0.8,
             ["rifle_replica", "pistol_replica"], minimum_events_per_type=2,
@@ -225,9 +225,25 @@ class CameraAimManifestTests(unittest.TestCase):
             ["rifle_replica", "pistol_replica", "launcher_replica"], minimum_events_per_type=2,
         )["passed"])
         missed = perfect.copy()
-        missed[3] = [0, 0, 1, 0]
+        missed[-1] = [0, 0, 1, 0]
         self.assertFalse(object_type_goal_gate(
             missed, labels, clip_ids, rows, 0.8,
+            ["rifle_replica", "pistol_replica"], minimum_events_per_type=2,
+        )["passed"])
+        false_alarm = perfect.copy()
+        false_alarm[6] = [0, 0, 0, 1]
+        alarm_gate = object_type_goal_gate(
+            false_alarm, labels, clip_ids, rows, 0.8,
+            ["rifle_replica", "pistol_replica"], minimum_events_per_type=2,
+        )
+        self.assertFalse(alarm_gate["passed"])
+        self.assertEqual(alarm_gate["by_object_type"]["pistol_replica"]
+                         ["negative_review_false_alarm_rates"]["firearm_carrying"], 0.5)
+        without_pistol_carry = np.array([index for index in range(12) if index not in (6, 7)])
+        self.assertFalse(object_type_goal_gate(
+            perfect[without_pistol_carry], labels[without_pistol_carry],
+            [clip_ids[index] for index in without_pistol_carry],
+            [rows[index] for index in without_pistol_carry], 0.8,
             ["rifle_replica", "pistol_replica"], minimum_events_per_type=2,
         )["passed"])
 
