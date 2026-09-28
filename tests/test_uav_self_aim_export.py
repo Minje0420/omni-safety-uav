@@ -41,9 +41,11 @@ def fixture_session(root: Path) -> Path:
         "schema_version": 1, "clip_id": "clip-a", "duration_ms": 2000,
         "reviewer_id": "reviewer-b",
         "action_segments": [
-            {"start_ms": 0, "end_ms": 1000, "label": "carrying", "uav_directed": False},
+            {"start_ms": 0, "end_ms": 1000, "label": "carrying", "uav_directed": False,
+             "object_type": "rifle_replica"},
             {"start_ms": 1000, "end_ms": 2000, "label": "aiming_like",
-             "uav_directed": True, "target_marker_id": "camera-center-marker"},
+             "uav_directed": True, "target_marker_id": "camera-center-marker",
+             "object_type": "rifle_replica"},
         ],
     }))
     raw = json.loads(path.read_text())
@@ -72,6 +74,7 @@ class UavSelfAimExportTests(unittest.TestCase):
             self.assertEqual([clip["label"] for clip in clips], ["firearm_carrying", "aim_at_camera"])
             self.assertTrue(all(clip["viewpoint_type"] == "underbody_fisheye" for clip in clips))
             self.assertEqual(clips[1]["target_marker_id"], "camera-center-marker")
+            self.assertEqual(clips[1]["object_type"], "rifle_replica")
             self.assertEqual(clips[1]["capture_mode"], "ground_static")
 
     def test_camera_aim_without_capture_marker_is_rejected(self):
@@ -84,6 +87,18 @@ class UavSelfAimExportTests(unittest.TestCase):
             annotation.write_text(json.dumps(raw))
             with patch.object(exporter, "ROOT", root):
                 with self.assertRaisesRegex(ValueError, "target_marker_id"):
+                    exporter.export_sessions([session], root / "data/annotations/uav_self_aim/clips.json")
+
+    def test_camera_aim_without_reviewed_object_type_is_rejected(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            session = fixture_session(root)
+            annotation = session.parent / "annotations/clip-a.json"
+            raw = json.loads(annotation.read_text())
+            del raw["action_segments"][1]["object_type"]
+            annotation.write_text(json.dumps(raw))
+            with patch.object(exporter, "ROOT", root):
+                with self.assertRaisesRegex(ValueError, "object_type"):
                     exporter.export_sessions([session], root / "data/annotations/uav_self_aim/clips.json")
 
     def test_underbody_manifest_requires_provenance_and_keeps_viewpoint(self):
@@ -105,10 +120,12 @@ class UavSelfAimExportTests(unittest.TestCase):
                     "collection_session_sha256": f"session-hash-{split}",
                     "capture_mode": "flight" if split == "test" else "ground_static",
                     "target_marker_id": "camera-center-marker" if label == "aim_at_camera" else None,
+                    "object_type": "rifle_replica" if label != "ordinary" else None,
                 })
         audit = validate_rows(rows, verify_images=False)
         self.assertEqual(audit["viewpoint_type"], "underbody_fisheye")
         self.assertEqual(audit["capture_modes_by_split"]["test"], ["flight"])
+        self.assertEqual(audit["independent_events_by_object_type"]["test"]["rifle_replica"], 3)
         rows[-1]["target_marker_id"] = None
         with self.assertRaisesRegex(ValueError, "target_marker_id"):
             validate_rows(rows, verify_images=False)
@@ -152,10 +169,12 @@ class UavSelfAimExportTests(unittest.TestCase):
                     "reviewer_id": f"reviewer-{split}",
                     "action_segments": [
                         {"start_ms": 0, "end_ms": 1000, "label": "neutral", "uav_directed": False},
-                        {"start_ms": 1000, "end_ms": 2000, "label": "carrying", "uav_directed": False},
-                        {"start_ms": 2000, "end_ms": 3000, "label": "aiming_like", "uav_directed": False},
+                        {"start_ms": 1000, "end_ms": 2000, "label": "carrying", "uav_directed": False,
+                         "object_type": "rifle_replica"},
+                        {"start_ms": 2000, "end_ms": 3000, "label": "aiming_like", "uav_directed": False,
+                         "object_type": "rifle_replica"},
                         {"start_ms": 3000, "end_ms": 4000, "label": "aiming_like", "uav_directed": True,
-                         "target_marker_id": "camera-center-marker"},
+                         "target_marker_id": "camera-center-marker", "object_type": "rifle_replica"},
                     ],
                 }))
                 raw = json.loads(session.read_text())

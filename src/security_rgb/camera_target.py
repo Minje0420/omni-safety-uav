@@ -156,6 +156,67 @@ def viewpoint_goal_gate(metrics: dict, data_audit: dict, **goal_kwargs) -> dict:
     return decision
 
 
+def object_type_goal_gate(probs: np.ndarray, labels: np.ndarray, clip_ids: list[str],
+                          rows: list[dict], threshold: float, required_types: list[str] | tuple[str, ...],
+                          *, required_success_rate: float = 0.98,
+                          minimum_events_per_type: int = 100) -> dict:
+    """Require target-event recall for each declared and observed prop type.
+
+    This is a held-out event audit, not a substitute for real fisheye labels.
+    An empty required type list cannot certify the UAV objective.
+    """
+    if not 0 < required_success_rate <= 1 or minimum_events_per_type < 1:
+        raise ValueError("invalid object-type goal")
+    if probs.ndim != 2 or probs.shape[1] != len(CLASSES) or len(probs) != len(labels) or len(probs) != len(clip_ids):
+        raise ValueError("event predictions and identifiers have different lengths")
+    if any(not isinstance(kind, str) or not kind for kind in required_types):
+        raise ValueError("required object types must be nonempty strings")
+    by_clip = defaultdict(set)
+    for row in rows:
+        by_clip[row["clip_id"]].add(row.get("object_type"))
+    if set(by_clip) != set(clip_ids) or any(len(values) != 1 for values in by_clip.values()):
+        raise ValueError("missing or inconsistent object_type within event")
+    kinds = [next(iter(by_clip[clip_id])) for clip_id in clip_ids]
+    if any(labels[index] == CAMERA_TARGET_INDEX and not isinstance(kind, str)
+           for index, kind in enumerate(kinds)):
+        raise ValueError("camera-aim event lacks object_type")
+    declared = sorted(set(required_types))
+    observed = sorted({kinds[index] for index in range(len(labels))
+                       if labels[index] == CAMERA_TARGET_INDEX})
+    checked = sorted(set(declared) | set(observed))
+    predicted = probs.argmax(axis=1)
+    review = probs[:, CAMERA_TARGET_INDEX] >= threshold
+    reports = {}
+    for kind in checked:
+        selected = np.asarray([index for index, value in enumerate(kinds)
+                               if value == kind and labels[index] == CAMERA_TARGET_INDEX], dtype=int)
+        support = len(selected)
+        class_hits = int((predicted[selected] == CAMERA_TARGET_INDEX).sum())
+        review_hits = int(review[selected].sum())
+        class_recall = class_hits / support if support else None
+        review_recall = review_hits / support if support else None
+        reports[kind] = {
+            "support": support,
+            "class_recall": class_recall,
+            "class_recall_wilson_95_interval": wilson_95_interval(class_hits, support),
+            "review_recall": review_recall,
+            "review_recall_wilson_95_interval": wilson_95_interval(review_hits, support),
+            "passed": support >= minimum_events_per_type
+                      and class_recall >= required_success_rate
+                      and review_recall >= required_success_rate,
+        }
+    return {
+        "passed": bool(declared) and bool(observed) and all(item["passed"] for item in reports.values()),
+        "required_types_declared": bool(declared),
+        "declared_types": declared,
+        "observed_types": observed,
+        "required_success_rate": required_success_rate,
+        "minimum_events_per_type": minimum_events_per_type,
+        "by_object_type": reports,
+        "scope": "held-out camera-aim events only; no field reliability guarantee",
+    }
+
+
 def subgroup_metrics(probs: np.ndarray, labels: np.ndarray, clip_ids: list[str],
                      rows: list[dict], field: str, threshold: float) -> dict:
     """Show held-out event errors by subject or camera setup without retuning the gate."""

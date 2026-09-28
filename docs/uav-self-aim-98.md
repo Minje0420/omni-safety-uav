@@ -37,6 +37,10 @@ ZIP 전용이므로, RAR은 경로·파일 종류를 확인한 뒤 `bsdtar`로 �
 고정한다. 한 사건 구간은 한 사람의 한 행동으로 라벨링한다. 한 영상에서 행동이나
 표적 방향이 바뀌면 구간을 나눈다. 사람이 검토한 `reviewer_id`와 카메라 위치의
 `target_marker_id`가 없는 양성 구간은 학습 정답으로 받지 않는다.
+휴대·타방향 조준·카메라 조준 구간에는 독립 검토한 `object_type`도 기록한다.
+예를 들어 `rifle_replica`, `pistol_replica`처럼 소품 종류를 식별하는 안정적인
+영문 ID를 사용한다. 세 번째 발사체 관련 종류의 의미는 사용자 확인 전까지
+확정하거나 기존 소총 정답으로 대체하지 않는다.
 
 | 수집 행동 | 학습 라벨 |
 |---|---|
@@ -69,7 +73,8 @@ PYTHONPATH=src .conda/gpu/bin/python scripts/export_uav_self_aim_annotations.py 
 CUDA_VISIBLE_DEVICES=0 .conda/gpu/bin/python scripts/train_security_camera_target.py \
     --manifest data/annotations/uav_self_aim/manifest.json \
     --output-dir models/security_rgb/uav_self_aim_fisheye_v1 \
-    --epochs 30 --batch-size 32 --image-size 448 --num-workers 8 \
+    --epochs 30 --micro-batch-size 32 --image-size 448 --num-workers 8 \
+    --required-object-type rifle_replica --required-object-type pistol_replica \
     --required-success-rate 0.98 --minimum-test-events-per-class 100 \
     --device cuda:0
 ```
@@ -82,3 +87,11 @@ CUDA_VISIBLE_DEVICES=0 .conda/gpu/bin/python scripts/train_security_camera_targe
 `flight` 촬영이어야 통과한다. 사람·카메라 설정별 결과, 실패 사건과 Wilson
 95% 신뢰구간을 함께 보고한다. 이는 수집 조건의 관측 성능이지 다른 건물이나
 기체 전체에 대한 무오류 보증이 아니다.
+하부 어안 시험은 추가로 `--required-object-type`으로 선언한 각 종류와 실제로
+관측된 모든 카메라 조준 소품 종류별로 사건 최소 100개, 분류 재현율과 검토
+경보 재현율 각각 98% 이상을 요구한다. 종류를 하나도 선언하지 않으면 목표
+gate는 통과할 수 없다. 위 명령은 소총·권총의 예시이며 발사체 관련 범주가
+확정되면 그 종류도 반드시 추가해야 전체 사용자 목표를 평가할 수 있다.
+`--micro-batch-size`는 실제 GPU forward/backward에 올리는 수이며, 이 학습기는
+현재 gradient accumulation이 없어 유효 배치 크기도 같은 값이다. 실제 촬영
+자료가 들어오면 VRAM 여유로 가능한 큰 후보를 계산한 뒤 짧은 warm-up으로 검증한다.

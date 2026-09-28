@@ -22,7 +22,7 @@ import build_camera_target_manifest as builder_module
 import validate_camera_aim_manifest as validator_module
 from security_rgb.camera_target import (
     CLASSES as MODEL_CLASSES, choose_operating_point, clip_mean_logits, evaluate, goal_gate,
-    subgroup_metrics, viewpoint_goal_gate,
+    object_type_goal_gate, subgroup_metrics, viewpoint_goal_gate,
     wilson_95_interval,
 )
 from security_rgb.model import checkpoint_digest
@@ -204,6 +204,32 @@ class CameraAimManifestTests(unittest.TestCase):
         self.assertFalse(viewpoint_goal_gate(perfect, audit)["passed"])
         audit["capture_modes_by_split"]["test"] = ["flight"]
         self.assertTrue(viewpoint_goal_gate(perfect, audit)["passed"])
+
+    def test_object_type_gate_does_not_hide_missing_pistol_events(self):
+        clip_ids = [f"event-{index}" for index in range(4)]
+        labels = np.array([3, 3, 3, 3])
+        perfect = np.eye(4)[labels].copy()
+        rows = [{"clip_id": clip_ids[index],
+                 "object_type": "rifle_replica" if index < 2 else "pistol_replica"}
+                for index in range(4)]
+        decision = object_type_goal_gate(
+            perfect, labels, clip_ids, rows, 0.8,
+            ["rifle_replica", "pistol_replica"], minimum_events_per_type=2,
+        )
+        self.assertTrue(decision["passed"])
+        self.assertFalse(object_type_goal_gate(
+            perfect, labels, clip_ids, rows, 0.8, [], minimum_events_per_type=2,
+        )["passed"])
+        self.assertFalse(object_type_goal_gate(
+            perfect, labels, clip_ids, rows, 0.8,
+            ["rifle_replica", "pistol_replica", "launcher_replica"], minimum_events_per_type=2,
+        )["passed"])
+        missed = perfect.copy()
+        missed[3] = [0, 0, 1, 0]
+        self.assertFalse(object_type_goal_gate(
+            missed, labels, clip_ids, rows, 0.8,
+            ["rifle_replica", "pistol_replica"], minimum_events_per_type=2,
+        )["passed"])
 
     def test_subgroup_report_keeps_held_out_subjects_separate(self):
         rows = [dict(clip_id="one", subject_id="person_A"),

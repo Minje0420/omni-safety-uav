@@ -17,7 +17,7 @@ sys.path.insert(0, str(ROOT / "src"))
 from omni_safety.calibration import load_rig_calibration
 from omni_safety.collection import validate_collection_session
 from security_rgb.model import write_json
-from validate_camera_aim_manifest import TARGETS, digest
+from validate_camera_aim_manifest import TARGETS, digest, valid_object_type
 
 
 def segment_label(segment: dict) -> str | None:
@@ -80,6 +80,11 @@ def export_sessions(session_paths: list[Path], output: Path) -> dict:
                 label = segment_label(segment)
                 if label is None:
                     continue
+                object_type = segment.get("object_type")
+                if label != "ordinary" and not valid_object_type(object_type):
+                    raise ValueError(f"reviewed object_type required: {clip['clip_id']}")
+                if object_type is not None and not valid_object_type(object_type):
+                    raise ValueError(f"invalid object_type: {clip['clip_id']}")
                 if label == "aim_at_camera" and not segment.get("target_marker_id"):
                     raise ValueError(f"camera-directed segment needs capture target_marker_id: {clip['clip_id']}")
                 event_id = f"{raw['session_id']}_{clip['clip_id']}_s{index:03d}"
@@ -96,6 +101,7 @@ def export_sessions(session_paths: list[Path], output: Path) -> dict:
                     "collection_session_path": str(session_path.relative_to(ROOT)),
                     "collection_session_sha256": session_sha,
                     "target_marker_id": segment.get("target_marker_id"),
+                    "object_type": object_type,
                 })
     if not events:
         raise ValueError("no independently reviewed UAV camera-target events")

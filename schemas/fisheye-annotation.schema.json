@@ -9,6 +9,7 @@
     "schema_version": {"const": 1},
     "clip_id": {"type": "string"},
     "duration_ms": {"type": "integer", "minimum": 1},
+    "reviewer_id": {"type": "string", "minLength": 1},
     "tracks": {"type": "array"},
     "objects": {"type": "array"},
     "action_segments": {
@@ -23,6 +24,8 @@
           "end_ms": {"type": "integer", "minimum": 1},
           "label": {"enum": ["neutral", "carrying", "pointing_like", "aiming_like", "unknown"]},
           "uav_directed": {"type": ["boolean", "null"]},
+          "target_marker_id": {"type": "string", "minLength": 1},
+          "object_type": {"type": "string", "pattern": "^[a-z][a-z0-9_]{0,63}$"},
           "direction_enu": {
             "type": ["array", "null"],
             "minItems": 3,

@@ -19,7 +19,7 @@ import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
-from validate_camera_aim_manifest import LABELS, ROOT, SPLITS, TARGETS, digest, validate_rows
+from validate_camera_aim_manifest import LABELS, ROOT, SPLITS, TARGETS, digest, valid_object_type, validate_rows
 from security_rgb.model import write_json
 
 RAW_ROOT = ROOT / "data/raw/camera_target"
@@ -83,6 +83,10 @@ def validate_clips(clips: list[dict]) -> list[tuple[dict, Path, str]]:
                 raise ValueError(f"invalid underbody capture mode in clip {index}")
             if label == "aim_at_camera" and not clip.get("target_marker_id"):
                 raise ValueError(f"camera-directed UAV event needs target_marker_id in clip {index}")
+            if clip.get("object_type") is not None and not valid_object_type(clip["object_type"]):
+                raise ValueError(f"invalid object_type in clip {index}")
+            if label != "ordinary" and not valid_object_type(clip.get("object_type")):
+                raise ValueError(f"reviewed object_type required in clip {index}")
             calibration = (ROOT / "config/calibration" / f"{clip['calibration_id']}.json").resolve()
             session = (ROOT / clip["collection_session_path"]).resolve()
             if not calibration.is_relative_to(ROOT / "config/calibration") or not calibration.is_file():
@@ -169,6 +173,7 @@ def build(annotations: Path, output_root: Path, manifest_path: Path, fps: float)
                         "calibration_id", "calibration_sha256", "collection_session_path",
                         "collection_session_sha256", "capture_mode", "scene_id")})
                     rows[-1]["target_marker_id"] = clip.get("target_marker_id")
+                    rows[-1]["object_type"] = clip.get("object_type")
         validate_rows(rows, verify_images=False)
         staging.rename(output_root)
     audit = validate_rows(rows, verify_images=True)

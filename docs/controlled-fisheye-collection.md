@@ -70,6 +70,9 @@ PYTHONPATH=src .conda/gpu/bin/python scripts/create_collection_session.py pilot-
 때만 `true`다. 애매하거나 metric 기준이 없으면 `null`로 두며 양성 정답으로
 사용하지 않는다. 자기 지향 98% 목표에 넣을 때는 독립 검토자의 `reviewer_id`와
 양성 구간의 물리적 카메라 표식 `target_marker_id`도 기록한다.
+휴대·조준 구간에는 `object_type`도 사람 검토로 기록한다. 소품 종류가
+불명확하면 임의로 소총·권총 등으로 채우지 말고 해당 구간을 목표 학습·평가에서
+보류한다.
 
 ```json
 {
@@ -82,13 +85,15 @@ PYTHONPATH=src .conda/gpu/bin/python scripts/create_collection_session.py pilot-
       "start_ms": 0,
       "end_ms": 1300,
       "label": "carrying",
-      "uav_directed": false
+      "uav_directed": false,
+      "object_type": "rifle_replica"
     },
     {
       "start_ms": 1300,
       "end_ms": 3600,
       "label": "aiming_like",
       "uav_directed": true,
+      "object_type": "rifle_replica",
       "target_marker_id": "camera-center-marker"
     }
   ]

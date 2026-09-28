@@ -23,7 +23,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 from security_rgb.camera_target import (
     CLASSES, choose_operating_point, clip_mean_logits, evaluate,
-    fit_temperature, softmax, subgroup_metrics, viewpoint_goal_gate,
+    fit_temperature, object_type_goal_gate, softmax, subgroup_metrics, viewpoint_goal_gate,
 )
 from security_rgb.model import checkpoint_digest, image_transform, load_model, save_checkpoint, write_json
 from train_security_direction_proxy import infer
@@ -96,10 +96,14 @@ def train(args):
            "base_checkpoint_sha256": checkpoint_digest(base)["sha256"],
            "physical_gpu_visible": os.environ.get("CUDA_VISIBLE_DEVICES", "unset"),
            "epochs": args.epochs, "seed": args.seed,
+           "micro_batch_size": args.micro_batch_size,
+           "effective_batch_size": args.micro_batch_size,
+           "gradient_accumulation_steps": 1,
            "selection_rule": "validation clip 0.5*macro-F1 + 0.5*aim_at_camera F1; test not used",
            "threshold_rule": "validation clip max camera recall with each negative-class FPR <= target",
            "required_test_success_rate": args.required_success_rate,
            "minimum_test_events_per_class": args.minimum_test_events_per_class,
+           "required_target_object_types": sorted(set(args.required_object_type)),
            "maximum_false_positive_rate": args.maximum_false_positive_rate}
     write_json(output / "run.json", run)
     counts = Counter(row["label"] for row in splits["train"])
@@ -107,7 +111,7 @@ def train(args):
     sampler_generator = torch.Generator().manual_seed(args.seed)
     sampler = WeightedRandomSampler(weights, len(weights), replacement=True, generator=sampler_generator)
     loaders = {name: DataLoader(CameraImages(rows, args.image_size, name == "train"),
-                                batch_size=args.batch_size, sampler=sampler if name == "train" else None,
+                                batch_size=args.micro_batch_size, sampler=sampler if name == "train" else None,
                                 num_workers=args.num_workers, pin_memory=device.type == "cuda",
                                 persistent_workers=args.num_workers > 0)
                for name, rows in splits.items()}
@@ -121,8 +125,10 @@ def train(args):
     first_epoch, best_score, best_epoch, history = 1, -1.0, 0, []
     if args.resume:
         old = torch.load(output / "last.pt", map_location="cpu", weights_only=True)
-        if (old["manifest_sha256"], old["base_checkpoint_sha256"], old["epochs"], old["image_size"]) != (
-                manifest_sha, run["base_checkpoint_sha256"], args.epochs, args.image_size):
+        if (old["manifest_sha256"], old["base_checkpoint_sha256"], old["epochs"], old["image_size"],
+                old.get("micro_batch_size")) != (
+                manifest_sha, run["base_checkpoint_sha256"], args.epochs, args.image_size,
+                args.micro_batch_size):
             raise ValueError("resume data or schedule changed")
         model.load_state_dict(old["model_state"])
         optimizer.load_state_dict(old["optimizer"])
@@ -173,7 +179,8 @@ def train(args):
                         "scheduler": scheduler.state_dict(), "scaler": scaler.state_dict(),
                         "sampler_state": sampler_generator.get_state(), "manifest_sha256": manifest_sha,
                         "base_checkpoint_sha256": run["base_checkpoint_sha256"], "epochs": args.epochs,
-                        "image_size": args.image_size, "epoch": epoch, "best_score": best_score,
+                        "image_size": args.image_size, "micro_batch_size": args.micro_batch_size,
+                        "epoch": epoch, "best_score": best_score,
                         "best_epoch": best_epoch, "history": history})
         write_json(output / "progress.json", progress)
         print(json.dumps(progress), flush=True)
@@ -213,6 +220,15 @@ def train(args):
         maximum_false_positive_rate=args.maximum_false_positive_rate,
         minimum_events_per_class=args.minimum_test_events_per_class,
     )
+    object_type_gate = None
+    if viewpoint == "underbody_fisheye":
+        object_type_gate = object_type_goal_gate(
+            test_clip_probs, test_clip_labels, test_clip_ids, splits["test"], boundary,
+            args.required_object_type, required_success_rate=args.required_success_rate,
+            minimum_events_per_type=args.minimum_test_events_per_class,
+        )
+        observed_goal_gate["requirements_met"]["object_type_coverage_and_recall"] = object_type_gate["passed"]
+        observed_goal_gate["passed"] = all(observed_goal_gate["requirements_met"].values())
     metadata_by_clip = {row["clip_id"]: row for row in splits["test"]}
     test_error_cases = []
     for index, clip_id in enumerate(test_clip_ids):
@@ -232,7 +248,8 @@ def train(args):
                                      "camera_aim_probability": float(test_clip_probs[index, -1]),
                                      "review_requested": review_requested, "problems": problems,
                                      "subject_id": row["subject_id"],
-                                     "camera_setup_id": row["camera_setup_id"]})
+                                     "camera_setup_id": row["camera_setup_id"],
+                                     "object_type": row.get("object_type")})
     write_json(output / "test_error_cases.json", {"cases": test_error_cases,
                                                       "count": len(test_error_cases)})
     negative_rates = test_clips["camera_aim_review_by_truth"]
@@ -240,6 +257,7 @@ def train(args):
               "calibration": calibration, "review_gate": threshold,
               "validation_clips": validation_clips, "test_clips": test_clips,
               "test_frames": test_frames, "test_goal_observed_gate": observed_goal_gate,
+              "test_object_type_goal_gate": object_type_gate,
               "test_by_subject": subgroup_metrics(test_clip_probs, test_clip_labels, test_clip_ids,
                                                    splits["test"], "subject_id", boundary),
               "test_by_camera_setup": subgroup_metrics(test_clip_probs, test_clip_labels, test_clip_ids,
@@ -262,19 +280,22 @@ def main():
     parser.add_argument("--base-model", type=Path, default=ROOT / "models/security_rgb/resnet18_regions_v1/model.pt")
     parser.add_argument("--output-dir", type=Path, default=ROOT / "models/security_rgb/camera_target_v1")
     parser.add_argument("--epochs", type=int, default=30)
-    parser.add_argument("--batch-size", type=int, default=32)
+    parser.add_argument("--micro-batch-size", "--batch-size", dest="micro_batch_size", type=int, default=32,
+                        help="Physical samples per GPU forward/backward; --batch-size is a legacy alias")
     parser.add_argument("--image-size", type=int, default=448)
     parser.add_argument("--num-workers", type=int, default=8)
     parser.add_argument("--learning-rate", type=float, default=1e-4)
     parser.add_argument("--maximum-false-positive-rate", type=float, default=0.05)
     parser.add_argument("--required-success-rate", type=float, default=0.98)
     parser.add_argument("--minimum-test-events-per-class", type=int, default=100)
+    parser.add_argument("--required-object-type", action="append", default=[],
+                        help="Reviewed camera-aim prop type required in independent UAV test; repeat per type")
     parser.add_argument("--device", default="cuda:0")
     parser.add_argument("--seed", type=int, default=20260923)
     parser.add_argument("--resume", action="store_true")
     args = parser.parse_args()
     args.manifest = args.manifest.resolve()
-    if args.epochs < 1 or args.batch_size < 1 or args.image_size < 64 or args.num_workers < 0:
+    if args.epochs < 1 or args.micro_batch_size < 1 or args.image_size < 64 or args.num_workers < 0:
         parser.error("invalid training dimensions")
     if not 0 <= args.maximum_false_positive_rate < 1:
         parser.error("invalid false positive rate")

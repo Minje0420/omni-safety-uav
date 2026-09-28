@@ -8,6 +8,7 @@ from collections import Counter, defaultdict
 import hashlib
 import json
 from pathlib import Path
+import re
 
 from PIL import Image, ImageOps
 
@@ -20,6 +21,11 @@ TARGETS = {
     "aim_elsewhere": "away_from_camera_marker",
     "aim_at_camera": "camera_marker",
 }
+OBJECT_TYPE = re.compile(r"[a-z][a-z0-9_]{0,63}\Z")
+
+
+def valid_object_type(value: object) -> bool:
+    return isinstance(value, str) and OBJECT_TYPE.fullmatch(value) is not None
 
 
 def digest(path: Path) -> str:
@@ -51,6 +57,7 @@ def validate_rows(rows: list[dict], *, verify_images: bool = True) -> dict:
     verified_provenance = {}
     viewpoints = set()
     capture_modes = {split: set() for split in SPLITS}
+    object_types = {split: defaultdict(set) for split in SPLITS}
     for index, row in enumerate(rows):
         if any(not row.get(key) for key in required):
             raise ValueError(f"missing required camera-target annotation in row {index}")
@@ -63,6 +70,8 @@ def validate_rows(rows: list[dict], *, verify_images: bool = True) -> dict:
         viewpoints.add(viewpoint)
         if row["observed_target"] != TARGETS[label]:
             raise ValueError(f"label and independently reviewed target disagree in row {index}")
+        if row.get("object_type") is not None and not valid_object_type(row["object_type"]):
+            raise ValueError(f"invalid object_type in row {index}")
         image = (ROOT / row["path"]).resolve()
         if not image.is_relative_to(ROOT / "data"):
             raise ValueError(f"camera-target data path escapes data/: row {index}")
@@ -84,6 +93,8 @@ def validate_rows(rows: list[dict], *, verify_images: bool = True) -> dict:
                 raise ValueError(f"invalid underbody capture mode in row {index}")
             if label == "aim_at_camera" and not row.get("target_marker_id"):
                 raise ValueError(f"camera-directed UAV event needs target_marker_id in row {index}")
+            if label != "ordinary" and not valid_object_type(row.get("object_type")):
+                raise ValueError(f"reviewed object_type required in row {index}")
             calibration = (ROOT / "config/calibration" / f"{row['calibration_id']}.json").resolve()
             session = (ROOT / row["collection_session_path"]).resolve()
             for name, path, allowed, expected in (
@@ -122,10 +133,13 @@ def validate_rows(rows: list[dict], *, verify_images: bool = True) -> dict:
         for field in ("subject_id", "session_id", "camera_setup_id", "camera_id",
                       "source_video_path", "source_video_sha256", "viewpoint_type",
                       "calibration_id", "calibration_sha256", "collection_session_path",
-                      "collection_session_sha256", "capture_mode", "target_marker_id", "scene_id"):
+                      "collection_session_sha256", "capture_mode", "target_marker_id", "scene_id",
+                      "object_type"):
             clip_metadata[row["clip_id"]][field].add(row.get(field))
         counts[split][label] += 1
         clip_sets[split][label].add(row["clip_id"])
+        if viewpoint == "underbody_fisheye" and row.get("object_type"):
+            object_types[split][row["object_type"]].add(row["clip_id"])
         camera_setups[split].add(row["camera_setup_id"])
     for category, collection in (("clip", group_splits), ("person", subject_splits),
                                  ("session", session_splits), ("scene", scene_splits),
@@ -162,6 +176,9 @@ def validate_rows(rows: list[dict], *, verify_images: bool = True) -> dict:
         "camera_setups_by_split": {name: sorted(camera_setups[name]) for name in SPLITS},
         "viewpoint_type": next(iter(viewpoints)),
         "capture_modes_by_split": {name: sorted(capture_modes[name]) for name in SPLITS},
+        "independent_events_by_object_type": {
+            name: {kind: len(events) for kind, events in sorted(object_types[name].items())}
+            for name in SPLITS},
         "warning": "Frame totals from the same clip are correlated; camera-aim recall must be evaluated on independent clips and a held-out setting.",
     }
 
